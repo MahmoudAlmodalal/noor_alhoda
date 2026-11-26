@@ -75,4 +75,86 @@ test.describe("Sync generation reset recovery", () => {
       timeout: 30_000,
     });
   });
+
+  test("pending offline edit survives a generation reset and reaches the server", async ({
+    page,
+    request,
+  }) => {
+    test.setTimeout(240_000);
+    test.skip(
+      new Date().getDay() === 5,
+      "The attendance page refuses to record attendance on Fridays",
+    );
+
+    const today = new Date().toLocaleDateString("en-CA");
+    const loginTeacher = async () => {
+      const login = await request.post(`${apiBaseUrl}/api/auth/login/`, {
+        data: {
+          national_id: seededUsers.teacher.phone,
+          password: seededUsers.teacher.password,
+        },
+      });
+      const { data } = await login.json();
+      return data.access as string;
+    };
+    const fetchRecords = async (access: string) => {
+      const response = await request.get(
+        `${apiBaseUrl}/api/records/?date=${today}`,
+        { headers: { Authorization: `Bearer ${access}` } },
+      );
+      return (await response.json()).data as Array<{
+        id: string;
+        attendance: string;
+      }>;
+    };
+    const before = new Map(
+      (await fetchRecords(await loginTeacher())).map((r) => [
+        r.id,
+        r.attendance,
+      ]),
+    );
+
+    await loginViaApi(page, "teacher");
+    await page.goto("/attendance");
+    await expect(page.getByText(/تنزيل البيانات في الخلفية/)).toHaveCount(0, {
+      timeout: 60_000,
+    });
+
+    // Queue an offline edit.
+    await page.context().setOffline(true);
+    await page.getByRole("button", { name: "غائب", exact: true }).click();
+    await page.getByRole("button", { name: "حفظ الكل" }).click();
+    await expect(
+      page.getByText("حُفظ الحضور على الجهاز وينتظر المزامنة مع الخادم.", {
+        exact: true,
+      }),
+    ).toBeVisible();
+
+    // While the edit sits in the outbox, the server rotates its generation.
+    resetSyncGeneration();
+
+    // Reconnect: the session upgrades, the outbox must survive the
+    // wipe+refetch, and the queued edit must still reach the server.
+    await page.context().setOffline(false);
+    await expect(page.getByText("هذه جلسة دون اتصال")).toHaveCount(0, {
+      timeout: 60_000,
+    });
+
+    const access = await loginTeacher();
+    await expect
+      .poll(
+        async () => {
+          const now = await fetchRecords(access);
+          const changed = now.filter(
+            (r) => before.get(r.id) !== r.attendance,
+          );
+          return changed.map((r) => r.attendance);
+        },
+        { timeout: 120_000, intervals: [3_000] },
+      )
+      .toContain("absent");
+
+    // Session survived the whole cycle.
+    await expect(page).not.toHaveURL(/\/login/);
+  });
 });
