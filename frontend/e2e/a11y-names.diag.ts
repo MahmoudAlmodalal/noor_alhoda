@@ -107,5 +107,50 @@ test("accessible names: progress form + attendance row", async ({ page }) => {
   console.log(`[a11y] attendance row controls: ${attNames.length}, unnamed: ${unnamed.length}`);
   for (const c of unnamed.slice(0, 10)) console.log("UNNAMED", JSON.stringify(c));
   expect(unnamed).toHaveLength(0);
-  await page.screenshot({ path: "/downloads/a11y-attendance-row.png", fullPage: true });
+  // Per-row id composition: the surah input id embeds the actual student id,
+  // so repeated rows get distinct ids/associations structurally.
+  const surahId = await page
+    .locator('input[id^="att-"][id$="-surah"]')
+    .first()
+    .getAttribute("id");
+  expect(surahId).toBe(`att-${seededIds.student}-surah`);
+  // Capture the whole expanded card (page-level fullPage misses the
+  // scrollable main container).
+  const card = page
+    .locator("div.shadow-sm.overflow-hidden", { hasText: "تسجيل التسميع والحفظ الجديد" })
+    .first();
+  await page.setViewportSize({ width: 1400, height: 3200 });
+  await card.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "/downloads/a11y-attendance-full.png" });
+  // Capture-only: clone the card to the document root so clipped ancestors
+  // (h-screen/overflow-hidden shell) don't truncate the shot. Assertions
+  // above ran on the untouched layout.
+  await page.evaluate(() => {
+    const src = document.querySelector("[data-student-id]");
+    if (!src) return;
+    const clone = src.cloneNode(true) as HTMLElement;
+    clone.style.position = "fixed";
+    clone.style.top = "0";
+    clone.style.right = "0";
+    clone.style.width = src.getBoundingClientRect().width + "px";
+    clone.style.zIndex = "9999";
+    clone.id = "a11y-capture-clone";
+    document.body.appendChild(clone);
+  });
+  await page.locator("#a11y-capture-clone").screenshot({ path: "/downloads/a11y-attendance-expanded.png" });
+
+  // StudentModals batch: controls carry aria-label (static label sibling is
+  // redundant). Verify resolved names at runtime in the edit dialog.
+  await page.goto("/students");
+  await page.getByRole("button", { name: "تعديل" }).first().click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  const modalNames = await dumpNames("div[role='dialog']");
+  const modalUnnamed = modalNames.filter(
+    (c) => !c.name && (c.tag === "input" || c.tag === "select" || c.tag === "textarea")
+  );
+  console.log(`[a11y] edit-student modal controls: ${modalNames.length}, unnamed: ${modalUnnamed.length}`);
+  for (const c of modalUnnamed.slice(0, 10)) console.log("UNNAMED", JSON.stringify(c));
+  expect(modalUnnamed).toHaveLength(0);
+  await dialog.screenshot({ path: "/downloads/a11y-student-modal.png" });
 });
