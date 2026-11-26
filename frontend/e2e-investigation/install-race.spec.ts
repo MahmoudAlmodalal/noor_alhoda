@@ -54,7 +54,7 @@ async function currentAuthRow(page: Page) {
     );
     db.close();
     return row;
-  }, DB_NAME);
+  }, DB_NAME).catch(() => null); // navigation mid-evaluate destroys the context
 }
 
 function domainRowTotal(counts: Record<string, number>) {
@@ -118,9 +118,15 @@ test.describe("install watchdog edge cases", () => {
     expect(domainRowTotal(studentCounts)).toBeGreaterThan(0);
 
     // Decisive stored-state assertion: the Dexie `auth` row identifies the
-    // NEW session, not the superseded teacher session.
+    // NEW session, not the superseded teacher session. Poll: the badge can
+    // appear before the install writes the auth row.
+    await expect
+      .poll(
+        async () => (await currentAuthRow(page))?.user_national_id,
+        { timeout: 30_000 },
+      )
+      .toBe(seededUsers.student.phone);
     const authRow = await currentAuthRow(page);
-    expect(authRow?.user_national_id).toBe(seededUsers.student.phone);
     expect(authRow?.user_role).toBe("student");
   });
 
@@ -282,8 +288,12 @@ test.describe("install watchdog edge cases", () => {
     await expect(page.getByRole("button", { name: "متزامن" })).toBeVisible({
       timeout: 90_000,
     });
-    const authRow = await currentAuthRow(page);
-    expect(authRow?.user_national_id).toBe(seededUsers.student.phone);
+    await expect
+      .poll(
+        async () => (await currentAuthRow(page))?.user_national_id,
+        { timeout: 30_000 },
+      )
+      .toBe(seededUsers.student.phone);
   });
 
   test("stall watchdog self-healing: aborted download is re-armed and completes", async ({

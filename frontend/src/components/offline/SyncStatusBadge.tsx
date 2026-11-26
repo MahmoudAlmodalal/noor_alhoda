@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { RefreshCw, CheckCircle2, CloudOff, AlertCircle } from "lucide-react";
 
+import { useAuth } from "@/contexts/AuthContext";
 import { useSyncStatus } from "@/hooks/useSyncStatus";
 import { runSyncNow } from "@/lib/sync/runner";
 import { cn } from "@/lib/utils";
@@ -14,6 +15,7 @@ import { OutboxModal } from "@/components/offline/OutboxModal";
  */
 export function SyncStatusBadge() {
   const { pending, errors, lastError } = useSyncStatus();
+  const { dbUnlocked } = useAuth();
   const [syncing, setSyncing] = useState(false);
   const [showModal, setShowModal] = useState(false);
   const [online, setOnline] = useState(() =>
@@ -58,6 +60,14 @@ export function SyncStatusBadge() {
     Icon = CloudOff;
     color = "text-gray-500";
     bg = "bg-gray-100";
+  } else if (!dbUnlocked) {
+    // The encrypted local DB is not unlocked yet (initial install still
+    // running). Claiming "synced" here would tell the user local data is
+    // ready when any read would fail with DB session not unlocked.
+    label = "جارٍ التحضير…";
+    Icon = RefreshCw;
+    color = "text-primary";
+    bg = "bg-primary/10";
   } else if (syncing) {
     label = "جاري المزامنة…";
     Icon = RefreshCw;
