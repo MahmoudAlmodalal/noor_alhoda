@@ -114,7 +114,49 @@ test.describe("install watchdog edge cases", () => {
     expect(authRow?.user_role).toBe("student");
   });
 
-  test("stall watchdog re-kick: late completion from a superseded attempt is discarded", async ({
+  test("logout during in-flight install: no session resurrection (epoch guard)", async ({
+    page,
+  }) => {
+    const consoleLines: string[] = [];
+    page.on("console", (msg) => consoleLines.push(msg.text()));
+
+    // Fresh teacher login: initializeOrUnlockSession runs locally (crypto +
+    // IndexedDB), so it cannot be stalled via routing. Logout as fast as the
+    // UI allows and try to land it inside the install window.
+    await loginViaUi(page, "teacher");
+    await expect(page).toHaveURL(/\/$/);
+    await logoutViaUi(page);
+
+    // Hard invariants regardless of where the logout landed: the session is
+    // gone, the key is cleared, and no late install completion resurrects it.
+    await expect(page).toHaveURL(/\/login/);
+    await expect
+      .poll(() => dbKey(page), { timeout: 15_000 })
+      .toBeNull();
+    await page.waitForTimeout(5_000); // let any late install completion settle
+    expect(await dbKey(page)).toBeNull();
+    await expect(page).toHaveURL(/\/login/);
+
+    // A subsequent login must work cleanly and own the session.
+    await loginViaUi(page, "student");
+    await expect(page).toHaveURL(/\/student$/);
+    await expect(page.getByRole("button", { name: "متزامن" })).toBeVisible({
+      timeout: 90_000,
+    });
+    const authRow = await currentAuthRow(page);
+    expect(authRow?.user_national_id).toBe(seededUsers.student.phone);
+    expect(authRow?.user_role).toBe("student");
+
+    // Soft evidence: whether the logout actually landed inside the install
+    // window and the epoch guard fired. Absence means the install completed
+    // before logout (timing), not that the guard is broken.
+    const guardFired = consoleLines.some((l) =>
+      l.includes("discarding stale DB install result"),
+    );
+    console.log(`[install-race] epoch guard dynamically exercised: ${guardFired}`);
+  });
+
+  test("stall watchdog self-healing: aborted download is re-armed and completes", async ({
     page,
   }) => {
     const consoleLines: string[] = [];
@@ -146,8 +188,9 @@ test.describe("install watchdog edge cases", () => {
       .poll(() => pullAttempts, { timeout: 120_000, intervals: [1_000] })
       .toBeGreaterThanOrEqual(2);
 
-    // Now let the superseded first attempt complete LATE, on the same page,
-    // while the re-kicked attempt is in flight. The epoch guard must discard it.
+    // Release the superseded attempt. Its fetch was already aborted by the
+    // stall watchdog (download.ts calls controller.abort()), so no late
+    // payload can be applied from it; only the re-armed attempt can land data.
     releaseStall();
     await page.unroute("**/api/sync/pull/");
 
@@ -161,11 +204,14 @@ test.describe("install watchdog edge cases", () => {
     const counts = await localStoreCounts(page);
     expect(domainRowTotal(counts)).toBeGreaterThan(0);
 
-    // Evidence that the watchdog path (not a plain retry) healed it.
+    // Evidence that the watchdog path (not a plain retry) healed it: the
+    // stall watchdog fired and aborted, and AuthContext re-armed the download.
+    expect(consoleLines.some((l) => l.includes("watchdog fired"))).toBe(true);
     expect(
       consoleLines.some(
         (l) =>
-          l.includes("install watchdog") || l.includes("watchdog fired"),
+          l.includes("install watchdog") ||
+          l.includes("re-arming a download"),
       ),
     ).toBe(true);
   });
