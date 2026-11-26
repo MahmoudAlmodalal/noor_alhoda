@@ -128,7 +128,10 @@ test.describe("Saving and page progress regressions", () => {
   test("changing an assignment refreshes required pages and persists after reload", async ({ page }) => {
     await loginViaApi(page, "teacher");
     await page.goto("/plans");
-    const row = page.getByRole("row").filter({ hasText: "Student One" }).filter({ hasText: "10 صفحة" });
+    // hasText concatenates cells without separators, so "10 صفحة" would also
+    // match a zero row whose month cell ends in 1 ("2026-11" + "0 صفحة").
+    // Anchor the match on a non-digit boundary to only catch the real cell.
+    const row = page.getByRole("row").filter({ hasText: "Student One" }).filter({ hasText: /\D10 صفحة/ });
     await row.getByRole("button", { name: "تعديل الخطة", exact: true }).click();
     const dialog = page.getByRole("dialog");
     await expect(dialog.getByLabel("عدد الصفحات المطلوبة", { exact: true })).toHaveValue("5");

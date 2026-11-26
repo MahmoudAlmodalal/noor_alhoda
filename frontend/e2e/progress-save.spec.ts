@@ -32,7 +32,7 @@ test.describe("Additional persistence and date coverage", () => {
     await expect(page.getByRole("table").getByText("سجل مراجعة محفوظ", { exact: true })).toBeVisible();
   });
 
-  test("student workload remains readable on mobile after reload", async ({ page }) => {
+  test("student workload remains readable on mobile after reload", async ({ page }, testInfo) => {
     await loginViaApi(page, "student");
     await page.setViewportSize({ width: 390, height: 844 });
     await page.reload();
@@ -42,7 +42,7 @@ test.describe("Additional persistence and date coverage", () => {
     await expect(progress.getByRole("columnheader", { name: "المراجعة", exact: true })).toBeVisible();
     expect(await progress.evaluate((element) => getComputedStyle(element).direction)).toBe("rtl");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-    await progress.screenshot({ path: "/workspace/scratch/student-progress-mobile.png" });
+    await progress.screenshot({ path: testInfo.outputPath("student-progress-mobile.png") });
   });
 
   test("monthly progress includes the last day of the month in Gaza timezone", async ({ browser }) => {

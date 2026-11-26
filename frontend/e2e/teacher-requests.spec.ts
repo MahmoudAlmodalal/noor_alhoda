@@ -106,6 +106,9 @@ test.describe("Teacher request review workflows", () => {
     const dialog = page.getByRole("dialog");
     await dialog.getByLabel("سبب الطلب (اختياري)").fill("تنظيم الحلقة");
     await dialog.getByRole("button", { name: "تأكيد الطلب" }).click();
+    // Wait for the submit to finish (dialog closes on success) — navigating
+    // away while the POST is in flight aborts it and the request never exists.
+    await expect(dialog).toHaveCount(0);
     await page.goto("/teacher-requests");
     await expect(page.getByText("إزالة من حلقة")).toBeVisible();
   });
@@ -117,6 +120,8 @@ test.describe("Teacher request review workflows", () => {
     const dialog = page.getByRole("dialog");
     await dialog.getByLabel("سبب طلب الحذف (مطلوب)").fill("طلب ولي الأمر");
     await dialog.getByRole("button", { name: "تأكيد طلب الحذف" }).click();
+    // Same in-flight abort hazard as the remove request above.
+    await expect(dialog).toHaveCount(0);
     await page.goto("/teacher-requests");
     await expect(page.getByText("حذف طالب")).toBeVisible();
   });

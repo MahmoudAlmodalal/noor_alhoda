@@ -1,8 +1,18 @@
+import { execFileSync } from "node:child_process";
+import path from "node:path";
 import { expect, test } from "@playwright/test";
 
 import { loginViaUi, logoutViaUi } from "./helpers/auth";
 import { seedE2E } from "./helpers/backend";
-import { knownOtp, seededUsers } from "./helpers/fixtures";
+import { apiBaseUrl, knownOtp, seededUsers } from "./helpers/fixtures";
+
+// Only the local E2E database used by the existing seed_e2e command.
+function manageShell(code: string) {
+  execFileSync("python3", ["manage.py", "shell", "-c", code], {
+    cwd: path.resolve(__dirname, "../../backend"),
+    stdio: "ignore",
+  });
+}
 
 test.describe("Authentication flows", () => {
   test.beforeEach(() => {
@@ -27,6 +37,45 @@ test.describe("Authentication flows", () => {
 
     expect(tokens.access).toBeNull();
     expect(tokens.refresh).toBeNull();
+  });
+
+  test("logout during the initial download stays quiet (no sync crash)", async ({
+    page,
+  }) => {
+    const consoleErrors: string[] = [];
+    page.on("console", (msg) => {
+      if (msg.type() === "error") consoleErrors.push(msg.text());
+    });
+    page.on("pageerror", (err) => consoleErrors.push(String(err)));
+
+    // Log in and immediately log out, while the initial full-DB download
+    // is still streaming. The save path must notice the locked session and
+    // stop quietly instead of throwing "DB session not unlocked".
+    await loginViaUi(page, "admin");
+    await expect(page).toHaveURL("/");
+    await logoutViaUi(page);
+    await page.waitForURL(/\/login$/, { waitUntil: "commit" });
+    await page.waitForTimeout(3000);
+
+    // The aborted save must not crash or corrupt anything.
+    expect(
+      consoleErrors.filter(
+        (e) =>
+          e.includes("applyPullResponse failed") ||
+          e.includes("DB session not unlocked")
+      )
+    ).toEqual([]);
+
+    // And the next login must fully recover: the download restarts and the
+    // app reaches its synced state.
+    await loginViaUi(page, "admin");
+    await expect(page).toHaveURL("/");
+    await expect(page.getByRole("button", { name: "متزامن" })).toBeVisible({
+      timeout: 60_000,
+    });
+    expect(
+      consoleErrors.filter((e) => e.includes("DB session not unlocked"))
+    ).toEqual([]);
   });
 
   test("login shows invalid credentials and then a lockout message", async ({
@@ -89,5 +138,131 @@ test.describe("Authentication flows", () => {
     await page.getByLabel("كلمة المرور").fill("NewStudentPass123!");
     await page.getByRole("button", { name: "تسجيل الدخول" }).click();
     await expect(page).toHaveURL("/student");
+  });
+
+  test("a second tab unlocks the encrypted DB via the shared session", async ({
+    page,
+    context,
+  }) => {
+    await loginViaUi(page, "admin");
+    await expect(page).toHaveURL("/");
+    await expect(page.getByText("عدد الطلاب المسجلين")).toBeVisible();
+    await expect
+      .poll(() => page.evaluate(() => Boolean(sessionStorage.getItem("_dbk"))))
+      .toBe(true);
+
+    // A new tab has its own sessionStorage, so the key can only arrive via
+    // the BroadcastChannel share from the first tab — not via storage.
+    const tab2 = await context.newPage();
+    await tab2.goto("/");
+    await expect(tab2).toHaveURL("/");
+    await expect(tab2.getByText("عدد الطلاب المسجلين")).toBeVisible({
+      timeout: 30_000,
+    });
+    await expect(tab2.getByText("Student One").first()).toBeVisible({
+      timeout: 60_000,
+    });
+  });
+
+  test("password change re-wraps the local DB and the old password dies", async ({
+    page,
+    context,
+  }) => {
+    const credentials = seededUsers.teacher;
+    const newPassword = "NewTeacherPass123!";
+
+    await loginViaUi(page, "teacher");
+    await expect(page).toHaveURL("/");
+    // Wait for the initial download so the post-change login has data to
+    // verify against, then change the password.
+    await expect(page.getByText(/تنزيل البيانات في الخلفية/)).toHaveCount(0, {
+      timeout: 60_000,
+    });
+
+    await page.goto("/profile/password");
+    await expect(
+      page.getByRole("heading", { name: "تغيير كلمة المرور" })
+    ).toBeVisible();
+    await page.screenshot({ path: "test-results/profile-password-form.png" });
+    // Accessible-name regression: these getByLabel lookups only resolve
+    // while each label stays programmatically associated with its input.
+    await page.getByLabel("كلمة المرور الحالية", { exact: true }).fill(credentials.password);
+    await page.getByLabel("كلمة المرور الجديدة", { exact: true }).fill(newPassword);
+    await page.getByLabel("تأكيد كلمة المرور الجديدة", { exact: true }).fill(newPassword);
+    await page.getByRole("button", { name: "حفظ كلمة المرور", exact: true }).click();
+    await expect(page.getByText("تم تغيير كلمة المرور بنجاح.")).toBeVisible({
+      timeout: 30_000,
+    });
+
+    await logoutViaUi(page);
+    await expect(page).toHaveURL(/\/login$/);
+
+    // The old password must die server-side.
+    await page.getByLabel("رقم الهوية").fill(credentials.phone);
+    await page.getByLabel("كلمة المرور").fill(credentials.password);
+    await page.getByRole("button", { name: "تسجيل الدخول" }).click();
+    await expect(
+      page.getByText("رقم الهوية أو كلمة المرور غير صحيحة.")
+    ).toBeVisible({ timeout: 30_000 });
+
+    // The new password works online.
+    await page.getByLabel("كلمة المرور").fill(newPassword);
+    await page.getByRole("button", { name: "تسجيل الدخول" }).click();
+    await expect(page).toHaveURL("/");
+    await expect
+      .poll(() => page.evaluate(() => Boolean(sessionStorage.getItem("_dbk"))), {
+        timeout: 30_000,
+      })
+      .toBe(true);
+
+    // And the re-wrapped local verifier accepts the new password offline.
+    await page.goto("/login");
+    await context.setOffline(true);
+    await page.getByLabel("رقم الهوية").fill(credentials.phone);
+    await page.getByLabel("كلمة المرور").fill(newPassword);
+    await page.getByRole("button", { name: "تسجيل الدخول" }).click();
+    await expect(page).toHaveURL("/", { timeout: 30_000 });
+    await expect(page.getByText("أنت تعمل دون اتصال بالإنترنت")).toBeVisible({
+      timeout: 30_000,
+    });
+  });
+
+  test("account locks after 5 failed logins and unlocks after the window", async ({
+    request,
+  }) => {
+    // Teacher Two (0599100011/0011) is seeded but not part of seededUsers.
+    const credentials = { phone: "0599100011", password: "0011" };
+    const login = (password: string) =>
+      request.post(`${apiBaseUrl}/api/auth/login/`, {
+        data: { national_id: credentials.phone, password },
+      });
+
+    for (let i = 0; i < 5; i += 1) {
+      const res = await login("wrong-password");
+      expect(res.status()).toBe(401);
+    }
+
+    // The 5/min login throttle would mask the lockout response with a 429;
+    // clear the throttle cache so the lockout logic itself is observed.
+    manageShell("from django.core.cache import cache; cache.clear()");
+
+    const locked = await login(credentials.password);
+    expect(locked.status()).toBe(401);
+    const lockedBody = await locked.json();
+    expect(JSON.stringify(lockedBody)).toContain("تم قفل الحساب");
+
+    // Simulate the 30-minute window elapsing, then the correct password
+    // must sign in again and reset the counters.
+    manageShell(
+      "from django.utils import timezone; from datetime import timedelta; from accounts.models import User; " +
+        `u = User.objects.get(national_id='${credentials.phone}'); ` +
+        "u.lockout_until = timezone.now() - timedelta(minutes=1); u.save()"
+    );
+    manageShell("from django.core.cache import cache; cache.clear()");
+
+    const unlocked = await login(credentials.password);
+    expect(unlocked.status()).toBe(200);
+    const { data } = await unlocked.json();
+    expect(data.access).toBeTruthy();
   });
 });
