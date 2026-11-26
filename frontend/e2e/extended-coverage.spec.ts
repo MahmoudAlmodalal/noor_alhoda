@@ -6,7 +6,7 @@ import { expect, test } from "@playwright/test";
 
 import { loginViaApi } from "./helpers/auth";
 import { seedE2E } from "./helpers/backend";
-import { apiBaseUrl, seededUsers } from "./helpers/fixtures";
+import { apiBaseUrl, seededIds, seededUsers } from "./helpers/fixtures";
 
 function buildImportXlsx(): { file: string; nationalId: string } {
   // Fresh national id per run: the seed only clears fixture users, so a
@@ -205,5 +205,42 @@ test.describe("Extended coverage: exports, notifications, unassigned students", 
     await dialog.getByRole("button", { name: "نعم، احذف", exact: true }).click();
     await expect(dialog).toHaveCount(0);
     await expect(page.getByText(renamed)).toHaveCount(0, { timeout: 30_000 });
+  });
+
+  test("student initial download scopes local data to self only", async ({
+    page,
+  }) => {
+    await loginViaApi(page, "student");
+    // Banner absence = initial download AND save phases done.
+    await expect(page.getByText("جاري تجهيز الوضع المحلي")).toHaveCount(0, {
+      timeout: 90_000,
+    });
+
+    // Stored-state scoping: the local students table holds exactly this
+    // student — row-level security must hold in the offline copy too.
+    await expect
+      .poll(
+        async () =>
+          page.evaluate(async () => {
+            const req = indexedDB.open("noor_alhuda_local");
+            const db = await new Promise<IDBDatabase>((resolve, reject) => {
+              req.onsuccess = () => resolve(req.result);
+              req.onerror = () => reject(req.error);
+            });
+            const rows = await new Promise<Array<{ id: string }>>(
+              (resolve, reject) => {
+                const tx = db.transaction("students", "readonly");
+                const q = tx.objectStore("students").getAll();
+                q.onsuccess = () =>
+                  resolve(q.result as Array<{ id: string }>);
+                q.onerror = () => reject(q.error);
+              },
+            );
+            db.close();
+            return rows.map((r) => r.id);
+          }),
+        { timeout: 30_000 },
+      )
+      .toEqual([seededIds.student]);
   });
 });
