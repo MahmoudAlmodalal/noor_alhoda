@@ -10,6 +10,6 @@ import baseConfig from "./playwright.config";
  */
 export default defineConfig({
   ...baseConfig,
-  testMatch: /.*\.diag\.ts/,
+  testMatch: /.*\.(diag|spec)\.ts/,
   webServer: [],
 });

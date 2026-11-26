@@ -129,10 +129,17 @@ export function ProgressForm({ studentId, onSuccess }: Props) {
 
       {/* Progress Type Segmented Toggle */}
       <div className="mb-4">
-        <label className="mb-1.5 block text-[var(--text-small)] font-medium text-text-label">
+        <span
+          id="progress-type-label"
+          className="mb-1.5 block text-[var(--text-small)] font-medium text-text-label"
+        >
           نوع التقدم <span className="text-red-500">*</span>
-        </label>
-        <div className="inline-flex rounded-[var(--radius-md)] bg-surface-subtle p-1 border border-border-subtle gap-1">
+        </span>
+        <div
+          role="group"
+          aria-labelledby="progress-type-label"
+          className="inline-flex rounded-[var(--radius-md)] bg-surface-subtle p-1 border border-border-subtle gap-1"
+        >
           <button
             type="button"
             onClick={() => setProgressType("memorization")}
@@ -163,11 +170,16 @@ export function ProgressForm({ studentId, onSuccess }: Props) {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {/* Surah Dropdown */}
         <div className="relative">
-          <label className="mb-1.5 block text-[var(--text-small)] font-medium text-text-label">
+          <span
+            id="progress-surah-label"
+            className="mb-1.5 block text-[var(--text-small)] font-medium text-text-label"
+          >
             السورة <span className="text-red-500">*</span>
-          </label>
+          </span>
           <button
             type="button"
+            id="progress-surah-button"
+            aria-labelledby="progress-surah-label progress-surah-button"
             onClick={() => setShowDropdown(!showDropdown)}
             className={cn(
               "flex h-11 w-full items-center justify-between rounded-[var(--radius-md)] border px-3 text-[var(--text-body)] transition-colors",
@@ -229,12 +241,16 @@ export function ProgressForm({ studentId, onSuccess }: Props) {
 
         {/* Juz Number */}
         <div>
-          <label className="mb-1.5 block text-[var(--text-small)] font-medium text-text-label">
+          <label
+            htmlFor="progress-juz"
+            className="mb-1.5 block text-[var(--text-small)] font-medium text-text-label"
+          >
             الجزء <span className="text-red-500">*</span>
           </label>
           <div className="relative">
             <Hash className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" />
             <select
+              id="progress-juz"
               value={juzNumber}
               onChange={(e) => {
                 setJuzNumber(e.target.value ? parseInt(e.target.value) : "");
@@ -255,10 +271,14 @@ export function ProgressForm({ studentId, onSuccess }: Props) {
 
         {/* From Ayah */}
         <div>
-          <label className="mb-1.5 block text-[var(--text-small)] font-medium text-text-label">
+          <label
+            htmlFor="progress-from-ayah"
+            className="mb-1.5 block text-[var(--text-small)] font-medium text-text-label"
+          >
             من آية
           </label>
           <input
+            id="progress-from-ayah"
             type="number"
             min="1"
             max={selectedSurah ? selectedSurah.verses : undefined}
@@ -274,10 +294,14 @@ export function ProgressForm({ studentId, onSuccess }: Props) {
 
         {/* To Ayah */}
         <div>
-          <label className="mb-1.5 block text-[var(--text-small)] font-medium text-text-label">
+          <label
+            htmlFor="progress-to-ayah"
+            className="mb-1.5 block text-[var(--text-small)] font-medium text-text-label"
+          >
             إلى آية
           </label>
           <input
+            id="progress-to-ayah"
             type="number"
             min="1"
             max={selectedSurah ? selectedSurah.verses : undefined}
@@ -294,10 +318,14 @@ export function ProgressForm({ studentId, onSuccess }: Props) {
 
       {/* Note */}
       <div className="mt-4">
-        <label className="mb-1.5 block text-[var(--text-small)] font-medium text-text-label">
+        <label
+          htmlFor="progress-note"
+          className="mb-1.5 block text-[var(--text-small)] font-medium text-text-label"
+        >
           <FileText className="mb-0.5 inline h-3.5 w-3.5" /> ملاحظة
         </label>
         <textarea
+          id="progress-note"
           value={note}
           onChange={(e) => setNote(e.target.value)}
           rows={2}
