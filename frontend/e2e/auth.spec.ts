@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 
 import { loginViaUi, logoutViaUi } from "./helpers/auth";
 import { seedE2E } from "./helpers/backend";
-import { apiBaseUrl, knownOtp, seededUsers } from "./helpers/fixtures";
+import { apiBaseUrl, knownOtp, seededIds, seededUsers } from "./helpers/fixtures";
 
 // Only the local E2E database used by the existing seed_e2e command.
 function manageShell(code: string) {
@@ -265,4 +265,82 @@ test.describe("Authentication flows", () => {
     const { data } = await unlocked.json();
     expect(data.access).toBeTruthy();
   });
+});
+
+test("account switch mid-install aborts the stalled download, wipes, and rescopes", async ({
+  page,
+}) => {
+  // Hold the teacher's first sync pull so the install is provably in flight,
+  // then switch accounts. Observed guarantees (evidence-backed, 2026-11-26):
+  // logout aborts the in-flight fetch ("Failed to fetch", handled quietly),
+  // the next login wipes on user mismatch, and the final local DB is scoped
+  // to the new user only. A stale payload completion cannot reach the save
+  // path through this shape because the fetch is dead by then.
+  const pageErrors: string[] = [];
+  page.on("pageerror", (err) => pageErrors.push(String(err)));
+  let releasePull!: () => void;
+  const pullGate = new Promise<void>((resolve) => {
+    releasePull = resolve;
+  });
+  let seen = 0;
+  await page.route("**/api/sync/pull/", async (route) => {
+    if (seen++ === 0) {
+      await pullGate;
+    }
+    await route.continue();
+  });
+
+  await loginViaUi(page, "teacher");
+  await expect(page).toHaveURL("/");
+  // The teacher install is underway and parked on the held pull.
+  await expect(page.getByText("جاري تجهيز الوضع المحلي")).toBeVisible({
+    timeout: 30_000,
+  });
+
+  await logoutViaUi(page);
+  await page.waitForURL(/\/login$/, { waitUntil: "commit" });
+  // Let the logout-abort settle, then release the dead request's gate.
+  await page.waitForTimeout(1500);
+  releasePull();
+
+  // Already on /login after logout; fill directly (a goto would race the
+  // app's own navigation).
+  await page.waitForLoadState("load");
+  await page.getByLabel("رقم الهوية").fill(seededUsers.student.phone);
+  await page.getByLabel("كلمة المرور").fill(seededUsers.student.password);
+  await page.getByRole("button", { name: "تسجيل الدخول" }).click();
+  await expect(page).toHaveURL(/\/student$/);
+
+  // Student install completes (fresh after the mismatch wipe).
+  await expect(page.getByText("جاري تجهيز الوضع المحلي")).toHaveCount(0, {
+    timeout: 90_000,
+  });
+
+  // RLS in the offline copy: exactly the student's own row.
+  await expect
+    .poll(
+      async () =>
+        page.evaluate(async () => {
+          const req = indexedDB.open("noor_alhuda_local");
+          const db = await new Promise<IDBDatabase>((resolve, reject) => {
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          });
+          const rows = await new Promise<Array<{ id: string }>>(
+            (resolve, reject) => {
+              const tx = db.transaction("students", "readonly");
+              const q = tx.objectStore("students").getAll();
+              q.onsuccess = () => resolve(q.result as Array<{ id: string }>);
+              q.onerror = () => reject(q.error);
+            },
+          );
+          db.close();
+          return rows.map((r) => r.id);
+        }),
+      { timeout: 30_000 },
+    )
+    .toEqual([seededIds.student]);
+
+  // The abort was handled quietly: no uncaught errors surfaced.
+  expect(pageErrors).toEqual([]);
 });
