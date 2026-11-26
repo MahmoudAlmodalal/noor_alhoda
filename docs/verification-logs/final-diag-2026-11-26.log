@@ -1,0 +1,312 @@
+
+Running 10 tests using 1 worker
+
+[1/10] e2e/a11y-names.diag.ts:63:5 › accessible names: progress form + attendance row
+e2e/a11y-names.diag.ts:63:5 › accessible names: progress form + attendance row
+[a11y] progress form controls:
+
+{"tag":"div","type":"","role":"group","placeholder":"","name":"نوع التقدم *"}
+
+{"tag":"button","type":"button","role":"","placeholder":"","name":"حفظ"}
+
+{"tag":"button","type":"button","role":"","placeholder":"","name":"مراجعة"}
+
+{"tag":"button","type":"button","role":"","placeholder":"","name":"السورة * اختر السورة"}
+
+{"tag":"select","type":"","role":"","placeholder":"","name":"الجزء *"}
+
+{"tag":"input","type":"number","role":"","placeholder":"اختياري","name":"من آية"}
+
+{"tag":"input","type":"number","role":"","placeholder":"اختياري","name":"إلى آية"}
+
+{"tag":"textarea","type":"","role":"","placeholder":"ملاحظة اختيارية عن أداء الطالب...","name":"ملاحظة"}
+
+{"tag":"button","type":"submit","role":"","placeholder":"","name":"حفظ التقدم"}
+
+[a11y] attendance row controls: 42, unnamed: 0
+
+[a11y] students page crash boundary: 0 url: http://127.0.0.1:3000/students
+
+[a11y] pageerrors: []
+
+[a11y] edit-student dialog controls: 26 total, 26 css-visible, unnamed: 0
+
+[2/10] e2e/a11y-names.diag.ts:246:5 › accessible names: edit-teacher dialog (admin)
+e2e/a11y-names.diag.ts:246:5 › accessible names: edit-teacher dialog (admin)
+[a11y] edit-teacher dialog controls: 25 total, 25 css-visible, unnamed: 0
+
+[3/10] e2e/a11y-names.diag.ts:285:5 › accessible names: remaining static candidates (batch 5)
+e2e/a11y-names.diag.ts:285:5 › accessible names: remaining static candidates (batch 5)
+[a11y] evaluation-create dialog: 4 controls, unnamed: 0
+
+[a11y] students/register page: 2 controls, unnamed: 0
+
+[a11y] plans page: 1 controls, unnamed: 0
+
+[a11y] attendance page (admin): 2 controls, unnamed: 0
+
+[4/10] e2e/a11y-names.diag.ts:309:5 › accessible names: register page + student modal conditional fields (batch 6)
+e2e/a11y-names.diag.ts:309:5 › accessible names: register page + student modal conditional fields (batch 6)
+[a11y] register page (initial): 2 controls, unnamed: 0
+
+[a11y] register page (optional expanded): 24 controls, unnamed: 0
+
+[5/10] e2e/cold-nav.diag.ts:17:5 › cold login navigation timing
+e2e/cold-nav.diag.ts:17:5 › cold login navigation timing
+[diag 1.80s] [req] GET http://127.0.0.1:3000/login nav=true
+
+[diag 1.96s] login page loaded
+
+[diag 2.04s] [req] GET http://127.0.0.1:3000/login/forgot-password?_rsc=17yrj nav=false
+
+[diag 2.04s] [req] GET http://127.0.0.1:3000/login/forgot-password?_rsc=m8m8p nav=false
+
+[diag 2.04s] [req] GET http://127.0.0.1:3000/login/forgot-password?_rsc=4c4j4 nav=false
+
+[diag 2.04s] [req] GET http://127.0.0.1:3000/login/forgot-password?_rsc=e7nnf nav=false
+
+[diag 2.04s] [req] GET http://127.0.0.1:3000/login/forgot-password?_rsc=1hufl nav=false
+
+[diag 2.05s] [req] GET http://127.0.0.1:3000/login/forgot-password?_rsc=17fqu nav=false
+
+[diag 2.14s] login submitted
+
+[diag 2.18s] [req] POST http://127.0.0.1:8000/api/auth/login/ nav=false
+
+[diag 2.56s] [console:log] [AuthContext] Starting DB install for user 0599100001
+
+[diag 2.56s] [console:log] [auth] initializeOrUnlockSession start
+
+[diag 2.56s] [console:timeEnd] [auth] getDb: 5.976806640625 ms
+
+[diag 2.57s] [req] GET http://127.0.0.1:3000/?_rsc=13uu9 nav=false
+
+[diag 2.63s] [req] GET http://127.0.0.1:3000/attendance?_rsc=1r34m nav=false
+
+[diag 2.63s] [req] GET http://127.0.0.1:3000/courses?_rsc=1r34m nav=false
+
+[diag 2.63s] [req] GET http://127.0.0.1:3000/students-db?_rsc=1r34m nav=false
+
+[diag 2.63s] [req] GET http://127.0.0.1:3000/students?_rsc=1r34m nav=false
+
+[diag 2.68s] [req] GET http://127.0.0.1:3000/staff-db?_rsc=1r34m nav=false
+
+[diag 2.70s] [req] GET http://127.0.0.1:3000/teachers?_rsc=1r34m nav=false
+
+[diag 2.70s] [req] GET http://127.0.0.1:3000/teacher-requests?_rsc=1r34m nav=false
+
+[diag 2.71s] [req] GET http://127.0.0.1:3000/students/register?_rsc=1r34m nav=false
+
+[diag 2.71s] [req] GET http://127.0.0.1:3000/attendance?_rsc=1pn8p nav=false
+
+[diag 2.75s] [console:timeEnd] [auth] read existing auth row: 180.23486328125 ms
+
+[diag 2.75s] [console:log] [auth] existing row: none undefined
+
+[diag 2.76s] [req] GET http://127.0.0.1:3000/attendance?_rsc=pwboj nav=false
+
+[diag 2.77s] [req] GET http://127.0.0.1:3000/attendance?_rsc=55j3s nav=false
+
+[diag 2.77s] [req] GET http://127.0.0.1:3000/attendance?_rsc=1l38d nav=false
+
+[diag 2.78s] [req] GET http://127.0.0.1:3000/courses?_rsc=1pn8p nav=false
+
+[diag 2.79s] [req] GET http://127.0.0.1:3000/courses?_rsc=val5a nav=false
+
+[diag 2.79s] [req] GET http://127.0.0.1:3000/courses?_rsc=tzstd nav=false
+
+[diag 2.79s] [req] GET http://127.0.0.1:3000/students-db?_rsc=1pn8p nav=false
+
+[diag 2.79s] [console:timeEnd] [auth] createWrappedDbKey: 44.76708984375 ms
+
+[diag 2.88s] [req] GET http://127.0.0.1:3000/students-db?_rsc=yw3t8 nav=false
+
+[diag 2.88s] [console:timeEnd] [auth] hashVerifier: 91.64599609375 ms
+
+[diag 2.89s] [req] GET http://127.0.0.1:3000/students-db?_rsc=12nqk nav=false
+
+[diag 2.90s] [req] GET http://127.0.0.1:3000/students?_rsc=1pn8p nav=false
+
+[diag 2.91s] [req] GET http://127.0.0.1:3000/students?_rsc=19z1y nav=false
+
+[diag 2.91s] [req] GET http://127.0.0.1:3000/students?_rsc=ftp72 nav=false
+
+[diag 2.91s] [console:timeEnd] [auth] auth.put: 25.977783203125 ms
+
+[diag 2.92s] [console:log] [auth] initializeOrUnlockSession done (fresh install)
+
+[diag 2.92s] [console:timeEnd] [AuthContext] DB install: 357.527099609375 ms
+
+[diag 2.92s] [console:log] [AuthContext] DB install succeeded, unlocking…
+
+[diag 2.92s] [req] GET http://127.0.0.1:8000/api/auth/me/ nav=false
+
+[diag 2.92s] [req] GET http://127.0.0.1:3000/staff-db?_rsc=1pn8p nav=false
+
+[diag 2.93s] [console:warning] Timer '[AuthContext] DB install' does not exist
+
+[diag 2.93s] [req] GET http://127.0.0.1:3000/staff-db?_rsc=xazxh nav=false
+
+[diag 2.93s] [req] GET http://127.0.0.1:3000/staff-db?_rsc=16nzh nav=false
+
+[diag 2.94s] [req] GET http://127.0.0.1:3000/teachers?_rsc=1pn8p nav=false
+
+[diag 2.94s] [req] GET http://127.0.0.1:8000/api/sync/pull/ nav=false
+
+[diag 3.06s] [req] GET http://127.0.0.1:3000/teachers?_rsc=l57wv nav=false
+
+[diag 3.06s] [req] GET http://127.0.0.1:3000/teachers?_rsc=1o585 nav=false
+
+[diag 3.06s] [req] GET http://127.0.0.1:3000/teacher-requests?_rsc=1pn8p nav=false
+
+[diag 3.06s] [req] GET http://127.0.0.1:3000/teacher-requests?_rsc=ad3tp nav=false
+
+[diag 3.08s] URL -> dashboard after 0.94s
+
+[diag 3.11s] dashboard text visible after 0.97s
+
+[diag 3.14s] stall probe: maxGap=39ms over 10 samples
+
+[diag 3.16s] idb events: ["upgradeneeded noor_alhuda_local v80 @760ms","success noor_alhuda_local v80 @760ms"]
+
+[diag 3.43s] [req] GET http://127.0.0.1:8000/api/sync/pull/?since=2026-11-26T21%3A38%3A28.946687%2B00%3A00 nav=false
+
+[6/10] e2e/idb-stall-read.diag.ts:14:5 › behavior during a stalled IndexedDB read at login
+e2e/idb-stall-read.diag.ts:14:5 › behavior during a stalled IndexedDB read at login
+[readstall 1.8s] [nav] http://127.0.0.1:3000/login
+
+[readstall 2.0s] [nav] http://127.0.0.1:3000/login
+
+[readstall 2.0s] login page loaded (DB already opened by page mount)
+
+[readstall 2.2s] login submitted
+
+[readstall 2.5s] [console] [AuthContext] Starting DB install for user 0599100001
+
+[readstall 2.5s] [console] [auth] initializeOrUnlockSession start
+
+[readstall 2.5s] [console] [auth] getDb: 5.66015625 ms
+
+[readstall 2.5s] [nav] http://127.0.0.1:3000/
+
+[readstall 14.2s] MID-STALL url=http://127.0.0.1:3000/ button="جارٍ التحضير…" body="الرئيسية\nتسجيل طالب\nطلبات المحفظ\nإدارة المحفظين\nهيكلية المركز\nسجل الطلاب\nقاعدة بيانات الطلاب\nإدارة الدورات\nتسجيل الحضور\nلوحة الشرف\nتقارير الحضور\nالإشعارات\nتغيير كلمة المرور\nجارٍ التحضير…\nتسجيل الخروج\n"
+
+[readstall 14.3s] RECOVERY reachedDashboard=true at 14.3s
+
+[7/10] e2e/idb-stall-retry.diag.ts:14:5 › re-login after an install watchdog redirect recovers
+e2e/idb-stall-retry.diag.ts:14:5 › re-login after an install watchdog redirect recovers
+[retry 1.8s] [nav] http://127.0.0.1:3000/login
+
+[retry 2.0s] [nav] http://127.0.0.1:3000/login
+
+[retry 2.2s] first login submitted (reads wedged)
+
+[retry 2.5s] [console] [AuthContext] Starting DB install for user 0599100001
+
+[retry 2.5s] [console] [auth] initializeOrUnlockSession start
+
+[retry 2.5s] [console] [auth] getDb: 6.0029296875 ms
+
+[retry 2.5s] [nav] http://127.0.0.1:3000/
+
+[retry 62.5s] [console] [AuthContext] background DB install failed: Error: DB_INSTALL_TIMEOUT
+    at http://127.0.0.1:3000/_next/static/chunks/9456-9d92fa076701e08c.js:1:21589
+
+[retry 62.5s] [console] [AuthContext] DB install: 60007.97900390625 ms
+
+[retry 62.5s] [nav] http://127.0.0.1:3000/login
+
+[retry 62.6s] [nav] http://127.0.0.1:3000/login?reason=install_failed
+
+[retry 62.7s] [nav] http://127.0.0.1:3000/login?reason=install_failed
+
+[retry 63.2s] watchdog redirect happened
+
+[retry 63.3s] retry login submitted
+
+[retry 63.5s] [console] [AuthContext] Starting DB install for user 0599100001
+
+[retry 63.5s] [console] [auth] initializeOrUnlockSession start
+
+[retry 63.5s] [console] [auth] getDb: 4.139892578125 ms
+
+[retry 63.5s] [console] [auth] read existing auth row: 8.719970703125 ms
+
+[retry 63.5s] [console] [auth] existing row: none undefined
+
+[retry 63.6s] [nav] http://127.0.0.1:3000/
+
+[retry 63.6s] retry navigated=true url=http://127.0.0.1:3000/
+
+[retry 63.6s] [console] [auth] createWrappedDbKey: 33.3310546875 ms
+
+[retry 63.7s] [console] [auth] hashVerifier: 110.016845703125 ms
+
+[retry 63.7s] [console] [auth] auth.put: 8.09814453125 ms
+
+[retry 63.7s] [console] [auth] initializeOrUnlockSession done (fresh install)
+
+[retry 63.7s] [console] [AuthContext] DB install: 165.695068359375 ms
+
+[retry 63.7s] [console] [AuthContext] DB install succeeded, unlocking…
+
+[retry 63.7s] [console] Timer '[AuthContext] DB install' does not exist
+
+[retry 63.7s] retry dbUnlocked=true at 63.7s
+
+[8/10] e2e/idb-stall-watchdog.diag.ts:14:5 › a wedged DB install self-heals via the install watchdog
+e2e/idb-stall-watchdog.diag.ts:14:5 › a wedged DB install self-heals via the install watchdog
+[wd 1.8s] [nav] http://127.0.0.1:3000/login
+
+[wd 2.0s] [nav] http://127.0.0.1:3000/login
+
+[wd 2.2s] login submitted
+
+[wd 2.5s] [console] [AuthContext] Starting DB install for user 0599100001
+
+[wd 2.5s] [console] [auth] initializeOrUnlockSession start
+
+[wd 2.5s] [console] [auth] getDb: 5.654052734375 ms
+
+[wd 2.5s] [nav] http://127.0.0.1:3000/
+
+[wd 62.5s] [console] [AuthContext] background DB install failed: Error: DB_INSTALL_TIMEOUT
+    at http://127.0.0.1:3000/_next/static/chunks/9456-9d92fa076701e08c.js:1:21589
+
+[wd 62.5s] [console] [AuthContext] DB install: 60007.643798828125 ms
+
+[wd 62.5s] [nav] http://127.0.0.1:3000/login
+
+[wd 62.6s] [nav] http://127.0.0.1:3000/login?reason=install_failed
+
+[wd 62.6s] [nav] http://127.0.0.1:3000/login?reason=install_failed
+
+[wd 63.3s] WATCHDOG redirect at 63.3s
+
+[wd 63.3s] install_failed message visible
+
+[9/10] e2e/idb-stall.diag.ts:13:5 › behavior during a stalled IndexedDB open
+e2e/idb-stall.diag.ts:13:5 › behavior during a stalled IndexedDB open
+[stall 1.9s] [nav] http://127.0.0.1:3000/login
+
+[stall 2.0s] [nav] http://127.0.0.1:3000/login
+
+[stall 2.3s] login submitted
+
+[stall 2.6s] [console] [AuthContext] Starting DB install for user 0599100001
+
+[stall 2.6s] [console] [auth] initializeOrUnlockSession start
+
+[stall 2.6s] [console] [auth] getDb: 7.23291015625 ms
+
+[stall 2.6s] [nav] http://127.0.0.1:3000/
+
+[stall 27.4s] MID-STALL url=http://127.0.0.1:3000/ body="الرئيسية\nتسجيل طالب\nطلبات المحفظ\nإدارة المحفظين\nهيكلية المركز\nسجل الطلاب\nقاعدة بيانات الطلاب\nإدارة الدورات\nتسجيل الحضور\nلوحة الشرف\nتقارير الحضور\nالإشعارات\nتغيير كلمة المرور\nجارٍ التحضير…\nتسجيل الخروج\nيبدو أن تجهيز الوضع المحلي متوقف. يمكنك مسح البيانات وإعادة المحاولة.\nمسح البيانات وإعادة تسجيل الدخ"
+
+[stall 27.4s] RECOVERY reachedDashboard=true at 27.4s
+
+[10/10] e2e/teacher-crash.diag.ts:5:5 › teacher detail page crash capture
+e2e/teacher-crash.diag.ts:5:5 › teacher detail page crash capture
+[crash] boundary shown: 0 pageerrors: []
+
+  10 passed (3.5m)

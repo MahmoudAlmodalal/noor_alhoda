@@ -1,0 +1,2694 @@
+[WebServer] Watching for file changes with StatReloader
+
+[WebServer] [26/Nov/2026 23:26:01] "GET /health HTTP/1.1" 200 16
+
+[WebServer] ⚠ "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+
+
+Running 82 tests using 1 worker
+
+[1/82] e2e/_shots.spec.ts:10:7 › visual proof captures › capture key screens
+[WebServer] [26/Nov/2026 23:26:53] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:26:54] "POST /api/auth/login/ HTTP/1.1" 200 725
+
+[WebServer] [26/Nov/2026 23:26:54] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:26:54] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:26:55] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:26:55] "GET /api/sync/pull/ HTTP/1.1" 200 17308
+
+[WebServer] [26/Nov/2026 23:26:55] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A24%3A55.155448%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:26:55] "GET /api/sync/pull/?since=2026-11-26T21%3A24%3A55.155448%2B00%3A00 HTTP/1.1" 200 15330
+
+[WebServer] [26/Nov/2026 23:26:55] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:26:56] "GET /api/sync/pull/?since=2026-11-26T21%3A24%3A55.155448%2B00%3A00 HTTP/1.1" 200 15330
+
+[WebServer] [26/Nov/2026 23:26:56] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:26:56] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A24%3A56.006687%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:26:56] "GET /api/sync/pull/?since=2026-11-26T21%3A24%3A56.006687%2B00%3A00 HTTP/1.1" 200 15330
+
+[WebServer] [26/Nov/2026 23:26:57] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:26:57] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A24%3A56.604123%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:26:57] "GET /api/sync/pull/?since=2026-11-26T21%3A24%3A56.604123%2B00%3A00 HTTP/1.1" 200 15330
+
+[WebServer] [26/Nov/2026 23:26:58] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:26:58] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A24%3A57.480171%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:26:58] "GET /api/sync/pull/?since=2026-11-26T21%3A24%3A57.480171%2B00%3A00 HTTP/1.1" 200 15330
+
+[2/82] e2e/_shots.spec.ts:34:7 › visual proof captures › capture mobile shell
+[WebServer] [26/Nov/2026 23:27:02] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:27:02] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:27:03] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:27:03] "GET /api/auth/me/ HTTP/1.1" 200 370
+
+[WebServer] [26/Nov/2026 23:27:03] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:27:03] "GET /api/sync/pull/ HTTP/1.1" 200 12313
+
+[WebServer] [26/Nov/2026 23:27:03] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A25%3A03.528786%2B00%3A00 HTTP/1.1" 200 0
+
+[3/82] e2e/auth.spec.ts:22:7 › Authentication flows › login via UI persists the session and logout clears it
+[WebServer] [26/Nov/2026 23:27:07] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:27:08] "POST /api/auth/login/ HTTP/1.1" 200 725
+
+[WebServer] [26/Nov/2026 23:27:08] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:27:08] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:27:08] "OPTIONS /api/auth/logout/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:27:08] "POST /api/auth/logout/ HTTP/1.1" 200 69
+
+[WebServer] [26/Nov/2026 23:27:08] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:27:09] "GET /api/sync/pull/ HTTP/1.1" 200 17308
+
+[4/82] e2e/auth.spec.ts:42:7 › Authentication flows › logout during the initial download stays quiet (no sync crash)
+[WebServer] [26/Nov/2026 23:27:12] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:27:13] "POST /api/auth/login/ HTTP/1.1" 200 725
+
+[WebServer] [26/Nov/2026 23:27:14] "OPTIONS /api/auth/logout/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:27:14] "POST /api/auth/logout/ HTTP/1.1" 200 69
+
+[WebServer] [26/Nov/2026 23:27:18] "POST /api/auth/login/ HTTP/1.1" 200 725
+
+[WebServer] [26/Nov/2026 23:27:18] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:27:18] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:27:18] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:27:18] "GET /api/sync/pull/ HTTP/1.1" 200 17308
+
+[WebServer] [26/Nov/2026 23:27:19] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A25%3A18.705403%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:27:19] "GET /api/sync/pull/?since=2026-11-26T21%3A25%3A18.705403%2B00%3A00 HTTP/1.1" 200 15330
+
+[5/82] e2e/auth.spec.ts:81:7 › Authentication flows › login shows invalid credentials and then a lockout message
+[WebServer] [26/Nov/2026 23:27:22] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] Unauthorized: /api/auth/login/
+
+[WebServer] [26/Nov/2026 23:27:23] "POST /api/auth/login/ HTTP/1.1" 401 205
+
+[WebServer] Unauthorized: /api/auth/login/
+
+[WebServer] [26/Nov/2026 23:27:24] "POST /api/auth/login/ HTTP/1.1" 401 205
+
+[WebServer] Unauthorized: /api/auth/login/
+[WebServer] [26/Nov/2026 23:27:25] "POST /api/auth/login/ HTTP/1.1" 401 205
+
+[WebServer] Unauthorized: /api/auth/login/
+
+[WebServer] [26/Nov/2026 23:27:25] "POST /api/auth/login/ HTTP/1.1" 401 205
+
+[WebServer] Unauthorized: /api/auth/login/
+
+[WebServer] [26/Nov/2026 23:27:26] "POST /api/auth/login/ HTTP/1.1" 401 205
+
+[WebServer] Unauthorized: /api/auth/login/
+
+[WebServer] [26/Nov/2026 23:27:27] "POST /api/auth/login/ HTTP/1.1" 401 423
+
+[6/82] e2e/auth.spec.ts:102:7 › Authentication flows › password reset guards invalid entry and supports a successful reset
+[WebServer] [26/Nov/2026 23:27:31] "OPTIONS /api/auth/otp/send/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:27:31] "POST /api/auth/otp/send/ HTTP/1.1" 200 65
+
+[WebServer] [26/Nov/2026 23:27:34] "OPTIONS /api/auth/otp/verify/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:27:35] "POST /api/auth/otp/verify/ HTTP/1.1" 200 78
+
+[WebServer] [26/Nov/2026 23:27:35] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:27:36] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:27:36] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:27:36] "GET /api/auth/me/ HTTP/1.1" 200 370
+
+[WebServer] [26/Nov/2026 23:27:36] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:27:36] "GET /api/sync/pull/ HTTP/1.1" 200 12313
+
+[7/82] e2e/auth.spec.ts:143:7 › Authentication flows › a second tab unlocks the encrypted DB via the shared session
+[WebServer] [26/Nov/2026 23:27:40] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:27:41] "POST /api/auth/login/ HTTP/1.1" 200 725
+
+[WebServer] [26/Nov/2026 23:27:41] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:27:41] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:27:42] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:27:42] "GET /api/sync/pull/ HTTP/1.1" 200 17308
+
+[WebServer] [26/Nov/2026 23:27:42] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:27:42] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A25%3A42.297207%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:27:43] "GET /api/sync/pull/?since=2026-11-26T21%3A25%3A42.297207%2B00%3A00 HTTP/1.1" 200 15330
+
+[WebServer] [26/Nov/2026 23:27:43] "GET /api/sync/pull/?since=2026-11-26T21%3A25%3A42.297207%2B00%3A00 HTTP/1.1" 200 15330
+
+[8/82] e2e/auth.spec.ts:167:7 › Authentication flows › password change re-wraps the local DB and the old password dies
+[WebServer] [26/Nov/2026 23:27:47] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:27:48] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:27:48] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:27:48] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:27:48] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:27:49] "GET /api/sync/pull/ HTTP/1.1" 200 12327
+
+[WebServer] [26/Nov/2026 23:27:49] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:27:49] "GET /api/sync/pull/ HTTP/1.1" 200 12327
+
+[WebServer] [26/Nov/2026 23:27:49] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A25%3A49.518745%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:27:49] "GET /api/sync/pull/?since=2026-11-26T21%3A25%3A49.518745%2B00%3A00 HTTP/1.1" 200 10349
+
+[WebServer] [26/Nov/2026 23:27:50] "OPTIONS /api/users/3a82cad7-9f37-4a2d-88b3-01ae4c3ed189/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:27:50] "PATCH /api/users/3a82cad7-9f37-4a2d-88b3-01ae4c3ed189/ HTTP/1.1" 200 204
+
+[WebServer] [26/Nov/2026 23:27:51] "OPTIONS /api/auth/logout/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:27:51] "POST /api/auth/logout/ HTTP/1.1" 200 69
+
+[WebServer] Unauthorized: /api/auth/login/
+
+[WebServer] [26/Nov/2026 23:27:52] "POST /api/auth/login/ HTTP/1.1" 401 205
+
+[WebServer] [26/Nov/2026 23:27:53] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:27:53] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[9/82] e2e/auth.spec.ts:230:7 › Authentication flows › account locks after 5 failed logins and unlocks after the window
+[WebServer] Unauthorized: /api/auth/login/
+[WebServer] [26/Nov/2026 23:27:57] "POST /api/auth/login/ HTTP/1.1" 401 205
+
+[WebServer] Unauthorized: /api/auth/login/
+
+[WebServer] [26/Nov/2026 23:27:58] "POST /api/auth/login/ HTTP/1.1" 401 205
+
+[WebServer] Unauthorized: /api/auth/login/
+[WebServer] [26/Nov/2026 23:27:58] "POST /api/auth/login/ HTTP/1.1" 401 205
+
+[WebServer] Unauthorized: /api/auth/login/
+
+[WebServer] [26/Nov/2026 23:27:58] "POST /api/auth/login/ HTTP/1.1" 401 205
+
+[WebServer] Unauthorized: /api/auth/login/
+
+[WebServer] [26/Nov/2026 23:27:59] "POST /api/auth/login/ HTTP/1.1" 401 205
+
+[WebServer] Unauthorized: /api/auth/login/
+
+[WebServer] [26/Nov/2026 23:27:59] "POST /api/auth/login/ HTTP/1.1" 401 423
+
+[WebServer] [26/Nov/2026 23:28:00] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[10/82] e2e/auth.spec.ts:270:5 › account switch mid-install aborts the stalled download, wipes, and rescopes
+[WebServer] [26/Nov/2026 23:28:01] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:28:02] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:28:02] "POST /api/auth/logout/ HTTP/1.1" 200 69
+
+[WebServer] [26/Nov/2026 23:28:05] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:28:05] "GET /api/auth/me/ HTTP/1.1" 200 370
+
+[WebServer] [26/Nov/2026 23:28:05] "GET /api/sync/pull/ HTTP/1.1" 200 12313
+
+[WebServer] [26/Nov/2026 23:28:06] "GET /api/sync/pull/?since=2026-11-26T21%3A26%3A05.720655%2B00%3A00 HTTP/1.1" 200 10335
+
+[11/82] e2e/conversations.spec.ts:21:7 › Teacher-student conversations › student and teacher exchange messages with row-level permissions
+[WebServer] [26/Nov/2026 23:28:09] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:28:09] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:28:10] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:28:10] "POST /api/notifications/conversations/33333333-3333-4333-8333-333333333333/reply/ HTTP/1.1" 201 177
+
+[WebServer] Forbidden: /api/notifications/conversations/44444444-4444-4444-8444-444444444444/reply/
+
+[WebServer] [26/Nov/2026 23:28:10] "POST /api/notifications/conversations/44444444-4444-4444-8444-444444444444/reply/ HTTP/1.1" 403 209
+
+[WebServer] [26/Nov/2026 23:28:10] "GET /api/notifications/conversations/ HTTP/1.1" 200 261
+
+[WebServer] [26/Nov/2026 23:28:10] "POST /api/notifications/conversations/33333333-3333-4333-8333-333333333333/reply/ HTTP/1.1" 201 177
+
+[WebServer] Forbidden: /api/notifications/conversations/33333333-3333-4333-8333-333333333333/reply/
+
+[WebServer] [26/Nov/2026 23:28:10] "POST /api/notifications/conversations/33333333-3333-4333-8333-333333333333/reply/ HTTP/1.1" 403 203
+
+[WebServer] [26/Nov/2026 23:28:10] "GET /api/notifications/conversations/33333333-3333-4333-8333-333333333333/ HTTP/1.1" 200 523
+
+[12/82] e2e/conversations.spec.ts:79:7 › Teacher-student conversations › teacher conversations page lists the student thread
+[WebServer] [26/Nov/2026 23:28:13] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:28:13] "POST /api/notifications/conversations/33333333-3333-4333-8333-333333333333/reply/ HTTP/1.1" 201 177
+
+[WebServer] [26/Nov/2026 23:28:14] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:14] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:28:15] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:15] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:28:15] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:16] "GET /api/sync/pull/ HTTP/1.1" 200 12659
+
+[WebServer] [26/Nov/2026 23:28:16] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A26%3A15.926219%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:16] "GET /api/sync/pull/?since=2026-11-26T21%3A26%3A15.926219%2B00%3A00 HTTP/1.1" 200 10681
+
+[WebServer] [26/Nov/2026 23:28:16] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:28:16] "OPTIONS /api/notifications/conversations/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:16] "GET /api/notifications/conversations/ HTTP/1.1" 200 262
+
+[WebServer] [26/Nov/2026 23:28:16] "GET /api/sync/pull/?since=2026-11-26T21%3A26%3A15.926219%2B00%3A00 HTTP/1.1" 200 10681
+
+[13/82] e2e/extended-coverage.spec.ts:33:7 › Extended coverage: exports, notifications, unassigned students › admin Excel export downloads a non-empty xlsx
+[WebServer] [26/Nov/2026 23:28:20] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:21] "POST /api/auth/login/ HTTP/1.1" 200 725
+
+[WebServer] [26/Nov/2026 23:28:21] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:21] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:28:22] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:22] "GET /api/sync/pull/ HTTP/1.1" 200 17308
+
+[WebServer] [26/Nov/2026 23:28:22] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:28:22] "GET /api/sync/pull/ HTTP/1.1" 200 17308
+
+[WebServer] [26/Nov/2026 23:28:22] "OPTIONS /api/students/export/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:22] "GET /api/students/export/ HTTP/1.1" 200 5651
+
+[WebServer] Unauthorized: /api/students/export/
+
+[WebServer] [26/Nov/2026 23:28:22] "GET /api/students/export/ HTTP/1.1" 401 173
+
+[WebServer] [26/Nov/2026 23:28:23] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A26%3A22.534792%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:23] "GET /api/sync/pull/?since=2026-11-26T21%3A26%3A22.534792%2B00%3A00 HTTP/1.1" 200 15330
+
+[14/82] e2e/extended-coverage.spec.ts:51:7 › Extended coverage: exports, notifications, unassigned students › teacher notification marked read stays read after reload and sync
+[WebServer] [26/Nov/2026 23:28:26] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:27] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:28:28] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:28] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:28:28] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:28] "GET /api/sync/pull/ HTTP/1.1" 200 12327
+
+[WebServer] [26/Nov/2026 23:28:28] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:28:28] "GET /api/sync/pull/ HTTP/1.1" 200 12327
+
+[WebServer] [26/Nov/2026 23:28:29] "OPTIONS /api/sync/push/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:29] "POST /api/sync/push/ HTTP/1.1" 200 517
+
+[WebServer] [26/Nov/2026 23:28:29] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A26%3A28.840881%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:29] "GET /api/sync/pull/?since=2026-11-26T21%3A26%3A28.840881%2B00%3A00 HTTP/1.1" 200 10348
+
+[WebServer] [26/Nov/2026 23:28:29] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:28:30] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A26%3A29.677294%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:30] "GET /api/sync/pull/?since=2026-11-26T21%3A26%3A29.677294%2B00%3A00 HTTP/1.1" 200 10348
+
+[15/82] e2e/extended-coverage.spec.ts:72:7 › Extended coverage: exports, notifications, unassigned students › admin announcement fans out to the teacher's notifications
+[WebServer] [26/Nov/2026 23:28:33] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:34] "POST /api/auth/login/ HTTP/1.1" 200 725
+
+[WebServer] [26/Nov/2026 23:28:35] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:35] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:28:35] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:35] "GET /api/sync/pull/ HTTP/1.1" 200 17308
+
+[WebServer] [26/Nov/2026 23:28:36] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A26%3A35.392195%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:36] "GET /api/sync/pull/?since=2026-11-26T21%3A26%3A35.392195%2B00%3A00 HTTP/1.1" 200 15330
+
+[WebServer] [26/Nov/2026 23:28:36] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:28:36] "GET /api/sync/pull/?since=2026-11-26T21%3A26%3A35.392195%2B00%3A00 HTTP/1.1" 200 15330
+
+[WebServer] [26/Nov/2026 23:28:37] "OPTIONS /api/notifications/announce/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:37] "POST /api/notifications/announce/ HTTP/1.1" 201 83
+
+[WebServer] [26/Nov/2026 23:28:37] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A26%3A36.845201%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:37] "GET /api/sync/pull/?since=2026-11-26T21%3A26%3A36.845201%2B00%3A00 HTTP/1.1" 200 15330
+
+[WebServer] [26/Nov/2026 23:28:37] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:28:37] "GET /api/notifications/ HTTP/1.1" 200 480
+
+[16/82] e2e/extended-coverage.spec.ts:102:7 › Extended coverage: exports, notifications, unassigned students › teacher circle announcement reaches only their own ring's students
+[WebServer] [26/Nov/2026 23:28:41] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:42] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:28:42] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:42] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:28:43] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:43] "GET /api/sync/pull/ HTTP/1.1" 200 12327
+
+[WebServer] [26/Nov/2026 23:28:43] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:28:43] "GET /api/sync/pull/ HTTP/1.1" 200 12327
+
+[WebServer] [26/Nov/2026 23:28:44] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A26%3A43.670731%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:44] "GET /api/sync/pull/?since=2026-11-26T21%3A26%3A43.670731%2B00%3A00 HTTP/1.1" 200 10349
+
+[WebServer] [26/Nov/2026 23:28:44] "OPTIONS /api/notifications/circle-announce/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:44] "POST /api/notifications/circle-announce/ HTTP/1.1" 201 82
+
+[WebServer] [26/Nov/2026 23:28:44] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A26%3A44.267688%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:44] "GET /api/sync/pull/?since=2026-11-26T21%3A26%3A44.267688%2B00%3A00 HTTP/1.1" 200 10349
+
+[WebServer] [26/Nov/2026 23:28:44] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:28:44] "GET /api/notifications/ HTTP/1.1" 200 473
+
+[WebServer] [26/Nov/2026 23:28:45] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:28:45] "GET /api/notifications/ HTTP/1.1" 200 43
+
+[17/82] e2e/extended-coverage.spec.ts:135:7 › Extended coverage: exports, notifications, unassigned students › admin Excel import creates the student end to end
+[WebServer] [26/Nov/2026 23:28:49] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:49] "POST /api/auth/login/ HTTP/1.1" 200 725
+
+[WebServer] [26/Nov/2026 23:28:50] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:50] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:28:50] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:50] "GET /api/sync/pull/ HTTP/1.1" 200 17308
+
+[WebServer] [26/Nov/2026 23:28:51] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:28:51] "GET /api/sync/pull/ HTTP/1.1" 200 17308
+
+[WebServer] [26/Nov/2026 23:28:51] "OPTIONS /api/students/?paginated=1&page=1 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:51] "GET /api/students/?paginated=1&page=1 HTTP/1.1" 200 2501
+
+e2e/extended-coverage.spec.ts:135:7 › Extended coverage: exports, notifications, unassigned students › admin Excel import creates the student end to end
+
+
+[WebServer] [26/Nov/2026 23:28:51] "OPTIONS /api/students/bulk-create/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:51] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A26%3A51.072902%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:52] "GET /api/sync/pull/?since=2026-11-26T21%3A26%3A51.072902%2B00%3A00 HTTP/1.1" 200 15330
+
+[WebServer] [26/Nov/2026 23:28:52] "POST /api/students/bulk-create/ HTTP/1.1" 201 89
+
+[WebServer] [26/Nov/2026 23:28:52] "GET /api/students/?paginated=1&page=1 HTTP/1.1" 200 3275
+
+[WebServer] [26/Nov/2026 23:28:53] "OPTIONS /api/students/?paginated=1&page=1&search=999530973 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:53] "GET /api/students/?paginated=1&page=1&search=999530973 HTTP/1.1" 200 859
+
+[18/82] e2e/extended-coverage.spec.ts:158:7 › Extended coverage: exports, notifications, unassigned students › admin sees the unassigned student in the roster
+[WebServer] [26/Nov/2026 23:28:56] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:57] "POST /api/auth/login/ HTTP/1.1" 200 725
+
+[WebServer] [26/Nov/2026 23:28:58] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:58] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:28:58] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:58] "GET /api/sync/pull/ HTTP/1.1" 200 17308
+
+[WebServer] [26/Nov/2026 23:28:58] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:28:58] "GET /api/sync/pull/ HTTP/1.1" 200 17308
+
+[WebServer] [26/Nov/2026 23:28:59] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A26%3A58.616073%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:28:59] "GET /api/sync/pull/?since=2026-11-26T21%3A26%3A58.616073%2B00%3A00 HTTP/1.1" 200 15330
+
+[19/82] e2e/extended-coverage.spec.ts:166:7 › Extended coverage: exports, notifications, unassigned students › leaderboard ranks seeded students by score and excludes idle ones
+[WebServer] [26/Nov/2026 23:29:02] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:03] "POST /api/auth/login/ HTTP/1.1" 200 725
+
+[WebServer] [26/Nov/2026 23:29:04] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:04] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:29:04] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:04] "GET /api/sync/pull/ HTTP/1.1" 200 17308
+
+[WebServer] [26/Nov/2026 23:29:04] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A27%3A04.194346%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:05] "GET /api/sync/pull/?since=2026-11-26T21%3A27%3A04.194346%2B00%3A00 HTTP/1.1" 200 15330
+
+[WebServer] [26/Nov/2026 23:29:05] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:29:06] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A27%3A04.970367%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:06] "GET /api/sync/pull/?since=2026-11-26T21%3A27%3A04.970367%2B00%3A00 HTTP/1.1" 200 15330
+
+[20/82] e2e/extended-coverage.spec.ts:183:7 › Extended coverage: exports, notifications, unassigned students › admin creates, edits, and deletes a course
+[WebServer] [26/Nov/2026 23:29:10] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:10] "POST /api/auth/login/ HTTP/1.1" 200 725
+
+[WebServer] [26/Nov/2026 23:29:11] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:11] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:29:11] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:11] "GET /api/sync/pull/ HTTP/1.1" 200 17308
+
+[WebServer] [26/Nov/2026 23:29:12] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A27%3A11.649072%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:12] "GET /api/sync/pull/?since=2026-11-26T21%3A27%3A11.649072%2B00%3A00 HTTP/1.1" 200 15330
+
+[WebServer] [26/Nov/2026 23:29:12] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:29:13] "GET /api/sync/pull/?since=2026-11-26T21%3A27%3A11.649072%2B00%3A00 HTTP/1.1" 200 15330
+
+[WebServer] [26/Nov/2026 23:29:13] "OPTIONS /api/sync/push/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:13] "POST /api/sync/push/ HTTP/1.1" 200 400
+
+[WebServer] [26/Nov/2026 23:29:13] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A27%3A13.017882%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:13] "GET /api/sync/pull/?since=2026-11-26T21%3A27%3A13.017882%2B00%3A00 HTTP/1.1" 200 15546
+
+[WebServer] [26/Nov/2026 23:29:14] "POST /api/sync/push/ HTTP/1.1" 200 411
+
+[WebServer] [26/Nov/2026 23:29:14] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A27%3A13.646161%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:14] "GET /api/sync/pull/?since=2026-11-26T21%3A27%3A13.646161%2B00%3A00 HTTP/1.1" 200 15557
+
+[WebServer] [26/Nov/2026 23:29:14] "POST /api/sync/push/ HTTP/1.1" 200 157
+
+[WebServer] [26/Nov/2026 23:29:14] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A27%3A14.114097%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:14] "GET /api/sync/pull/?since=2026-11-26T21%3A27%3A14.114097%2B00%3A00 HTTP/1.1" 200 15445
+
+[21/82] e2e/extended-coverage.spec.ts:210:7 › Extended coverage: exports, notifications, unassigned students › teacher initial download scopes local data to own ring only
+[WebServer] [26/Nov/2026 23:29:18] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:19] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:29:19] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:19] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:29:19] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:20] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] [26/Nov/2026 23:29:20] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A27%3A19.982513%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:20] "GET /api/sync/pull/?since=2026-11-26T21%3A27%3A19.982513%2B00%3A00 HTTP/1.1" 200 10464
+
+[22/82] e2e/extended-coverage.spec.ts:247:7 › Extended coverage: exports, notifications, unassigned students › student initial download scopes local data to self only
+[WebServer] [26/Nov/2026 23:29:24] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:24] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:29:25] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:25] "GET /api/auth/me/ HTTP/1.1" 200 370
+
+[WebServer] [26/Nov/2026 23:29:25] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:25] "GET /api/sync/pull/ HTTP/1.1" 200 12429
+
+[WebServer] [26/Nov/2026 23:29:26] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A27%3A25.560790%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:26] "GET /api/sync/pull/?since=2026-11-26T21%3A27%3A25.560790%2B00%3A00 HTTP/1.1" 200 10450
+
+[23/82] e2e/keyboard-nav.spec.ts:19:7 › Keyboard navigation › the login form is fully operable with the keyboard only
+[WebServer] [26/Nov/2026 23:29:29] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:30] "POST /api/auth/login/ HTTP/1.1" 200 725
+
+[WebServer] [26/Nov/2026 23:29:30] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:30] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:29:31] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:31] "GET /api/sync/pull/ HTTP/1.1" 200 17424
+
+[WebServer] [26/Nov/2026 23:29:31] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A27%3A31.136964%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:31] "GET /api/sync/pull/?since=2026-11-26T21%3A27%3A31.136964%2B00%3A00 HTTP/1.1" 200 15445
+
+[24/82] e2e/keyboard-nav.spec.ts:48:7 › Keyboard navigation › a modal dialog manages focus: initial focus, trap, and restore
+[WebServer] [26/Nov/2026 23:29:35] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:35] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:29:36] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:36] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:29:36] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:36] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] [26/Nov/2026 23:29:36] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:29:36] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] [26/Nov/2026 23:29:37] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A27%3A36.776113%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:37] "GET /api/sync/pull/?since=2026-11-26T21%3A27%3A36.776113%2B00%3A00 HTTP/1.1" 200 10464
+
+[25/82] e2e/offline.spec.ts:46:7 › Offline service worker fallback › keeps the dashboard shell and shows the offline banner after reload
+[WebServer] [26/Nov/2026 23:29:42] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:42] "POST /api/auth/login/ HTTP/1.1" 200 725
+
+[WebServer] [26/Nov/2026 23:29:43] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:43] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:29:43] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:43] "GET /api/sync/pull/ HTTP/1.1" 200 17424
+
+[WebServer] [26/Nov/2026 23:29:44] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A27%3A43.532422%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:44] "GET /api/sync/pull/?since=2026-11-26T21%3A27%3A43.532422%2B00%3A00 HTTP/1.1" 200 15445
+
+[WebServer] [26/Nov/2026 23:29:45] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:29:45] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A27%3A44.244399%2B00%3A00 HTTP/1.1" 200 0
+
+[26/82] e2e/offline.spec.ts:62:7 › Offline service worker fallback › renders HTML fallback instead of raw Offline for an uncached route
+[WebServer] [26/Nov/2026 23:29:49] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:50] "POST /api/auth/login/ HTTP/1.1" 200 725
+
+[WebServer] [26/Nov/2026 23:29:50] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:50] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:29:51] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:51] "GET /api/sync/pull/ HTTP/1.1" 200 17424
+
+[WebServer] [26/Nov/2026 23:29:51] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A27%3A51.184793%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:51] "GET /api/sync/pull/?since=2026-11-26T21%3A27%3A51.184793%2B00%3A00 HTTP/1.1" 200 15445
+
+[WebServer] [26/Nov/2026 23:29:52] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:29:52] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A27%3A51.676576%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:52] "GET /api/sync/pull/?since=2026-11-26T21%3A27%3A51.676576%2B00%3A00 HTTP/1.1" 200 15445
+
+[27/82] e2e/offline.spec.ts:79:7 › Offline service worker fallback › keeps normal online navigation working
+[WebServer] [26/Nov/2026 23:29:56] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:57] "POST /api/auth/login/ HTTP/1.1" 200 725
+
+[WebServer] [26/Nov/2026 23:29:58] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:58] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:29:58] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:58] "GET /api/sync/pull/ HTTP/1.1" 200 17424
+
+[WebServer] [26/Nov/2026 23:29:58] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A27%3A58.170563%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:29:58] "GET /api/sync/pull/?since=2026-11-26T21%3A27%3A58.170563%2B00%3A00 HTTP/1.1" 200 15445
+
+[WebServer] [26/Nov/2026 23:29:58] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:29:59] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:29:59] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:30:00] "GET /api/sync/pull/?since=2026-11-26T21%3A27%3A58.170563%2B00%3A00 HTTP/1.1" 200 15445
+
+[28/82] e2e/offline.spec.ts:93:7 › Offline service worker fallback › offline reload upgrades to an online session and flushes pending edits
+[WebServer] [26/Nov/2026 23:30:03] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:04] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:30:05] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:05] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:30:05] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:05] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] [26/Nov/2026 23:30:05] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:30:05] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] [26/Nov/2026 23:30:06] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:30:07] "OPTIONS /api/sync/push/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:07] "POST /api/sync/push/ HTTP/1.1" 200 668
+
+[WebServer] [26/Nov/2026 23:30:07] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A28%3A05.896458%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:07] "GET /api/sync/pull/?since=2026-11-26T21%3A28%3A05.896458%2B00%3A00 HTTP/1.1" 200 10946
+
+[WebServer] [26/Nov/2026 23:30:07] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:30:07] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 482
+
+[29/82] e2e/offline.spec.ts:151:7 › Offline service worker fallback › initial download error banner retries and completes
+[WebServer] [26/Nov/2026 23:30:11] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:30:12] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:30:13] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] [26/Nov/2026 23:30:13] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A28%3A13.148070%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:13] "GET /api/sync/pull/?since=2026-11-26T21%3A28%3A13.148070%2B00%3A00 HTTP/1.1" 200 10464
+
+[WebServer] [26/Nov/2026 23:30:13] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:30:14] "GET /api/sync/pull/?since=2026-11-26T21%3A28%3A13.148070%2B00%3A00 HTTP/1.1" 200 10464
+
+[30/82] e2e/offline.spec.ts:186:7 › Offline service worker fallback › offline login upgrades to an online session after reconnection
+[WebServer] [26/Nov/2026 23:30:18] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:18] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:30:19] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:19] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:30:19] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:19] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] [26/Nov/2026 23:30:20] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A28%3A19.690890%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:20] "GET /api/sync/pull/?since=2026-11-26T21%3A28%3A19.690890%2B00%3A00 HTTP/1.1" 200 10464
+
+[WebServer] [26/Nov/2026 23:30:20] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:30:20] "GET /api/sync/pull/?since=2026-11-26T21%3A28%3A19.690890%2B00%3A00 HTTP/1.1" 200 10464
+
+[WebServer] [26/Nov/2026 23:30:22] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:30:23] "OPTIONS /api/sync/push/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:23] "POST /api/sync/push/ HTTP/1.1" 200 662
+
+[WebServer] [26/Nov/2026 23:30:23] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A28%3A20.574464%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:23] "GET /api/sync/pull/?since=2026-11-26T21%3A28%3A20.574464%2B00%3A00 HTTP/1.1" 200 10940
+
+[WebServer] [26/Nov/2026 23:30:23] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:30:23] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 476
+
+[31/82] e2e/offline.spec.ts:247:7 › Offline service worker fallback › offline attendance save queues and reaches the server after reconnection
+[WebServer] [26/Nov/2026 23:30:27] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:30:27] "GET /api/records/?date=2026-11-26 HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:30:28] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:28] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:30:29] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:29] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:30:29] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:29] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] [26/Nov/2026 23:30:29] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A28%3A29.388296%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:30] "GET /api/sync/pull/?since=2026-11-26T21%3A28%3A29.388296%2B00%3A00 HTTP/1.1" 200 10464
+
+[WebServer] [26/Nov/2026 23:30:30] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:30:31] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:30:31] "OPTIONS /api/sync/push/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:31] "POST /api/sync/push/ HTTP/1.1" 200 1169
+
+[WebServer] [26/Nov/2026 23:30:31] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A28%3A29.967377%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:31] "GET /api/sync/pull/?since=2026-11-26T21%3A28%3A29.967377%2B00%3A00 HTTP/1.1" 200 11443
+
+[WebServer] [26/Nov/2026 23:30:31] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:30:31] "GET /api/records/?date=2026-11-26 HTTP/1.1" 200 931
+
+[32/82] e2e/outbox-modal.spec.ts:11:7 › Outbox details modal › a permanently rejected op appears with its reason and can be dropped
+[WebServer] [26/Nov/2026 23:30:35] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:36] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:30:37] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:37] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:30:37] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:37] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] [26/Nov/2026 23:30:37] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A28%3A37.190822%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:38] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:30:38] "GET /api/sync/pull/?since=2026-11-26T21%3A28%3A37.190822%2B00%3A00 HTTP/1.1" 200 10464
+
+[33/82] e2e/pages.spec.ts:12:7 › Role-based page coverage › admin can load every primary page shell
+[WebServer] [26/Nov/2026 23:30:45] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:46] "POST /api/auth/login/ HTTP/1.1" 200 725
+
+[WebServer] [26/Nov/2026 23:30:46] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:46] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:30:47] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:47] "GET /api/sync/pull/ HTTP/1.1" 200 17424
+
+[WebServer] [26/Nov/2026 23:30:47] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:30:47] "GET /api/sync/pull/ HTTP/1.1" 200 17424
+
+[WebServer] [26/Nov/2026 23:30:47] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:30:48] "GET /api/sync/pull/ HTTP/1.1" 200 17424
+
+[WebServer] [26/Nov/2026 23:30:48] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:30:48] "GET /api/sync/pull/ HTTP/1.1" 200 17424
+
+[WebServer] [26/Nov/2026 23:30:49] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:30:49] "GET /api/sync/pull/ HTTP/1.1" 200 17424
+
+[WebServer] [26/Nov/2026 23:30:49] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:30:49] "GET /api/sync/pull/ HTTP/1.1" 200 17424
+
+[WebServer] [26/Nov/2026 23:30:50] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:30:50] "GET /api/sync/pull/ HTTP/1.1" 200 17424
+
+[WebServer] [26/Nov/2026 23:30:50] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:30:50] "GET /api/sync/pull/ HTTP/1.1" 200 17424
+
+[WebServer] [26/Nov/2026 23:30:51] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:30:51] "OPTIONS /api/users/teachers/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:51] "GET /api/users/teachers/ HTTP/1.1" 200 1139
+
+[WebServer] [26/Nov/2026 23:30:51] "OPTIONS /api/users/staff-members/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:51] "GET /api/users/staff-members/ HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:30:51] "GET /api/sync/pull/ HTTP/1.1" 200 17424
+
+[WebServer] [26/Nov/2026 23:30:51] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:30:51] "OPTIONS /api/students/?paginated=1&page=1 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:51] "GET /api/students/?paginated=1&page=1 HTTP/1.1" 200 2501
+
+[WebServer] [26/Nov/2026 23:30:51] "GET /api/sync/pull/ HTTP/1.1" 200 17424
+
+[WebServer] [26/Nov/2026 23:30:51] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:30:52] "GET /api/sync/pull/ HTTP/1.1" 200 17424
+
+[WebServer] [26/Nov/2026 23:30:52] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A28%3A51.993661%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:52] "GET /api/sync/pull/?since=2026-11-26T21%3A28%3A51.993661%2B00%3A00 HTTP/1.1" 200 15445
+
+[WebServer] [26/Nov/2026 23:30:53] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:30:53] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A28%3A52.498316%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:53] "GET /api/sync/pull/?since=2026-11-26T21%3A28%3A52.498316%2B00%3A00 HTTP/1.1" 200 15445
+
+[WebServer] [26/Nov/2026 23:30:53] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:30:53] "GET /api/sync/pull/?since=2026-11-26T21%3A28%3A52.498316%2B00%3A00 HTTP/1.1" 200 15445
+
+[WebServer] [26/Nov/2026 23:30:54] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:30:54] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A28%3A53.858080%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:54] "GET /api/sync/pull/?since=2026-11-26T21%3A28%3A53.858080%2B00%3A00 HTTP/1.1" 200 15445
+
+[WebServer] [26/Nov/2026 23:30:54] "OPTIONS /api/sync/push/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:54] "POST /api/sync/push/ HTTP/1.1" 200 506
+
+[34/82] e2e/pages.spec.ts:40:7 › Role-based page coverage › teacher sees only owned data and is blocked from foreign student detail
+[WebServer] [26/Nov/2026 23:30:58] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:58] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:30:59] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:59] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:30:59] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:30:59] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] [26/Nov/2026 23:31:00] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A28%3A59.712285%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:00] "GET /api/sync/pull/?since=2026-11-26T21%3A28%3A59.712285%2B00%3A00 HTTP/1.1" 200 10464
+
+[WebServer] [26/Nov/2026 23:31:00] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:31:00] "GET /api/sync/pull/?since=2026-11-26T21%3A28%3A59.712285%2B00%3A00 HTTP/1.1" 200 10464
+
+[WebServer] [26/Nov/2026 23:31:00] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:31:01] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:31:01] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:31:02] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:31:02] "GET /api/sync/pull/?since=2026-11-26T21%3A28%3A59.712285%2B00%3A00 HTTP/1.1" 200 10464
+
+[35/82] e2e/pages.spec.ts:63:7 › Role-based page coverage › student can access the student-facing pages and shared pages
+[WebServer] [26/Nov/2026 23:31:06] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:07] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:31:07] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:07] "GET /api/auth/me/ HTTP/1.1" 200 370
+
+[WebServer] [26/Nov/2026 23:31:07] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:08] "GET /api/sync/pull/ HTTP/1.1" 200 12429
+
+[WebServer] [26/Nov/2026 23:31:08] "GET /api/auth/me/ HTTP/1.1" 200 370
+
+[WebServer] [26/Nov/2026 23:31:08] "GET /api/sync/pull/ HTTP/1.1" 200 12429
+
+[WebServer] [26/Nov/2026 23:31:09] "GET /api/auth/me/ HTTP/1.1" 200 370
+
+[WebServer] [26/Nov/2026 23:31:09] "GET /api/sync/pull/ HTTP/1.1" 200 12429
+
+[WebServer] [26/Nov/2026 23:31:09] "GET /api/auth/me/ HTTP/1.1" 200 370
+
+[WebServer] [26/Nov/2026 23:31:09] "GET /api/sync/pull/ HTTP/1.1" 200 12429
+
+[WebServer] [26/Nov/2026 23:31:10] "GET /api/auth/me/ HTTP/1.1" 200 370
+
+[WebServer] [26/Nov/2026 23:31:10] "GET /api/sync/pull/ HTTP/1.1" 200 12429
+
+[WebServer] [26/Nov/2026 23:31:10] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A29%3A10.257342%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:10] "GET /api/sync/pull/?since=2026-11-26T21%3A29%3A10.257342%2B00%3A00 HTTP/1.1" 200 10450
+
+[36/82] e2e/parent.spec.ts:22:7 › Parent multi-child access › parent API lists only linked children and is denied others
+[WebServer] [26/Nov/2026 23:31:14] "POST /api/auth/login/ HTTP/1.1" 200 727
+
+[WebServer] [26/Nov/2026 23:31:14] "GET /api/students/ HTTP/1.1" 200 1661
+
+[WebServer] [26/Nov/2026 23:31:14] "GET /api/students/44444444-4444-4444-8444-444444444444/ HTTP/1.1" 200 841
+
+[WebServer] Forbidden: /api/students/55555555-5555-4555-8555-555555555555/
+
+[WebServer] [26/Nov/2026 23:31:14] "GET /api/students/55555555-5555-4555-8555-555555555555/ HTTP/1.1" 403 217
+
+[WebServer] Forbidden: /api/students/55555555-5555-4555-8555-555555555555/
+
+[WebServer] [26/Nov/2026 23:31:14] "PATCH /api/students/55555555-5555-4555-8555-555555555555/ HTTP/1.1" 403 217
+
+[37/82] e2e/parent.spec.ts:58:7 › Parent multi-child access › parent initial download scopes local data to linked children only
+[WebServer] [26/Nov/2026 23:31:16] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:16] "POST /api/auth/login/ HTTP/1.1" 200 727
+
+[WebServer] [26/Nov/2026 23:31:17] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:17] "GET /api/auth/me/ HTTP/1.1" 200 496
+
+[WebServer] [26/Nov/2026 23:31:17] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:17] "GET /api/sync/pull/ HTTP/1.1" 200 15709
+
+[WebServer] [26/Nov/2026 23:31:17] "GET /api/auth/me/ HTTP/1.1" 200 496
+
+[WebServer] [26/Nov/2026 23:31:17] "GET /api/sync/pull/ HTTP/1.1" 200 15709
+
+[WebServer] [26/Nov/2026 23:31:17] "GET /api/auth/me/ HTTP/1.1" 200 496
+
+[WebServer] [26/Nov/2026 23:31:18] "GET /api/sync/pull/ HTTP/1.1" 200 15709
+
+[WebServer] [26/Nov/2026 23:31:18] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A29%3A17.933808%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:18] "GET /api/sync/pull/?since=2026-11-26T21%3A29%3A17.933808%2B00%3A00 HTTP/1.1" 200 13615
+
+[38/82] e2e/parent.spec.ts:111:7 › Parent multi-child access › parent offline hard-reload boots offline session and serves both linked children locally
+[WebServer] [26/Nov/2026 23:31:23] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:23] "POST /api/auth/login/ HTTP/1.1" 200 727
+
+[WebServer] [26/Nov/2026 23:31:23] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:23] "GET /api/auth/me/ HTTP/1.1" 200 496
+
+[WebServer] [26/Nov/2026 23:31:23] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:24] "GET /api/sync/pull/ HTTP/1.1" 200 15709
+
+[WebServer] [26/Nov/2026 23:31:24] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A29%3A23.999919%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:24] "GET /api/auth/me/ HTTP/1.1" 200 496
+
+[WebServer] [26/Nov/2026 23:31:24] "GET /api/sync/pull/?since=2026-11-26T21%3A29%3A23.999919%2B00%3A00 HTTP/1.1" 200 13615
+
+[39/82] e2e/parent.spec.ts:153:7 › Parent multi-child access › parent signs in and reaches the dashboard
+[WebServer] [26/Nov/2026 23:31:27] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:27] "POST /api/auth/login/ HTTP/1.1" 200 727
+
+[WebServer] [26/Nov/2026 23:31:27] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:27] "GET /api/auth/me/ HTTP/1.1" 200 496
+
+[WebServer] [26/Nov/2026 23:31:27] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:27] "GET /api/sync/pull/ HTTP/1.1" 200 15709
+
+[WebServer] [26/Nov/2026 23:31:28] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A29%3A27.908628%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:28] "GET /api/sync/pull/?since=2026-11-26T21%3A29%3A27.908628%2B00%3A00 HTTP/1.1" 200 13615
+
+[40/82] e2e/persistence-progress.spec.ts:62:7 › Saving and page progress regressions › historical evaluation: prefill, save 90, reload, regrade, no duplicate
+[WebServer] [26/Nov/2026 23:31:30] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:31] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:31:31] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:31] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:31:31] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:31] "GET /api/sync/pull/ HTTP/1.1" 200 14214
+
+[WebServer] [26/Nov/2026 23:31:31] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A29%3A31.685123%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:32] "GET /api/sync/pull/?since=2026-11-26T21%3A29%3A31.685123%2B00%3A00 HTTP/1.1" 200 12120
+
+[WebServer] [26/Nov/2026 23:31:32] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:31:32] "GET /api/sync/pull/?since=2026-11-26T21%3A29%3A31.685123%2B00%3A00 HTTP/1.1" 200 12120
+
+[WebServer] [26/Nov/2026 23:31:32] "OPTIONS /api/sync/push/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:32] "POST /api/sync/push/ HTTP/1.1" 200 634
+
+[WebServer] [26/Nov/2026 23:31:32] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A29%3A32.364598%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:32] "GET /api/sync/pull/?since=2026-11-26T21%3A29%3A32.364598%2B00%3A00 HTTP/1.1" 200 12139
+
+[WebServer] [26/Nov/2026 23:31:33] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:31:33] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 482
+
+[WebServer] [26/Nov/2026 23:31:33] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:31:33] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:31:33] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A29%3A32.866580%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:33] "GET /api/sync/pull/?since=2026-11-26T21%3A29%3A32.866580%2B00%3A00 HTTP/1.1" 200 12139
+
+[WebServer] [26/Nov/2026 23:31:34] "POST /api/sync/push/ HTTP/1.1" 200 634
+
+[WebServer] [26/Nov/2026 23:31:34] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A29%3A33.601715%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:34] "GET /api/sync/pull/?since=2026-11-26T21%3A29%3A33.601715%2B00%3A00 HTTP/1.1" 200 12139
+
+[WebServer] [26/Nov/2026 23:31:34] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:31:34] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 482
+
+[41/82] e2e/persistence-progress.spec.ts:87:7 › Saving and page progress regressions › attendance and memorization/revision edits persist and refresh student details
+[WebServer] [26/Nov/2026 23:31:37] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:37] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:31:37] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:37] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:31:37] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:38] "GET /api/sync/pull/ HTTP/1.1" 200 14214
+
+[WebServer] [26/Nov/2026 23:31:38] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A29%3A38.002416%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:38] "GET /api/sync/pull/?since=2026-11-26T21%3A29%3A38.002416%2B00%3A00 HTTP/1.1" 200 12120
+
+[WebServer] [26/Nov/2026 23:31:38] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:31:38] "GET /api/sync/pull/?since=2026-11-26T21%3A29%3A38.002416%2B00%3A00 HTTP/1.1" 200 12120
+
+[WebServer] [26/Nov/2026 23:31:39] "OPTIONS /api/sync/push/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:39] "POST /api/sync/push/ HTTP/1.1" 200 1173
+
+[WebServer] [26/Nov/2026 23:31:39] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A29%3A38.744289%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:39] "GET /api/sync/pull/?since=2026-11-26T21%3A29%3A38.744289%2B00%3A00 HTTP/1.1" 200 12154
+
+[WebServer] [26/Nov/2026 23:31:39] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:31:39] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A29%3A39.294590%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:39] "GET /api/sync/pull/?since=2026-11-26T21%3A29%3A39.294590%2B00%3A00 HTTP/1.1" 200 12154
+
+[WebServer] [26/Nov/2026 23:31:39] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:31:40] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A29%3A39.653316%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:40] "GET /api/sync/pull/?since=2026-11-26T21%3A29%3A39.653316%2B00%3A00 HTTP/1.1" 200 12154
+
+[WebServer] [26/Nov/2026 23:31:40] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:31:40] "GET /api/sync/pull/?since=2026-11-26T21%3A29%3A39.653316%2B00%3A00 HTTP/1.1" 200 12154
+
+[42/82] e2e/persistence-progress.spec.ts:109:7 › Saving and page progress regressions › student dashboard, monthly plan and reload show assigned and completed workload
+[WebServer] [26/Nov/2026 23:31:43] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:43] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:31:44] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:44] "GET /api/auth/me/ HTTP/1.1" 200 370
+
+[WebServer] [26/Nov/2026 23:31:44] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:44] "GET /api/sync/pull/ HTTP/1.1" 200 14200
+
+[WebServer] [26/Nov/2026 23:31:44] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A29%3A44.117824%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:44] "GET /api/sync/pull/?since=2026-11-26T21%3A29%3A44.117824%2B00%3A00 HTTP/1.1" 200 12106
+
+[WebServer] [26/Nov/2026 23:31:44] "GET /api/auth/me/ HTTP/1.1" 200 370
+
+[WebServer] [26/Nov/2026 23:31:44] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A29%3A44.504470%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:45] "GET /api/sync/pull/?since=2026-11-26T21%3A29%3A44.504470%2B00%3A00 HTTP/1.1" 200 12106
+
+[WebServer] [26/Nov/2026 23:31:45] "GET /api/auth/me/ HTTP/1.1" 200 370
+
+[WebServer] [26/Nov/2026 23:31:45] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A29%3A44.983399%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:45] "GET /api/sync/pull/?since=2026-11-26T21%3A29%3A44.983399%2B00%3A00 HTTP/1.1" 200 12106
+
+[43/82] e2e/persistence-progress.spec.ts:118:7 › Saving and page progress regressions › period without assignment shows zeros and useful empty message
+[WebServer] [26/Nov/2026 23:31:48] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:48] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:31:49] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:49] "GET /api/auth/me/ HTTP/1.1" 200 370
+
+[WebServer] [26/Nov/2026 23:31:49] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:49] "GET /api/sync/pull/ HTTP/1.1" 200 14200
+
+[WebServer] [26/Nov/2026 23:31:50] "GET /api/auth/me/ HTTP/1.1" 200 370
+
+[WebServer] [26/Nov/2026 23:31:50] "GET /api/sync/pull/ HTTP/1.1" 200 14200
+
+[WebServer] [26/Nov/2026 23:31:50] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A29%3A50.436274%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:50] "GET /api/sync/pull/?since=2026-11-26T21%3A29%3A50.436274%2B00%3A00 HTTP/1.1" 200 12106
+
+[44/82] e2e/persistence-progress.spec.ts:128:7 › Saving and page progress regressions › changing an assignment refreshes required pages and persists after reload
+[WebServer] [26/Nov/2026 23:31:53] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:53] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:31:54] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:54] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:31:54] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:54] "GET /api/sync/pull/ HTTP/1.1" 200 14214
+
+[WebServer] [26/Nov/2026 23:31:54] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A29%3A54.320653%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:54] "GET /api/sync/pull/?since=2026-11-26T21%3A29%3A54.320653%2B00%3A00 HTTP/1.1" 200 12120
+
+[WebServer] [26/Nov/2026 23:31:54] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:31:55] "GET /api/sync/pull/?since=2026-11-26T21%3A29%3A54.320653%2B00%3A00 HTTP/1.1" 200 12120
+
+[WebServer] [26/Nov/2026 23:31:55] "OPTIONS /api/sync/push/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:55] "POST /api/sync/push/ HTTP/1.1" 200 583
+
+[WebServer] [26/Nov/2026 23:31:55] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A29%3A54.970199%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:55] "GET /api/sync/pull/?since=2026-11-26T21%3A29%3A54.970199%2B00%3A00 HTTP/1.1" 200 12121
+
+[WebServer] [26/Nov/2026 23:31:55] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:31:55] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A29%3A55.435094%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:55] "GET /api/sync/pull/?since=2026-11-26T21%3A29%3A55.435094%2B00%3A00 HTTP/1.1" 200 12121
+
+[WebServer] [26/Nov/2026 23:31:56] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:31:56] "GET /api/sync/pull/?since=2026-11-26T21%3A29%3A55.435094%2B00%3A00 HTTP/1.1" 200 12121
+
+[45/82] e2e/persistence-progress.spec.ts:152:7 › Saving and page progress regressions › administrator can re-evaluate a completed exam in the teacher profile
+[WebServer] [26/Nov/2026 23:31:59] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:59] "POST /api/auth/login/ HTTP/1.1" 200 725
+
+[WebServer] [26/Nov/2026 23:31:59] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:59] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:31:59] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:31:59] "GET /api/sync/pull/ HTTP/1.1" 200 19195
+
+[WebServer] [26/Nov/2026 23:32:00] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A29%3A59.828685%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:00] "GET /api/sync/pull/?since=2026-11-26T21%3A29%3A59.828685%2B00%3A00 HTTP/1.1" 200 17101
+
+[WebServer] [26/Nov/2026 23:32:00] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:32:00] "OPTIONS /api/reports/teachers/11111111-1111-4111-8111-111111111111/analytics/?period=all&group_by=month&status=all&sort=name&page=1 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:00] "GET /api/reports/teachers/11111111-1111-4111-8111-111111111111/analytics/?period=all&group_by=month&status=all&sort=name&page=1 HTTP/1.1" 200 6246
+
+[WebServer] [26/Nov/2026 23:32:00] "GET /api/sync/pull/?since=2026-11-26T21%3A29%3A59.828685%2B00%3A00 HTTP/1.1" 200 17101
+
+[WebServer] [26/Nov/2026 23:32:01] "OPTIONS /api/sync/push/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:01] "POST /api/sync/push/ HTTP/1.1" 200 615
+
+[WebServer] [26/Nov/2026 23:32:01] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A30%3A00.755836%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:01] "GET /api/sync/pull/?since=2026-11-26T21%3A30%3A00.755836%2B00%3A00 HTTP/1.1" 200 17101
+
+[WebServer] [26/Nov/2026 23:32:01] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:32:01] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 463
+
+[46/82] e2e/persistence-progress.spec.ts:165:7 › Saving and page progress regressions › offline evaluation create and grade are labelled pending and persist after reconnection
+[WebServer] [26/Nov/2026 23:32:04] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:04] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:32:05] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:05] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:32:05] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:05] "GET /api/sync/pull/ HTTP/1.1" 200 14214
+
+[WebServer] [26/Nov/2026 23:32:05] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A30%3A05.291835%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:10] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:32:10] "OPTIONS /api/sync/push/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:10] "POST /api/sync/push/ HTTP/1.1" 200 1214
+
+[WebServer] [26/Nov/2026 23:32:10] "GET /api/sync/pull/?since=2026-11-26T21%3A30%3A05.291835%2B00%3A00 HTTP/1.1" 200 12589
+
+[WebServer] [26/Nov/2026 23:32:11] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:32:11] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 906
+
+[WebServer] [26/Nov/2026 23:32:11] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:32:11] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A30%3A10.712334%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:11] "GET /api/sync/pull/?since=2026-11-26T21%3A30%3A10.712334%2B00%3A00 HTTP/1.1" 200 12589
+
+[47/82] e2e/persistence-progress.spec.ts:194:7 › Saving and page progress regressions › storage failure rolls back the grade and outbox together and stops loading
+[WebServer] [26/Nov/2026 23:32:14] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:14] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:32:14] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:14] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:32:14] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:15] "GET /api/sync/pull/ HTTP/1.1" 200 14214
+
+[WebServer] [26/Nov/2026 23:32:15] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A30%3A14.949841%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:15] "GET /api/sync/pull/?since=2026-11-26T21%3A30%3A14.949841%2B00%3A00 HTTP/1.1" 200 12120
+
+[WebServer] [26/Nov/2026 23:32:15] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:32:15] "GET /api/sync/pull/?since=2026-11-26T21%3A30%3A14.949841%2B00%3A00 HTTP/1.1" 200 12120
+
+[WebServer] [26/Nov/2026 23:32:16] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:32:16] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:32:16] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A30%3A15.585258%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:16] "GET /api/sync/pull/?since=2026-11-26T21%3A30%3A15.585258%2B00%3A00 HTTP/1.1" 200 12120
+
+[WebServer] [26/Nov/2026 23:32:16] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:32:16] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 463
+
+[48/82] e2e/persistence-progress.spec.ts:216:9 › Saving and page progress regressions › validation failure shows error, keeps form open, and stops loading
+[WebServer] [26/Nov/2026 23:32:19] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:19] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:32:20] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:20] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:32:20] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:20] "GET /api/sync/pull/ HTTP/1.1" 200 14214
+
+[WebServer] [26/Nov/2026 23:32:20] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:32:20] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A30%3A20.327716%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:20] "GET /api/sync/pull/?since=2026-11-26T21%3A30%3A20.327716%2B00%3A00 HTTP/1.1" 200 12120
+
+[WebServer] [26/Nov/2026 23:32:21] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:32:21] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:32:21] "GET /api/sync/pull/?since=2026-11-26T21%3A30%3A20.920380%2B00%3A00 HTTP/1.1" 200 12120
+
+[49/82] e2e/persistence-progress.spec.ts:216:9 › Saving and page progress regressions › forbidden failure shows error, keeps form open, and stops loading
+[WebServer] [26/Nov/2026 23:32:24] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:25] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:32:25] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:25] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:32:25] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:25] "GET /api/sync/pull/ HTTP/1.1" 200 14214
+
+[WebServer] [26/Nov/2026 23:32:26] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:32:26] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A30%3A25.664917%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:26] "GET /api/sync/pull/?since=2026-11-26T21%3A30%3A25.664917%2B00%3A00 HTTP/1.1" 200 12120
+
+[WebServer] [26/Nov/2026 23:32:26] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:32:26] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:32:27] "GET /api/sync/pull/?since=2026-11-26T21%3A30%3A26.247342%2B00%3A00 HTTP/1.1" 200 12120
+
+[50/82] e2e/persistence-progress.spec.ts:216:9 › Saving and page progress regressions › network failure shows error, keeps form open, and stops loading
+[WebServer] [26/Nov/2026 23:32:29] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:30] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:32:30] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:30] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:32:30] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:30] "GET /api/sync/pull/ HTTP/1.1" 200 14214
+
+[WebServer] [26/Nov/2026 23:32:31] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A30%3A30.629387%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:31] "GET /api/sync/pull/?since=2026-11-26T21%3A30%3A30.629387%2B00%3A00 HTTP/1.1" 200 12120
+
+[WebServer] [26/Nov/2026 23:32:31] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:32:31] "GET /api/sync/pull/?since=2026-11-26T21%3A30%3A30.629387%2B00%3A00 HTTP/1.1" 200 12120
+
+[51/82] e2e/persistence-progress.spec.ts:216:9 › Saving and page progress regressions › conflict failure shows error, keeps form open, and stops loading
+[WebServer] [26/Nov/2026 23:32:34] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:34] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:32:35] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:35] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:32:35] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:35] "GET /api/sync/pull/ HTTP/1.1" 200 14214
+
+[WebServer] [26/Nov/2026 23:32:36] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:32:36] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A30%3A35.406790%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:36] "GET /api/sync/pull/?since=2026-11-26T21%3A30%3A35.406790%2B00%3A00 HTTP/1.1" 200 12120
+
+[52/82] e2e/progress-save.spec.ts:11:7 › Additional persistence and date coverage › memorization and revision progress forms both save and survive reload
+[WebServer] [26/Nov/2026 23:32:38] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:39] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:32:39] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:39] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:32:39] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:39] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] [26/Nov/2026 23:32:40] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A30%3A39.867147%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:40] "GET /api/sync/pull/?since=2026-11-26T21%3A30%3A39.867147%2B00%3A00 HTTP/1.1" 200 10349
+
+[WebServer] [26/Nov/2026 23:32:40] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:32:40] "GET /api/sync/pull/?since=2026-11-26T21%3A30%3A39.867147%2B00%3A00 HTTP/1.1" 200 10349
+
+[WebServer] [26/Nov/2026 23:32:41] "OPTIONS /api/sync/push/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:41] "POST /api/sync/push/ HTTP/1.1" 200 625
+
+[WebServer] [26/Nov/2026 23:32:41] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A30%3A40.525150%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:41] "GET /api/sync/pull/?since=2026-11-26T21%3A30%3A40.525150%2B00%3A00 HTTP/1.1" 200 10787
+
+[WebServer] [26/Nov/2026 23:32:42] "POST /api/sync/push/ HTTP/1.1" 200 627
+
+[WebServer] [26/Nov/2026 23:32:42] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A30%3A41.326266%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:42] "GET /api/sync/pull/?since=2026-11-26T21%3A30%3A41.326266%2B00%3A00 HTTP/1.1" 200 11228
+
+[WebServer] [26/Nov/2026 23:32:42] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:32:42] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A30%3A42.214412%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:42] "GET /api/sync/pull/?since=2026-11-26T21%3A30%3A42.214412%2B00%3A00 HTTP/1.1" 200 11228
+
+[53/82] e2e/progress-save.spec.ts:35:7 › Additional persistence and date coverage › student workload remains readable on mobile after reload
+[WebServer] [26/Nov/2026 23:32:45] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:45] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:32:45] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:45] "GET /api/auth/me/ HTTP/1.1" 200 370
+
+[WebServer] [26/Nov/2026 23:32:45] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:46] "GET /api/sync/pull/ HTTP/1.1" 200 12429
+
+[WebServer] [26/Nov/2026 23:32:46] "GET /api/auth/me/ HTTP/1.1" 200 370
+
+[WebServer] [26/Nov/2026 23:32:46] "GET /api/sync/pull/ HTTP/1.1" 200 12429
+
+[WebServer] [26/Nov/2026 23:32:46] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A30%3A46.417694%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:46] "GET /api/sync/pull/?since=2026-11-26T21%3A30%3A46.417694%2B00%3A00 HTTP/1.1" 200 10335
+
+[54/82] e2e/progress-save.spec.ts:48:7 › Additional persistence and date coverage › monthly progress includes the last day of the month in Gaza timezone
+[WebServer] [26/Nov/2026 23:32:49] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:49] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:32:50] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:50] "GET /api/auth/me/ HTTP/1.1" 200 370
+
+[WebServer] [26/Nov/2026 23:32:50] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:50] "GET /api/sync/pull/ HTTP/1.1" 200 13769
+
+[WebServer] [26/Nov/2026 23:32:50] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A30%3A50.250612%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:50] "GET /api/auth/me/ HTTP/1.1" 200 370
+
+[WebServer] [26/Nov/2026 23:32:50] "GET /api/sync/pull/?since=2026-11-26T21%3A30%3A50.250612%2B00%3A00 HTTP/1.1" 200 11675
+
+[55/82] e2e/regressions.spec.ts:12:7 › Confirmed regression coverage › empty teacher submission stays open and shows local validation
+[WebServer] [26/Nov/2026 23:32:53] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:53] "POST /api/auth/login/ HTTP/1.1" 200 725
+
+[WebServer] [26/Nov/2026 23:32:54] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:54] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:32:54] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:54] "GET /api/sync/pull/ HTTP/1.1" 200 17424
+
+[WebServer] [26/Nov/2026 23:32:54] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A30%3A54.330499%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:54] "GET /api/sync/pull/?since=2026-11-26T21%3A30%3A54.330499%2B00%3A00 HTTP/1.1" 200 15330
+
+[WebServer] [26/Nov/2026 23:32:55] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:32:55] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A30%3A54.833946%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:55] "GET /api/sync/pull/?since=2026-11-26T21%3A30%3A54.833946%2B00%3A00 HTTP/1.1" 200 15330
+
+[56/82] e2e/regressions.spec.ts:30:7 › Confirmed regression coverage › empty course submission stays open and shows local validation
+[WebServer] [26/Nov/2026 23:32:58] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:58] "POST /api/auth/login/ HTTP/1.1" 200 725
+
+[WebServer] [26/Nov/2026 23:32:59] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:59] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:32:59] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:59] "GET /api/sync/pull/ HTTP/1.1" 200 17424
+
+[WebServer] [26/Nov/2026 23:32:59] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A30%3A59.181890%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:32:59] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:33:00] "GET /api/sync/pull/?since=2026-11-26T21%3A30%3A59.181890%2B00%3A00 HTTP/1.1" 200 15330
+
+[57/82] e2e/regressions.spec.ts:46:7 › Confirmed regression coverage › evaluation scheduling uses month and grading records the actual date
+[WebServer] [26/Nov/2026 23:33:02] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:02] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:33:03] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:03] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:33:03] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:03] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] [26/Nov/2026 23:33:03] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:33:03] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A31%3A03.259053%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:03] "GET /api/sync/pull/?since=2026-11-26T21%3A31%3A03.259053%2B00%3A00 HTTP/1.1" 200 10349
+
+[WebServer] [26/Nov/2026 23:33:04] "OPTIONS /api/sync/push/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:04] "POST /api/sync/push/ HTTP/1.1" 200 639
+
+[WebServer] [26/Nov/2026 23:33:04] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A31%3A03.843033%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:04] "GET /api/sync/pull/?since=2026-11-26T21%3A31%3A03.843033%2B00%3A00 HTTP/1.1" 200 10802
+
+[WebServer] [26/Nov/2026 23:33:08] "POST /api/sync/push/ HTTP/1.1" 200 647
+
+[WebServer] [26/Nov/2026 23:33:08] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A31%3A04.402006%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:08] "GET /api/sync/pull/?since=2026-11-26T21%3A31%3A04.402006%2B00%3A00 HTTP/1.1" 200 10810
+
+[58/82] e2e/regressions.spec.ts:74:7 › Confirmed regression coverage › monthly report modal closes with Escape
+[WebServer] [26/Nov/2026 23:33:11] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:11] "POST /api/auth/login/ HTTP/1.1" 200 725
+
+[WebServer] [26/Nov/2026 23:33:12] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:12] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:33:12] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:12] "GET /api/sync/pull/ HTTP/1.1" 200 17424
+
+[WebServer] [26/Nov/2026 23:33:12] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A31%3A12.262988%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:12] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:33:13] "GET /api/sync/pull/?since=2026-11-26T21%3A31%3A12.262988%2B00%3A00 HTTP/1.1" 200 15330
+
+[59/82] e2e/session-expiry.spec.ts:11:7 › Session expiry mid-use › a dead access+refresh pair bounces to login with the expiry reason
+[WebServer] [26/Nov/2026 23:33:15] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:15] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:33:16] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:16] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:33:16] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:16] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] Unauthorized: /api/auth/me/
+
+[WebServer] [26/Nov/2026 23:33:16] "GET /api/auth/me/ HTTP/1.1" 401 378
+
+[WebServer] [26/Nov/2026 23:33:16] "OPTIONS /api/auth/token/refresh/ HTTP/1.1" 200 0
+
+[WebServer] Unauthorized: /api/sync/pull/
+
+[WebServer] [26/Nov/2026 23:33:16] "GET /api/sync/pull/ HTTP/1.1" 401 378
+
+[WebServer] Unauthorized: /api/auth/token/refresh/
+[WebServer] [26/Nov/2026 23:33:16] "POST /api/auth/token/refresh/ HTTP/1.1" 401 132
+
+[60/82] e2e/session-expiry.spec.ts:37:7 › Session expiry mid-use › an expired access token with a live refresh token heals silently
+[WebServer] [26/Nov/2026 23:33:19] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:19] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:33:20] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:20] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:33:20] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:20] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] [26/Nov/2026 23:33:20] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A31%3A20.168059%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] Unauthorized: /api/sync/pull/
+
+[WebServer] [26/Nov/2026 23:33:20] "GET /api/sync/pull/?since=2026-11-26T21%3A31%3A20.168059%2B00%3A00 HTTP/1.1" 401 378
+
+[WebServer] [26/Nov/2026 23:33:20] "OPTIONS /api/auth/token/refresh/ HTTP/1.1" 200 0
+
+[WebServer] Unauthorized: /api/auth/me/
+[WebServer] [26/Nov/2026 23:33:20] "GET /api/auth/me/ HTTP/1.1" 401 378
+
+[WebServer] [26/Nov/2026 23:33:20] "POST /api/auth/token/refresh/ HTTP/1.1" 200 582
+
+[WebServer] [26/Nov/2026 23:33:20] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:33:21] "GET /api/sync/pull/?since=2026-11-26T21%3A31%3A20.168059%2B00%3A00 HTTP/1.1" 200 10349
+
+[61/82] e2e/student-chat.spec.ts:12:7 › Teacher-student chat page › teacher opens the chat, sees the empty state, sends a message that persists
+[WebServer] [26/Nov/2026 23:33:23] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:23] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:33:24] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:24] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:33:24] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:24] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] [26/Nov/2026 23:33:24] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:33:24] "OPTIONS /api/notifications/conversations/33333333-3333-4333-8333-333333333333/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:24] "GET /api/notifications/conversations/33333333-3333-4333-8333-333333333333/ HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:33:24] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] [26/Nov/2026 23:33:24] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A31%3A24.687407%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:25] "GET /api/sync/pull/?since=2026-11-26T21%3A31%3A24.687407%2B00%3A00 HTTP/1.1" 200 10349
+
+[WebServer] [26/Nov/2026 23:33:25] "OPTIONS /api/notifications/conversations/33333333-3333-4333-8333-333333333333/reply/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:25] "POST /api/notifications/conversations/33333333-3333-4333-8333-333333333333/reply/ HTTP/1.1" 201 177
+
+[WebServer] [26/Nov/2026 23:33:25] "GET /api/notifications/conversations/33333333-3333-4333-8333-333333333333/ HTTP/1.1" 200 285
+
+[WebServer] [26/Nov/2026 23:33:25] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:33:25] "GET /api/notifications/conversations/33333333-3333-4333-8333-333333333333/ HTTP/1.1" 200 285
+
+[WebServer] [26/Nov/2026 23:33:25] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A31%3A24.983366%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:25] "GET /api/sync/pull/?since=2026-11-26T21%3A31%3A24.983366%2B00%3A00 HTTP/1.1" 200 10349
+
+[62/82] e2e/student-eval-detail.spec.ts:12:7 › Student evaluation detail page › a graded evaluation opens its detail from the list; a bad id shows the empty state
+[WebServer] [26/Nov/2026 23:33:27] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:33:27] "POST /api/evaluations/ HTTP/1.1" 201 496
+
+[WebServer] [26/Nov/2026 23:33:27] "PATCH /api/evaluations/c3cf86f3-17d8-4ef5-a3ae-e4622018d4cf/ HTTP/1.1" 200 501
+
+[WebServer] [26/Nov/2026 23:33:28] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:28] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:33:29] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:29] "GET /api/auth/me/ HTTP/1.1" 200 370
+
+[WebServer] [26/Nov/2026 23:33:29] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:29] "GET /api/sync/pull/ HTTP/1.1" 200 12932
+
+[WebServer] [26/Nov/2026 23:33:29] "GET /api/auth/me/ HTTP/1.1" 200 370
+
+[WebServer] [26/Nov/2026 23:33:29] "GET /api/sync/pull/ HTTP/1.1" 200 12932
+
+[WebServer] [26/Nov/2026 23:33:29] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A31%3A29.557796%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:29] "GET /api/sync/pull/?since=2026-11-26T21%3A31%3A29.557796%2B00%3A00 HTTP/1.1" 200 10838
+
+[WebServer] [26/Nov/2026 23:33:30] "GET /api/auth/me/ HTTP/1.1" 200 370
+
+[WebServer] [26/Nov/2026 23:33:30] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A31%3A29.862157%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:30] "GET /api/sync/pull/?since=2026-11-26T21%3A31%3A29.862157%2B00%3A00 HTTP/1.1" 200 10838
+
+[63/82] e2e/sync-conflict.spec.ts:32:7 › Last-write conflict between two devices › two offline grades of the same evaluation converge to one server truth
+[WebServer] [26/Nov/2026 23:33:32] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:33:32] "POST /api/evaluations/ HTTP/1.1" 201 465
+
+[WebServer] [26/Nov/2026 23:33:33] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:33] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:33:33] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:33] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:33:33] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:34] "GET /api/sync/pull/ HTTP/1.1" 200 12910
+
+[WebServer] [26/Nov/2026 23:33:34] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:33:34] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A31%3A33.962609%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:34] "GET /api/sync/pull/?since=2026-11-26T21%3A31%3A33.962609%2B00%3A00 HTTP/1.1" 200 10816
+
+[WebServer] [26/Nov/2026 23:33:35] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:35] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:33:35] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:35] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:33:35] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:35] "GET /api/sync/pull/ HTTP/1.1" 200 12910
+
+[WebServer] [26/Nov/2026 23:33:36] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A31%3A35.785262%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:36] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:33:36] "GET /api/sync/pull/?since=2026-11-26T21%3A31%3A35.785262%2B00%3A00 HTTP/1.1" 200 10816
+
+[WebServer] [26/Nov/2026 23:33:37] "OPTIONS /api/sync/push/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:37] "POST /api/sync/push/ HTTP/1.1" 200 661
+
+[WebServer] [26/Nov/2026 23:33:37] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A31%3A34.554728%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:37] "OPTIONS /api/sync/push/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:37] "POST /api/sync/push/ HTTP/1.1" 200 666
+
+[WebServer] [26/Nov/2026 23:33:37] "GET /api/sync/pull/?since=2026-11-26T21%3A31%3A34.554728%2B00%3A00 HTTP/1.1" 200 10824
+
+[WebServer] [26/Nov/2026 23:33:37] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A31%3A36.376426%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:37] "GET /api/sync/pull/?since=2026-11-26T21%3A31%3A36.376426%2B00%3A00 HTTP/1.1" 200 10824
+
+[WebServer] [26/Nov/2026 23:33:37] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:33:37] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 475
+
+e2e/sync-conflict.spec.ts:32:7 › Last-write conflict between two devices › two offline grades of the same evaluation converge to one server truth
+[conflict] server score after both syncs: 90.00
+
+[conflict] device B push statuses: conflict
+
+[WebServer] [26/Nov/2026 23:33:37] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:33:37] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A31%3A37.385944%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:37] "GET /api/sync/pull/?since=2026-11-26T21%3A31%3A37.385944%2B00%3A00 HTTP/1.1" 200 10824
+
+[64/82] e2e/sync-generation.spec.ts:30:7 › Sync generation reset recovery › generation mismatch wipes and refetches local data while preserving the session
+[WebServer] [26/Nov/2026 23:33:40] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:41] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:33:41] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:41] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:33:41] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:41] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] [26/Nov/2026 23:33:41] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A31%3A41.429346%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:41] "GET /api/sync/pull/?since=2026-11-26T21%3A31%3A41.429346%2B00%3A00 HTTP/1.1" 200 10349
+
+[WebServer] [26/Nov/2026 23:33:42] "POST /api/auth/login/ HTTP/1.1" 200 725
+
+[WebServer] [26/Nov/2026 23:33:42] "PATCH /api/students/33333333-3333-4333-8333-333333333333/ HTTP/1.1" 200 849
+
+[WebServer] [26/Nov/2026 23:33:43] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A31%3A41.804894%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:43] "GET /api/sync/pull/?since=2026-11-26T21%3A31%3A41.804894%2B00%3A00 HTTP/1.1" 200 10357
+
+[WebServer] [26/Nov/2026 23:33:43] "GET /api/sync/pull/ HTTP/1.1" 200 12451
+
+[WebServer] [26/Nov/2026 23:33:43] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:33:43] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A31%3A43.101611%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:43] "GET /api/sync/pull/?since=2026-11-26T21%3A31%3A43.101611%2B00%3A00 HTTP/1.1" 200 10357
+
+[65/82] e2e/sync-generation.spec.ts:79:7 › Sync generation reset recovery › pending offline edit survives a generation reset and reaches the server
+[WebServer] [26/Nov/2026 23:33:45] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:33:45] "GET /api/records/?date=2026-11-26 HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:33:46] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:46] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:33:47] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:47] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:33:47] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:47] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] [26/Nov/2026 23:33:47] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:33:47] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] [26/Nov/2026 23:33:48] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] [26/Nov/2026 23:33:48] "OPTIONS /api/sync/push/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:48] "POST /api/sync/push/ HTTP/1.1" 200 1169
+
+[WebServer] [26/Nov/2026 23:33:48] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A31%3A48.301282%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:48] "GET /api/sync/pull/?since=2026-11-26T21%3A31%3A48.301282%2B00%3A00 HTTP/1.1" 200 11328
+
+[WebServer] [26/Nov/2026 23:33:48] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:33:48] "GET /api/records/?date=2026-11-26 HTTP/1.1" 200 931
+
+[66/82] e2e/sync-resilience.spec.ts:12:7 › Push sync resilience › an aborted push retains the op and delivers it exactly once after recovery
+[WebServer] [26/Nov/2026 23:33:51] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:51] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:33:51] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:51] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:33:51] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:52] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] [26/Nov/2026 23:33:52] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A31%3A51.983166%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:33:52] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:33:52] "GET /api/sync/pull/?since=2026-11-26T21%3A31%3A51.983166%2B00%3A00 HTTP/1.1" 200 10349
+
+[WebServer] [26/Nov/2026 23:33:58] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:33:58] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:33:58] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:33:58] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:33:59] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:34:00] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:34:01] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:34:02] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:34:03] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:34:04] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:34:05] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:34:06] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:34:07] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:34:08] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:34:09] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:34:10] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:34:11] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:34:12] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:34:13] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:34:14] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:34:15] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:34:16] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:34:17] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:34:18] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:34:19] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:34:20] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:34:21] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:34:22] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:34:22] "OPTIONS /api/sync/push/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:34:22] "POST /api/sync/push/ HTTP/1.1" 200 655
+
+[WebServer] [26/Nov/2026 23:34:22] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A31%3A52.619102%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:34:22] "GET /api/sync/pull/?since=2026-11-26T21%3A31%3A52.619102%2B00%3A00 HTTP/1.1" 200 10818
+
+[WebServer] [26/Nov/2026 23:34:23] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 469
+
+[WebServer] [26/Nov/2026 23:34:52] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A32%3A22.614205%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:34:52] "GET /api/sync/pull/?since=2026-11-26T21%3A32%3A22.614205%2B00%3A00 HTTP/1.1" 200 10818
+
+[WebServer] [26/Nov/2026 23:34:58] "GET /api/evaluations/?student_id=33333333-3333-4333-8333-333333333333 HTTP/1.1" 200 469
+
+[67/82] e2e/sync-tabs.spec.ts:11:7 › Cross-tab data sync › an edit in one tab reaches a second tab through the server
+[WebServer] [26/Nov/2026 23:35:02] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:02] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:35:02] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:02] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:35:02] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:02] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] [26/Nov/2026 23:35:03] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A33%3A02.846578%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:03] "GET /api/sync/pull/?since=2026-11-26T21%3A33%3A02.846578%2B00%3A00 HTTP/1.1" 200 10349
+
+[WebServer] [26/Nov/2026 23:35:03] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:35:03] "GET /api/sync/pull/?since=2026-11-26T21%3A33%3A02.846578%2B00%3A00 HTTP/1.1" 200 10349
+
+[WebServer] [26/Nov/2026 23:35:03] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:35:04] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A33%3A03.749154%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:04] "GET /api/sync/pull/?since=2026-11-26T21%3A33%3A03.749154%2B00%3A00 HTTP/1.1" 200 10349
+
+[WebServer] [26/Nov/2026 23:35:04] "OPTIONS /api/sync/push/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:04] "POST /api/sync/push/ HTTP/1.1" 200 668
+
+[WebServer] [26/Nov/2026 23:35:04] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A33%3A04.162657%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:04] "GET /api/sync/pull/?since=2026-11-26T21%3A33%3A04.162657%2B00%3A00 HTTP/1.1" 200 10831
+
+[WebServer] [26/Nov/2026 23:35:33] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A33%3A04.714990%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:33] "GET /api/sync/pull/?since=2026-11-26T21%3A33%3A04.714990%2B00%3A00 HTTP/1.1" 200 10831
+
+[WebServer] [26/Nov/2026 23:35:33] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A33%3A33.545051%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:34] "GET /api/sync/pull/?since=2026-11-26T21%3A33%3A33.545051%2B00%3A00 HTTP/1.1" 200 10831
+
+[68/82] e2e/teacher-analytics.spec.ts:10:7 › Teacher and student analytics › teacher selection, student history and back preserve filters; both reports download
+[WebServer] [26/Nov/2026 23:35:38] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:38] "POST /api/auth/login/ HTTP/1.1" 200 725
+
+[WebServer] [26/Nov/2026 23:35:39] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:39] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:35:39] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:39] "GET /api/sync/pull/ HTTP/1.1" 200 17424
+
+[WebServer] [26/Nov/2026 23:35:39] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:35:39] "GET /api/sync/pull/ HTTP/1.1" 200 17424
+
+[WebServer] [26/Nov/2026 23:35:40] "OPTIONS /api/reports/teachers/11111111-1111-4111-8111-111111111111/analytics/?period=all&group_by=month&status=all&sort=name&page=1 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:40] "GET /api/reports/teachers/11111111-1111-4111-8111-111111111111/analytics/?period=all&group_by=month&status=all&sort=name&page=1 HTTP/1.1" 200 5559
+
+[WebServer] [26/Nov/2026 23:35:40] "GET /api/reports/teachers/11111111-1111-4111-8111-111111111111/analytics/?period=all&group_by=month&status=all&sort=name&page=1 HTTP/1.1" 200 5559
+
+[WebServer] [26/Nov/2026 23:35:40] "GET /api/reports/teachers/11111111-1111-4111-8111-111111111111/analytics/?period=all&group_by=month&status=all&sort=name&page=1 HTTP/1.1" 200 5559
+[WebServer] [26/Nov/2026 23:35:40] "GET /api/reports/teachers/11111111-1111-4111-8111-111111111111/analytics/?period=all&group_by=month&status=all&sort=name&page=1 HTTP/1.1" 200 5559
+
+[WebServer] [26/Nov/2026 23:35:40] "GET /api/reports/teachers/11111111-1111-4111-8111-111111111111/analytics/?period=all&group_by=month&status=all&sort=name&page=1 HTTP/1.1" 200 5559
+
+[WebServer] [26/Nov/2026 23:35:40] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A33%3A39.701123%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:40] "GET /api/sync/pull/?since=2026-11-26T21%3A33%3A39.701123%2B00%3A00 HTTP/1.1" 200 15330
+
+[WebServer] [26/Nov/2026 23:35:40] "GET /api/reports/teachers/11111111-1111-4111-8111-111111111111/analytics/?period=all&group_by=month&status=all&sort=name&page=1 HTTP/1.1" 200 5559
+
+[WebServer] [26/Nov/2026 23:35:40] "GET /api/reports/teachers/11111111-1111-4111-8111-111111111111/analytics/?period=all&group_by=month&status=all&sort=name&page=1 HTTP/1.1" 200 5559
+
+[WebServer] [26/Nov/2026 23:35:40] "GET /api/reports/teachers/11111111-1111-4111-8111-111111111111/analytics/?period=all&group_by=month&status=all&sort=name&page=1 HTTP/1.1" 200 5559
+
+[WebServer] [26/Nov/2026 23:35:40] "OPTIONS /api/reports/teachers/11111111-1111-4111-8111-111111111111/students/33333333-3333-4333-8333-333333333333/analytics/?period=all&group_by=month HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:40] "GET /api/reports/teachers/11111111-1111-4111-8111-111111111111/analytics/?period=all&group_by=month&status=all&sort=name&page=1 HTTP/1.1" 200 5559
+
+[WebServer] [26/Nov/2026 23:35:40] "GET /api/reports/teachers/11111111-1111-4111-8111-111111111111/students/33333333-3333-4333-8333-333333333333/analytics/?period=all&group_by=month HTTP/1.1" 200 8998
+
+[WebServer] [26/Nov/2026 23:35:40] "GET /api/reports/teachers/11111111-1111-4111-8111-111111111111/students/33333333-3333-4333-8333-333333333333/analytics/?period=all&group_by=month HTTP/1.1" 200 8998
+
+[WebServer] [26/Nov/2026 23:35:41] "OPTIONS /api/reports/teachers/11111111-1111-4111-8111-111111111111/analytics/?period=all&group_by=month&q=Student+One&status=all&sort=name&page=1 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:41] "GET /api/reports/teachers/11111111-1111-4111-8111-111111111111/analytics/?period=all&group_by=month&q=Student+One&status=all&sort=name&page=1 HTTP/1.1" 200 5559
+
+[WebServer] [26/Nov/2026 23:35:41] "OPTIONS /api/reports/teachers/11111111-1111-4111-8111-111111111111/students/33333333-3333-4333-8333-333333333333/analytics/pdf/?period=all&group_by=month HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:41] "GET /api/reports/teachers/11111111-1111-4111-8111-111111111111/students/33333333-3333-4333-8333-333333333333/analytics/pdf/?period=all&group_by=month HTTP/1.1" 200 252595
+
+[WebServer] Unauthorized: /api/reports/teachers/11111111-1111-4111-8111-111111111111/students/33333333-3333-4333-8333-333333333333/analytics/pdf/
+
+[WebServer] [26/Nov/2026 23:35:42] "GET /api/reports/teachers/11111111-1111-4111-8111-111111111111/students/33333333-3333-4333-8333-333333333333/analytics/pdf/?period=all&group_by=month HTTP/1.1" 401 173
+
+[WebServer] [26/Nov/2026 23:35:42] "OPTIONS /api/reports/teachers/11111111-1111-4111-8111-111111111111/analytics/pdf/?period=all&group_by=month&q=Student+One&status=all&sort=name&page=1 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:42] "GET /api/reports/teachers/11111111-1111-4111-8111-111111111111/analytics/pdf/?period=all&group_by=month&q=Student+One&status=all&sort=name&page=1 HTTP/1.1" 200 254720
+
+[WebServer] Unauthorized: /api/reports/teachers/11111111-1111-4111-8111-111111111111/analytics/pdf/
+
+[WebServer] [26/Nov/2026 23:35:42] "GET /api/reports/teachers/11111111-1111-4111-8111-111111111111/analytics/pdf/?period=all&group_by=month&q=Student+One&status=all&sort=name&page=1 HTTP/1.1" 401 173
+
+[69/82] e2e/teacher-analytics.spec.ts:97:7 › Teacher and student analytics › custom periods, empty state, mobile RTL and network errors
+[WebServer] [26/Nov/2026 23:35:44] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:45] "POST /api/auth/login/ HTTP/1.1" 200 725
+
+[WebServer] [26/Nov/2026 23:35:45] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:45] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:35:45] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:45] "GET /api/sync/pull/ HTTP/1.1" 200 17424
+
+[WebServer] [26/Nov/2026 23:35:46] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A33%3A45.630760%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:46] "GET /api/sync/pull/?since=2026-11-26T21%3A33%3A45.630760%2B00%3A00 HTTP/1.1" 200 15330
+
+[WebServer] [26/Nov/2026 23:35:46] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:35:46] "OPTIONS /api/reports/teachers/11111111-1111-4111-8111-111111111111/analytics/?period=all&group_by=month&status=all&sort=name&page=1 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:46] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A33%3A46.156561%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:46] "GET /api/reports/teachers/11111111-1111-4111-8111-111111111111/analytics/?period=all&group_by=month&status=all&sort=name&page=1 HTTP/1.1" 200 5559
+
+[WebServer] [26/Nov/2026 23:35:46] "GET /api/sync/pull/?since=2026-11-26T21%3A33%3A46.156561%2B00%3A00 HTTP/1.1" 200 15330
+
+[WebServer] [26/Nov/2026 23:35:46] "GET /api/reports/teachers/11111111-1111-4111-8111-111111111111/analytics/?period=all&group_by=month&status=all&sort=name&page=1 HTTP/1.1" 200 5559
+
+[WebServer] [26/Nov/2026 23:35:47] "GET /api/reports/teachers/11111111-1111-4111-8111-111111111111/analytics/?period=all&group_by=month&status=all&sort=name&page=1 HTTP/1.1" 200 5559
+
+[WebServer] [26/Nov/2026 23:35:47] "GET /api/reports/teachers/11111111-1111-4111-8111-111111111111/analytics/?period=all&group_by=month&status=all&sort=name&page=1 HTTP/1.1" 200 5559
+
+[WebServer] [26/Nov/2026 23:35:47] "OPTIONS /api/reports/teachers/11111111-1111-4111-8111-111111111111/analytics/?period=custom&from=2020-01-01&to=2020-01-31&group_by=month&status=all&sort=name&page=1 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:47] "GET /api/reports/teachers/11111111-1111-4111-8111-111111111111/analytics/?period=custom&from=2020-01-01&to=2020-01-31&group_by=month&status=all&sort=name&page=1 HTTP/1.1" 200 4779
+
+[WebServer] [26/Nov/2026 23:35:47] "GET /api/reports/teachers/11111111-1111-4111-8111-111111111111/analytics/?period=all&group_by=month&status=all&sort=name&page=1 HTTP/1.1" 200 5559
+
+[WebServer] [26/Nov/2026 23:35:47] "OPTIONS /api/reports/teachers/11111111-1111-4111-8111-111111111111/analytics/?period=custom&from=2020-01-01&to=2020-01-31&group_by=month&q=%D9%84%D8%A7+%D9%8A%D9%88%D8%AC%D8%AF+%D8%B7%D8%A7%D9%84%D8%A8+%D8%A8%D9%87%D8%B0%D8%A7+%D8%A7%D9%84%D8%A7%D8%B3%D9%85&status=all&sort=name&page=1 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:47] "GET /api/reports/teachers/11111111-1111-4111-8111-111111111111/analytics/?period=custom&from=2020-01-01&to=2020-01-31&group_by=month&q=%D9%84%D8%A7+%D9%8A%D9%88%D8%AC%D8%AF+%D8%B7%D8%A7%D9%84%D8%A8+%D8%A8%D9%87%D8%B0%D8%A7+%D8%A7%D9%84%D8%A7%D8%B3%D9%85&status=all&sort=name&page=1 HTTP/1.1" 200 3132
+
+[70/82] e2e/teacher-analytics.spec.ts:129:7 › Teacher and student analytics › teachers cannot enter the admin teacher page
+[WebServer] [26/Nov/2026 23:35:50] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:50] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:35:51] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:51] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:35:51] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:51] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] [26/Nov/2026 23:35:51] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A33%3A51.340684%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:51] "GET /api/sync/pull/?since=2026-11-26T21%3A33%3A51.340684%2B00%3A00 HTTP/1.1" 200 10349
+
+[WebServer] [26/Nov/2026 23:35:51] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:35:52] "GET /api/sync/pull/?since=2026-11-26T21%3A33%3A51.340684%2B00%3A00 HTTP/1.1" 200 10349
+
+[71/82] e2e/teacher-requests.spec.ts:26:7 › Teacher request review workflows › admin can approve a student-data update request with a note
+[WebServer] [26/Nov/2026 23:35:54] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:54] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:35:55] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:55] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:35:55] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:55] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] [26/Nov/2026 23:35:55] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:35:55] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] [26/Nov/2026 23:35:56] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A33%3A55.775237%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:56] "GET /api/sync/pull/?since=2026-11-26T21%3A33%3A55.775237%2B00%3A00 HTTP/1.1" 200 10349
+
+[WebServer] [26/Nov/2026 23:35:56] "OPTIONS /api/students/teacher-requests/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:56] "POST /api/students/teacher-requests/ HTTP/1.1" 201 902
+
+[WebServer] [26/Nov/2026 23:35:56] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:35:56] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A33%3A56.204476%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:56] "GET /api/sync/pull/?since=2026-11-26T21%3A33%3A56.204476%2B00%3A00 HTTP/1.1" 200 10349
+
+[WebServer] [26/Nov/2026 23:35:56] "POST /api/auth/login/ HTTP/1.1" 200 725
+
+[WebServer] [26/Nov/2026 23:35:57] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:35:57] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:35:57] "OPTIONS /api/students/teacher-requests/?status=pending HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:57] "GET /api/students/teacher-requests/?status=pending HTTP/1.1" 200 904
+
+[WebServer] [26/Nov/2026 23:35:58] "OPTIONS /api/students/teacher-requests/faf48983-b20c-4926-bacb-7191045a532a/approve/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:58] "POST /api/students/teacher-requests/faf48983-b20c-4926-bacb-7191045a532a/approve/ HTTP/1.1" 200 989
+
+[WebServer] [26/Nov/2026 23:35:58] "GET /api/students/teacher-requests/?status=pending HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:35:58] "OPTIONS /api/students/teacher-requests/?status=approved HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:35:58] "GET /api/students/teacher-requests/?status=approved HTTP/1.1" 200 991
+
+[72/82] e2e/teacher-requests.spec.ts:51:7 › Teacher request review workflows › admin can quick-approve a teacher request
+[WebServer] [26/Nov/2026 23:36:01] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:01] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:36:01] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:01] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:36:01] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:01] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] [26/Nov/2026 23:36:02] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A34%3A01.930301%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:02] "GET /api/sync/pull/?since=2026-11-26T21%3A34%3A01.930301%2B00%3A00 HTTP/1.1" 200 10349
+
+[WebServer] [26/Nov/2026 23:36:02] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:36:02] "OPTIONS /api/students/teacher-requests/?status=pending HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:02] "GET /api/students/teacher-requests/?status=pending HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:36:02] "GET /api/sync/pull/?since=2026-11-26T21%3A34%3A01.930301%2B00%3A00 HTTP/1.1" 200 10349
+
+[WebServer] [26/Nov/2026 23:36:02] "OPTIONS /api/students/?browse_all=true HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:02] "GET /api/students/?browse_all=true HTTP/1.1" 200 2441
+
+[WebServer] [26/Nov/2026 23:36:02] "OPTIONS /api/students/?browse_all=true&search=Student+Two HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:02] "GET /api/students/?browse_all=true&search=Student+Two HTTP/1.1" 200 843
+
+[WebServer] [26/Nov/2026 23:36:02] "OPTIONS /api/students/teacher-requests/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:02] "POST /api/students/teacher-requests/ HTTP/1.1" 201 416
+
+[WebServer] [26/Nov/2026 23:36:03] "GET /api/students/teacher-requests/?status=pending HTTP/1.1" 200 418
+
+[WebServer] [26/Nov/2026 23:36:03] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:36:03] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A34%3A02.573955%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:03] "GET /api/sync/pull/?since=2026-11-26T21%3A34%3A02.573955%2B00%3A00 HTTP/1.1" 200 10349
+
+[WebServer] [26/Nov/2026 23:36:03] "POST /api/auth/login/ HTTP/1.1" 200 725
+
+[WebServer] [26/Nov/2026 23:36:03] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:36:03] "GET /api/students/teacher-requests/?status=pending HTTP/1.1" 200 418
+
+[WebServer] [26/Nov/2026 23:36:04] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:36:04] "GET /api/sync/pull/ HTTP/1.1" 200 17747
+
+[WebServer] [26/Nov/2026 23:36:04] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:36:04] "GET /api/students/teacher-requests/?status=pending HTTP/1.1" 200 418
+
+[WebServer] [26/Nov/2026 23:36:04] "GET /api/sync/pull/ HTTP/1.1" 200 17747
+
+[WebServer] [26/Nov/2026 23:36:05] "OPTIONS /api/students/teacher-requests/a5525cab-fede-4090-a675-05414ff94aae/approve/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:05] "POST /api/students/teacher-requests/a5525cab-fede-4090-a675-05414ff94aae/approve/ HTTP/1.1" 200 454
+
+[WebServer] [26/Nov/2026 23:36:05] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A34%3A04.696945%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:05] "GET /api/sync/pull/?since=2026-11-26T21%3A34%3A04.696945%2B00%3A00 HTTP/1.1" 200 15653
+
+[WebServer] [26/Nov/2026 23:36:05] "GET /api/students/teacher-requests/?status=pending HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:36:05] "OPTIONS /api/students/teacher-requests/?status=approved HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:05] "GET /api/students/teacher-requests/?status=approved HTTP/1.1" 200 456
+
+[73/82] e2e/teacher-requests.spec.ts:66:7 › Teacher request review workflows › admin can approve a request with a note
+[WebServer] [26/Nov/2026 23:36:07] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:08] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:36:08] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:08] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:36:08] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:08] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] [26/Nov/2026 23:36:09] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A34%3A08.728589%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:09] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:36:09] "OPTIONS /api/students/teacher-requests/?status=pending HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:09] "GET /api/students/teacher-requests/?status=pending HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:36:09] "GET /api/sync/pull/?since=2026-11-26T21%3A34%3A08.728589%2B00%3A00 HTTP/1.1" 200 10349
+
+[WebServer] [26/Nov/2026 23:36:09] "OPTIONS /api/students/?browse_all=true HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:09] "GET /api/students/?browse_all=true HTTP/1.1" 200 2441
+
+[WebServer] [26/Nov/2026 23:36:09] "OPTIONS /api/students/?browse_all=true&search=Student+Three HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:09] "GET /api/students/?browse_all=true&search=Student+Three HTTP/1.1" 200 805
+
+[WebServer] [26/Nov/2026 23:36:09] "OPTIONS /api/students/teacher-requests/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:09] "POST /api/students/teacher-requests/ HTTP/1.1" 201 418
+
+[WebServer] [26/Nov/2026 23:36:09] "GET /api/students/teacher-requests/?status=pending HTTP/1.1" 200 420
+
+[WebServer] [26/Nov/2026 23:36:10] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:36:10] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A34%3A09.348745%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:10] "GET /api/sync/pull/?since=2026-11-26T21%3A34%3A09.348745%2B00%3A00 HTTP/1.1" 200 10349
+
+[WebServer] [26/Nov/2026 23:36:10] "POST /api/auth/login/ HTTP/1.1" 200 725
+
+[WebServer] [26/Nov/2026 23:36:10] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:36:10] "GET /api/students/teacher-requests/?status=pending HTTP/1.1" 200 420
+
+[WebServer] [26/Nov/2026 23:36:10] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:36:11] "GET /api/sync/pull/ HTTP/1.1" 200 17749
+
+[WebServer] [26/Nov/2026 23:36:11] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:36:11] "GET /api/students/teacher-requests/?status=pending HTTP/1.1" 200 420
+
+[WebServer] [26/Nov/2026 23:36:11] "GET /api/sync/pull/ HTTP/1.1" 200 17749
+
+[WebServer] [26/Nov/2026 23:36:11] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A34%3A11.426622%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:11] "GET /api/sync/pull/?since=2026-11-26T21%3A34%3A11.426622%2B00%3A00 HTTP/1.1" 200 15655
+
+[WebServer] [26/Nov/2026 23:36:11] "OPTIONS /api/students/teacher-requests/6f467797-1080-489b-85fc-ff59a1284169/approve/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:11] "POST /api/students/teacher-requests/6f467797-1080-489b-85fc-ff59a1284169/approve/ HTTP/1.1" 200 498
+
+[WebServer] [26/Nov/2026 23:36:11] "GET /api/students/teacher-requests/?status=pending HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:36:12] "OPTIONS /api/students/teacher-requests/?status=approved HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:12] "GET /api/students/teacher-requests/?status=approved HTTP/1.1" 200 500
+
+[74/82] e2e/teacher-requests.spec.ts:84:7 › Teacher request review workflows › admin can reject a request with a reason
+[WebServer] [26/Nov/2026 23:36:14] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:15] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:36:15] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:15] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:36:15] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:15] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] [26/Nov/2026 23:36:15] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A34%3A15.491051%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:15] "GET /api/sync/pull/?since=2026-11-26T21%3A34%3A15.491051%2B00%3A00 HTTP/1.1" 200 10349
+
+[WebServer] [26/Nov/2026 23:36:16] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:36:16] "OPTIONS /api/students/teacher-requests/?status=pending HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:16] "GET /api/students/teacher-requests/?status=pending HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:36:16] "GET /api/sync/pull/?since=2026-11-26T21%3A34%3A15.491051%2B00%3A00 HTTP/1.1" 200 10349
+
+[WebServer] [26/Nov/2026 23:36:16] "OPTIONS /api/students/?browse_all=true HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:16] "GET /api/students/?browse_all=true HTTP/1.1" 200 2441
+
+[WebServer] [26/Nov/2026 23:36:16] "OPTIONS /api/students/?browse_all=true&search=Student+Three HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:16] "GET /api/students/?browse_all=true&search=Student+Three HTTP/1.1" 200 805
+
+[WebServer] [26/Nov/2026 23:36:16] "OPTIONS /api/students/teacher-requests/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:16] "POST /api/students/teacher-requests/ HTTP/1.1" 201 418
+
+[WebServer] [26/Nov/2026 23:36:16] "GET /api/students/teacher-requests/?status=pending HTTP/1.1" 200 420
+
+[WebServer] [26/Nov/2026 23:36:16] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:36:16] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A34%3A16.157102%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:16] "GET /api/sync/pull/?since=2026-11-26T21%3A34%3A16.157102%2B00%3A00 HTTP/1.1" 200 10349
+
+[WebServer] [26/Nov/2026 23:36:17] "POST /api/auth/login/ HTTP/1.1" 200 725
+
+[WebServer] [26/Nov/2026 23:36:17] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:36:17] "GET /api/students/teacher-requests/?status=pending HTTP/1.1" 200 420
+
+[WebServer] [26/Nov/2026 23:36:17] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:36:18] "GET /api/sync/pull/ HTTP/1.1" 200 17749
+
+[WebServer] [26/Nov/2026 23:36:18] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:36:18] "GET /api/students/teacher-requests/?status=pending HTTP/1.1" 200 420
+
+[WebServer] [26/Nov/2026 23:36:18] "GET /api/sync/pull/ HTTP/1.1" 200 17749
+
+[WebServer] [26/Nov/2026 23:36:18] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A34%3A18.189714%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:18] "OPTIONS /api/students/teacher-requests/dff386e7-75db-4633-ab36-09bed5bcff02/reject/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:18] "POST /api/students/teacher-requests/dff386e7-75db-4633-ab36-09bed5bcff02/reject/ HTTP/1.1" 200 510
+
+[WebServer] [26/Nov/2026 23:36:18] "GET /api/sync/pull/?since=2026-11-26T21%3A34%3A18.189714%2B00%3A00 HTTP/1.1" 200 15655
+
+[WebServer] [26/Nov/2026 23:36:18] "GET /api/students/teacher-requests/?status=pending HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:36:18] "OPTIONS /api/students/teacher-requests/?status=rejected HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:18] "GET /api/students/teacher-requests/?status=rejected HTTP/1.1" 200 512
+
+[75/82] e2e/teacher-requests.spec.ts:102:7 › Teacher request review workflows › teacher can submit a remove-from-ring request from student details
+[WebServer] [26/Nov/2026 23:36:21] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:21] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:36:22] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:22] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:36:22] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:22] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] [26/Nov/2026 23:36:22] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A34%3A22.566843%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:23] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:36:23] "GET /api/sync/pull/?since=2026-11-26T21%3A34%3A22.566843%2B00%3A00 HTTP/1.1" 200 10349
+
+[WebServer] [26/Nov/2026 23:36:23] "OPTIONS /api/students/teacher-requests/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:23] "POST /api/students/teacher-requests/ HTTP/1.1" 201 452
+
+[WebServer] [26/Nov/2026 23:36:23] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:36:23] "OPTIONS /api/students/teacher-requests/?status=pending HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:23] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A34%3A23.181858%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:23] "GET /api/students/teacher-requests/?status=pending HTTP/1.1" 200 454
+
+[WebServer] [26/Nov/2026 23:36:23] "GET /api/sync/pull/?since=2026-11-26T21%3A34%3A23.181858%2B00%3A00 HTTP/1.1" 200 10349
+
+[76/82] e2e/teacher-requests.spec.ts:116:7 › Teacher request review workflows › teacher can submit a delete-student request from student details
+[WebServer] [26/Nov/2026 23:36:26] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:26] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:36:27] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:27] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:36:27] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:27] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] [26/Nov/2026 23:36:27] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A34%3A27.220754%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:27] "GET /api/sync/pull/?since=2026-11-26T21%3A34%3A27.220754%2B00%3A00 HTTP/1.1" 200 10349
+
+[WebServer] [26/Nov/2026 23:36:27] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:36:27] "GET /api/sync/pull/?since=2026-11-26T21%3A34%3A27.220754%2B00%3A00 HTTP/1.1" 200 10349
+
+[WebServer] [26/Nov/2026 23:36:28] "OPTIONS /api/students/teacher-requests/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:28] "POST /api/students/teacher-requests/ HTTP/1.1" 201 451
+
+[WebServer] [26/Nov/2026 23:36:28] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:36:28] "OPTIONS /api/students/teacher-requests/?status=pending HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:28] "GET /api/students/teacher-requests/?status=pending HTTP/1.1" 200 453
+
+[WebServer] [26/Nov/2026 23:36:28] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A34%3A27.871154%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:28] "GET /api/sync/pull/?since=2026-11-26T21%3A34%3A27.871154%2B00%3A00 HTTP/1.1" 200 10349
+
+[77/82] e2e/teacher-requests.spec.ts:129:7 › Teacher request review workflows › teacher can withdraw a pending request
+[WebServer] [26/Nov/2026 23:36:31] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:31] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:36:31] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:31] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:36:31] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:32] "GET /api/sync/pull/ HTTP/1.1" 200 12443
+
+[WebServer] [26/Nov/2026 23:36:32] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A34%3A31.986057%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:32] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:36:32] "OPTIONS /api/students/teacher-requests/?status=pending HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:32] "GET /api/students/teacher-requests/?status=pending HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:36:32] "GET /api/sync/pull/?since=2026-11-26T21%3A34%3A31.986057%2B00%3A00 HTTP/1.1" 200 10349
+
+[WebServer] [26/Nov/2026 23:36:32] "OPTIONS /api/students/?browse_all=true HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:32] "GET /api/students/?browse_all=true HTTP/1.1" 200 2441
+
+[WebServer] [26/Nov/2026 23:36:32] "OPTIONS /api/students/?browse_all=true&search=Student+Three HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:32] "GET /api/students/?browse_all=true&search=Student+Three HTTP/1.1" 200 805
+
+[WebServer] [26/Nov/2026 23:36:32] "OPTIONS /api/students/teacher-requests/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:32] "POST /api/students/teacher-requests/ HTTP/1.1" 201 418
+
+[WebServer] [26/Nov/2026 23:36:32] "GET /api/students/teacher-requests/?status=pending HTTP/1.1" 200 420
+
+[WebServer] [26/Nov/2026 23:36:32] "OPTIONS /api/students/teacher-requests/392a5a25-7419-4634-a625-b6a827b9ab16/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:32] "DELETE /api/students/teacher-requests/392a5a25-7419-4634-a625-b6a827b9ab16/ HTTP/1.1" 200 63
+
+[WebServer] [26/Nov/2026 23:36:32] "GET /api/students/teacher-requests/?status=pending HTTP/1.1" 200 26
+
+[78/82] e2e/workflows.spec.ts:13:7 › Workflow coverage › admin can create, edit, assign, and delete a student
+[WebServer] [26/Nov/2026 23:36:35] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:35] "POST /api/auth/login/ HTTP/1.1" 200 725
+
+[WebServer] [26/Nov/2026 23:36:36] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:36] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:36:36] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:36] "GET /api/sync/pull/ HTTP/1.1" 200 17424
+
+[WebServer] [26/Nov/2026 23:36:36] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A34%3A36.236922%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:36] "GET /api/sync/pull/?since=2026-11-26T21%3A34%3A36.236922%2B00%3A00 HTTP/1.1" 200 15330
+
+[WebServer] [26/Nov/2026 23:36:37] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:36:37] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A34%3A36.901411%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:37] "GET /api/sync/pull/?since=2026-11-26T21%3A34%3A36.901411%2B00%3A00 HTTP/1.1" 200 15330
+
+[WebServer] [26/Nov/2026 23:36:38] "OPTIONS /api/sync/push/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:38] "POST /api/sync/push/ HTTP/1.1" 200 1078
+
+[WebServer] [26/Nov/2026 23:36:38] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A34%3A37.551827%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:38] "GET /api/sync/pull/?since=2026-11-26T21%3A34%3A37.551827%2B00%3A00 HTTP/1.1" 200 16512
+
+[WebServer] [26/Nov/2026 23:36:39] "POST /api/sync/push/ HTTP/1.1" 200 1086
+
+[WebServer] [26/Nov/2026 23:36:39] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A34%3A38.339049%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:39] "GET /api/sync/pull/?since=2026-11-26T21%3A34%3A38.339049%2B00%3A00 HTTP/1.1" 200 16520
+
+[WebServer] [26/Nov/2026 23:36:43] "POST /api/sync/push/ HTTP/1.1" 200 1120
+
+[WebServer] [26/Nov/2026 23:36:43] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A34%3A39.182851%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:43] "GET /api/sync/pull/?since=2026-11-26T21%3A34%3A39.182851%2B00%3A00 HTTP/1.1" 200 16554
+
+[WebServer] [26/Nov/2026 23:36:43] "POST /api/sync/push/ HTTP/1.1" 200 157
+
+[WebServer] [26/Nov/2026 23:36:43] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A34%3A43.468188%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:43] "GET /api/sync/pull/?since=2026-11-26T21%3A34%3A43.468188%2B00%3A00 HTTP/1.1" 200 15446
+
+[79/82] e2e/workflows.spec.ts:79:7 › Workflow coverage › teacher attendance saves persist after reload
+[WebServer] [26/Nov/2026 23:36:46] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:46] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:36:47] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:47] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:36:47] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:47] "GET /api/sync/pull/ HTTP/1.1" 200 12560
+
+[WebServer] [26/Nov/2026 23:36:47] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A34%3A47.263975%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:47] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:36:47] "GET /api/sync/pull/?since=2026-11-26T21%3A34%3A47.263975%2B00%3A00 HTTP/1.1" 200 10465
+
+[WebServer] [26/Nov/2026 23:36:48] "OPTIONS /api/sync/push/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:48] "POST /api/sync/push/ HTTP/1.1" 200 1170
+
+[WebServer] [26/Nov/2026 23:36:48] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A34%3A47.845427%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:48] "GET /api/sync/pull/?since=2026-11-26T21%3A34%3A47.845427%2B00%3A00 HTTP/1.1" 200 11445
+
+[WebServer] [26/Nov/2026 23:36:48] "GET /api/auth/me/ HTTP/1.1" 200 487
+
+[WebServer] [26/Nov/2026 23:36:48] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A34%3A48.266418%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:48] "GET /api/sync/pull/?since=2026-11-26T21%3A34%3A48.266418%2B00%3A00 HTTP/1.1" 200 11445
+
+[80/82] e2e/workflows.spec.ts:94:7 › Workflow coverage › memorization recorded by the teacher appears on the student's tasks page
+[WebServer] [26/Nov/2026 23:36:51] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:36:51] "GET /api/records/?date=2026-11-26 HTTP/1.1" 200 26
+
+[WebServer] [26/Nov/2026 23:36:51] "POST /api/records/create/ HTTP/1.1" 201 939
+
+[WebServer] [26/Nov/2026 23:36:51] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:51] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:36:52] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:52] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:52] "GET /api/auth/me/ HTTP/1.1" 200 370
+
+[WebServer] [26/Nov/2026 23:36:52] "GET /api/sync/pull/ HTTP/1.1" 200 13536
+
+[WebServer] [26/Nov/2026 23:36:52] "GET /api/auth/me/ HTTP/1.1" 200 370
+
+[WebServer] [26/Nov/2026 23:36:52] "GET /api/sync/pull/ HTTP/1.1" 200 13536
+
+[WebServer] [26/Nov/2026 23:36:52] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A34%3A52.678329%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:52] "GET /api/sync/pull/?since=2026-11-26T21%3A34%3A52.678329%2B00%3A00 HTTP/1.1" 200 11441
+
+[81/82] e2e/workflows.spec.ts:178:7 › Workflow coverage › an evaluation scheduled by the teacher appears on the student's evaluations page
+[WebServer] [26/Nov/2026 23:36:55] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:36:55] "POST /api/evaluations/ HTTP/1.1" 201 484
+
+[WebServer] [26/Nov/2026 23:36:55] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:55] "POST /api/auth/login/ HTTP/1.1" 200 729
+
+[WebServer] [26/Nov/2026 23:36:56] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:56] "GET /api/auth/me/ HTTP/1.1" 200 370
+
+[WebServer] [26/Nov/2026 23:36:56] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:56] "GET /api/sync/pull/ HTTP/1.1" 200 13032
+
+[WebServer] [26/Nov/2026 23:36:56] "GET /api/auth/me/ HTTP/1.1" 200 370
+
+[WebServer] [26/Nov/2026 23:36:56] "GET /api/sync/pull/ HTTP/1.1" 200 13032
+
+[WebServer] [26/Nov/2026 23:36:57] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A34%3A56.725352%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:57] "GET /api/sync/pull/?since=2026-11-26T21%3A34%3A56.725352%2B00%3A00 HTTP/1.1" 200 10937
+
+[82/82] e2e/workflows.spec.ts:226:7 › Workflow coverage › student report download returns a non-empty PDF
+[WebServer] [26/Nov/2026 23:36:59] "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:36:59] "POST /api/auth/login/ HTTP/1.1" 200 725
+
+[WebServer] [26/Nov/2026 23:37:00] "OPTIONS /api/auth/me/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:37:00] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:37:00] "OPTIONS /api/sync/pull/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:37:00] "GET /api/sync/pull/ HTTP/1.1" 200 17541
+
+[WebServer] [26/Nov/2026 23:37:00] "OPTIONS /api/sync/pull/?since=2026-11-26T21%3A35%3A00.142740%2B00%3A00 HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:37:00] "GET /api/sync/pull/?since=2026-11-26T21%3A35%3A00.142740%2B00%3A00 HTTP/1.1" 200 15446
+
+[WebServer] [26/Nov/2026 23:37:00] "GET /api/auth/me/ HTTP/1.1" 200 227
+
+[WebServer] [26/Nov/2026 23:37:01] "OPTIONS /api/reports/student/33333333-3333-4333-8333-333333333333/pdf/ HTTP/1.1" 200 0
+
+[WebServer] [26/Nov/2026 23:37:01] "GET /api/sync/pull/?since=2026-11-26T21%3A35%3A00.142740%2B00%3A00 HTTP/1.1" 200 15446
+
+[WebServer] [26/Nov/2026 23:37:01] "GET /api/reports/student/33333333-3333-4333-8333-333333333333/pdf/ HTTP/1.1" 200 22194
+
+[WebServer] Unauthorized: /api/reports/student/33333333-3333-4333-8333-333333333333/pdf/
+
+[WebServer] [26/Nov/2026 23:37:01] "GET /api/reports/student/33333333-3333-4333-8333-333333333333/pdf/ HTTP/1.1" 401 173
+
+  82 passed (11.1m)
