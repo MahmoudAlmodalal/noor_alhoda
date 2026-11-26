@@ -322,6 +322,9 @@ test("accessible names: register page + student modal conditional fields (batch 
   await expect(page.getByLabel("نوع الحساب:")).toBeVisible();
   await expect(page.getByRole("group", { name: "الدورات السابقة:" })).toBeVisible();
   await page.screenshot({ path: "/downloads/a11y-register-expanded.png" });
+  // Lower sections in viewport: scroll the optional-selects area into view.
+  await page.getByLabel("الصف الدراسي:").scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "/downloads/a11y-register-lower.png" });
 
   // Evaluation dialog + plans filter: post-fix visual evidence, normal viewport.
   await page.goto(`/teachers/${seededIds.teacher}`);
@@ -348,6 +351,14 @@ test("accessible names: register page + student modal conditional fields (batch 
   await dialog.getByRole("group", { name: "الحالة الصحية" }).getByRole("checkbox", { name: "أخرى" }).check();
   await expect(dialog.getByLabel("تفاصيل الحالة الصحية")).toBeVisible();
   await dialog.getByRole("group", { name: "المهارات والاهتمامات" }).getByRole("checkbox", { name: "أخرى" }).check();
-  await expect(dialog.getByLabel("تفاصيل المهارات الأخرى")).toBeVisible();
+  const skillsOther = dialog.getByLabel("تفاصيل المهارات الأخرى");
+  await expect(skillsOther).toBeVisible();
   await page.screenshot({ path: "/downloads/a11y-student-modal-conditional.png" });
+  // Not permanently obstructed by the sticky footer: the field must scroll
+  // into view, take focus and accept input.
+  await skillsOther.scrollIntoViewIfNeeded();
+  await skillsOther.click();
+  await skillsOther.fill("خطاطة ورياضيات");
+  await expect(skillsOther).toHaveValue("خطاطة ورياضيات");
+  await page.screenshot({ path: "/downloads/a11y-student-modal-conditional-scrolled.png" });
 });
