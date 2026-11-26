@@ -108,6 +108,48 @@ test.describe("Parent multi-child access", () => {
     await expect(page.getByText("Student Three")).toHaveCount(0);
   });
 
+  test("parent offline hard-reload boots offline session and serves both linked children locally", async ({
+    page,
+    context,
+  }) => {
+    await loginViaApi(page, "parent");
+    // Banner absence = initial download AND save phases done.
+    await expect(page.getByText("جاري تجهيز الوضع المحلي")).toHaveCount(0, {
+      timeout: 90_000,
+    });
+
+    // Cut the network and hard-reload: the PWA must boot into an offline
+    // session (no server round-trips possible). While the network is down
+    // the banner shows the working-offline message; "هذه جلسة دون اتصال"
+    // appears only after connectivity returns but before the session upgrade.
+    await context.setOffline(true);
+    await page.reload();
+    await expect(
+      page.getByText("أنت تعمل دون اتصال بالإنترنت"),
+    ).toBeVisible({ timeout: 30_000 });
+
+    // Both linked children's progress pages render from the local DB while
+    // fully offline.
+    await page.goto(`/progress/${seededIds.student}`);
+    await expect(page.getByText("Student One")).toBeVisible({
+      timeout: 30_000,
+    });
+    await page.goto(`/progress/${seededIds.studentTwo}`);
+    await expect(page.getByText("Student Two")).toBeVisible({
+      timeout: 30_000,
+    });
+
+    // Connectivity returns: the offline session upgrades itself — both
+    // offline banners clear without a manual reload.
+    await context.setOffline(false);
+    await expect(
+      page.getByText("أنت تعمل دون اتصال بالإنترنت"),
+    ).toHaveCount(0, { timeout: 60_000 });
+    await expect(page.getByText("هذه جلسة دون اتصال")).toHaveCount(0, {
+      timeout: 60_000,
+    });
+  });
+
   test("parent signs in and reaches the dashboard", async ({ page }) => {
     await loginViaApi(page, "parent");
     await expect(page).toHaveURL("/");
