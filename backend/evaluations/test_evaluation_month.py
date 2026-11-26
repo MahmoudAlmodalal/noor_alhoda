@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, timedelta
 
 from django.test import TestCase
 
@@ -76,3 +76,34 @@ class EvaluationMonthAndGradingDateTests(TestCase):
         )
 
         self.assertEqual(updated.evaluated_date, grading_date)
+
+    def test_old_evaluation_remains_editable_current_behavior(self):
+        """Current-behavior anchor: NO age window is enforced on grade edits.
+
+        The review flagged the absence of a 7-day (or any) edit window as an
+        open product question. Until a rule is chosen, this pins today's
+        behavior: an evaluation graded long ago stays editable. If a window
+        is introduced later, this test must flip to assert the rejection.
+        """
+        evaluation = evaluation_create(
+            student_id=self.student.id,
+            title="اختبار قديم",
+            scheduled_date=date(2026, 8, 1),
+            actor=self.admin,
+        )
+        graded = evaluation_update(
+            evaluation=evaluation,
+            data={"status": Evaluation.Status.PASSED, "score": "80"},
+            actor=self.admin,
+        )
+        old_date = date.today() - timedelta(days=60)
+        Evaluation.objects.filter(id=graded.id).update(evaluated_date=old_date)
+        evaluation.refresh_from_db()
+        self.assertEqual(evaluation.evaluated_date, old_date)
+
+        reedited = evaluation_update(
+            evaluation=evaluation,
+            data={"score": "95"},
+            actor=self.admin,
+        )
+        self.assertEqual(str(reedited.score), "95")
