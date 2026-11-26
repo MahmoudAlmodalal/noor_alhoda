@@ -37,6 +37,29 @@ function enrollStudentTwoInTeacherCourse() {
  * the four controls are now getByLabel-addressable and the two former
  * button-group <label>s expose group semantics.
  */
+
+async function dumpNames(scope: import("@playwright/test").Locator, label: string) {
+  const names = await scope.evaluate((root) => {
+    const accName = (el: Element): string => {
+      const by = el.getAttribute("aria-labelledby");
+      if (by) return by.split(/\s+/).map((id) => document.getElementById(id)?.textContent?.trim() ?? "").join(" ").trim();
+      const aria = el.getAttribute("aria-label");
+      if (aria) return aria.trim();
+      const labels = (el as HTMLInputElement).labels;
+      if (labels && labels.length) return Array.from(labels).map((l) => l.textContent?.trim() ?? "").join(" ").trim();
+      return (el.textContent ?? "").trim().slice(0, 40);
+    };
+    return Array.from(root.querySelectorAll("input, select, textarea")).map((el) => ({
+      tag: el.tagName.toLowerCase(), type: el.getAttribute("type") ?? "",
+      visible: (el as HTMLElement).offsetParent !== null, name: accName(el),
+    }));
+  });
+  const un = names.filter((c) => !c.name);
+  console.log(`[a11y] ${label}: ${names.length} controls, unnamed: ${un.length}`);
+  for (const c of un) console.log("UNNAMED", JSON.stringify(c));
+  return un.length;
+}
+
 test("accessible names: progress form + attendance row", async ({ page }) => {
   test.setTimeout(120_000);
   await seedE2E();
@@ -257,4 +280,27 @@ test("accessible names: edit-teacher dialog (admin)", async ({ page }) => {
     sc.scrollTop = sc.scrollHeight;
   });
   await tDialog.screenshot({ path: "/downloads/a11y-teacher-modal-bottom.png" });
+});
+
+test("accessible names: remaining static candidates (batch 5)", async ({ page }) => {
+  await loginViaApi(page, "admin");
+  // EvaluationCreateModal
+  await page.goto(`/teachers/${seededIds.teacher}`);
+  await page.getByRole("button", { name: "جدولة اختبار" }).first().click();
+  const evalDialog = page.getByRole("dialog");
+  await expect(evalDialog).toBeVisible({ timeout: 8000 });
+  await dumpNames(evalDialog, "evaluation-create dialog");
+  await page.keyboard.press("Escape");
+  // register page
+  await page.goto("/students/register");
+  await page.waitForTimeout(1500);
+  await dumpNames(page.locator("main"), "students/register page");
+  // plans page month filter
+  await page.goto("/plans");
+  await page.waitForTimeout(1200);
+  await dumpNames(page.locator("main"), "plans page");
+  // attendance page teacher filter (admin view)
+  await page.goto("/attendance");
+  await page.waitForTimeout(1200);
+  await dumpNames(page.locator("main"), "attendance page (admin)");
 });

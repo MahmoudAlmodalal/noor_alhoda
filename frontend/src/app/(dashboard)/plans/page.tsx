@@ -43,8 +43,9 @@ export default function PlansPage() {
 
         <div className="flex items-center gap-3 flex-wrap mt-4">
           <div className="space-y-1.5">
-            <label className="block text-xs font-bold text-text-body">فلترة بالشهر</label>
+            <label htmlFor="plans-month-filter" className="block text-xs font-bold text-text-body">فلترة بالشهر</label>
             <input
+              id="plans-month-filter"
               type="month"
               value={monthFilter}
               onChange={(e) => setMonthFilter(e.target.value)}

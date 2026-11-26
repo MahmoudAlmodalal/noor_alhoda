@@ -103,8 +103,9 @@ export function EvaluationCreateModal({
           ) : null}
 
           <div className="space-y-1.5">
-            <label className="text-xs font-bold text-text-body">عنوان الاختبار</label>
+            <label htmlFor="eval-title" className="text-xs font-bold text-text-body">عنوان الاختبار</label>
             <Input
+              id="eval-title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="مثال: اختبار شهري"
@@ -114,8 +115,9 @@ export function EvaluationCreateModal({
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-bold text-text-body">نطاق السور (اختياري)</label>
+            <label htmlFor="eval-surah-range" className="text-xs font-bold text-text-body">نطاق السور (اختياري)</label>
             <Input
+              id="eval-surah-range"
               value={surahRange}
               onChange={(e) => setSurahRange(e.target.value)}
               placeholder="مثال: سورة البقرة الصفحات 1-50"
@@ -123,8 +125,9 @@ export function EvaluationCreateModal({
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-bold text-text-body">شهر الاختبار</label>
+            <label htmlFor="eval-month" className="text-xs font-bold text-text-body">شهر الاختبار</label>
             <input
+              id="eval-month"
               type="month"
               value={scheduledMonth}
               onChange={(e) => setScheduledMonth(e.target.value)}
