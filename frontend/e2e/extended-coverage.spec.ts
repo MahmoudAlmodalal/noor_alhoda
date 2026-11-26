@@ -207,6 +207,43 @@ test.describe("Extended coverage: exports, notifications, unassigned students", 
     await expect(page.getByText(renamed)).toHaveCount(0, { timeout: 30_000 });
   });
 
+  test("teacher initial download scopes local data to own ring only", async ({
+    page,
+  }) => {
+    await loginViaApi(page, "teacher");
+    // Banner absence = initial download AND save phases done.
+    await expect(page.getByText("جاري تجهيز الوضع المحلي")).toHaveCount(0, {
+      timeout: 90_000,
+    });
+
+    // Teacher One's ring holds exactly Student One; Student Two (another
+    // teacher's) and Student Three (unassigned) must not be in the copy.
+    await expect
+      .poll(
+        async () =>
+          page.evaluate(async () => {
+            const req = indexedDB.open("noor_alhuda_local");
+            const db = await new Promise<IDBDatabase>((resolve, reject) => {
+              req.onsuccess = () => resolve(req.result);
+              req.onerror = () => reject(req.error);
+            });
+            const rows = await new Promise<Array<{ id: string }>>(
+              (resolve, reject) => {
+                const tx = db.transaction("students", "readonly");
+                const q = tx.objectStore("students").getAll();
+                q.onsuccess = () =>
+                  resolve(q.result as Array<{ id: string }>);
+                q.onerror = () => reject(q.error);
+              },
+            );
+            db.close();
+            return rows.map((r) => r.id);
+          }),
+        { timeout: 30_000 },
+      )
+      .toEqual([seededIds.student]);
+  });
+
   test("student initial download scopes local data to self only", async ({
     page,
   }) => {
