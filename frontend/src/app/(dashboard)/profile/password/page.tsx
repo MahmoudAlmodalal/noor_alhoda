@@ -67,10 +67,14 @@ export default function ChangePasswordPage() {
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div className="space-y-2">
-            <label className="block text-sm font-bold text-text-body">
+            <label
+              htmlFor="current-password"
+              className="block text-sm font-bold text-text-body"
+            >
               كلمة المرور الحالية
             </label>
             <Input
+              id="current-password"
               type="password"
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
@@ -81,10 +85,14 @@ export default function ChangePasswordPage() {
           </div>
 
           <div className="space-y-2">
-            <label className="block text-sm font-bold text-text-body">
+            <label
+              htmlFor="new-password"
+              className="block text-sm font-bold text-text-body"
+            >
               كلمة المرور الجديدة
             </label>
             <Input
+              id="new-password"
               type="password"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
@@ -95,10 +103,14 @@ export default function ChangePasswordPage() {
           </div>
 
           <div className="space-y-2">
-            <label className="block text-sm font-bold text-text-body">
+            <label
+              htmlFor="confirm-password"
+              className="block text-sm font-bold text-text-body"
+            >
               تأكيد كلمة المرور الجديدة
             </label>
             <Input
+              id="confirm-password"
               type="password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}

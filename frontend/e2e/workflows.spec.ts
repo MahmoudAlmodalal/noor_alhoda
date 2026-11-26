@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import fs from "node:fs/promises";
 
-import { loginViaApi } from "./helpers/auth";
+import { loginViaApi, loginViaUi } from "./helpers/auth";
 import { seedE2E } from "./helpers/backend";
 import { apiBaseUrl, seededIds, seededUsers } from "./helpers/fixtures";
 
