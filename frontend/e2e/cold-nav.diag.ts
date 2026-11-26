@@ -31,6 +31,25 @@ test("cold login navigation timing", async ({ page }) => {
     }
   });
 
+  // Wrap indexedDB.open BEFORE any app script runs: record every lifecycle
+  // event for the real local DB so a hang shows exactly which callback
+  // never fires (blocked vs upgradeneeded-stall vs silent-open).
+  await page.addInitScript(() => {
+    const w = window as unknown as { __idbEvents: string[] };
+    w.__idbEvents = [];
+    const orig = indexedDB.open.bind(indexedDB);
+    indexedDB.open = ((name: string, version?: number) => {
+      const t0 = performance.now();
+      const req = orig(name, version);
+      const mark = (ev: string) =>
+        w.__idbEvents.push(`${ev} ${name} v${version ?? "-"} @${t0.toFixed(0)}ms`);
+      req.addEventListener("blocked", () => mark("BLOCKED"));
+      req.addEventListener("upgradeneeded", () => mark("upgradeneeded"));
+      req.addEventListener("success", () => mark("success"));
+      req.addEventListener("error", () => mark("error:" + String(req.error)));
+      return req;
+    }) as typeof indexedDB.open;
+  });
   await seedE2E();
   await page.goto("/login");
   stamp("login page loaded");
@@ -63,4 +82,8 @@ test("cold login navigation timing", async ({ page }) => {
     () => (window as unknown as { __stall: { maxGap: number; samples: number } }).__stall
   );
   stamp(`stall probe: maxGap=${stall.maxGap.toFixed(0)}ms over ${stall.samples} samples`);
+  const idbEvents = await page.evaluate(
+    () => (window as unknown as { __idbEvents: string[] }).__idbEvents
+  );
+  stamp(`idb events: ${JSON.stringify(idbEvents)}`);
 });
