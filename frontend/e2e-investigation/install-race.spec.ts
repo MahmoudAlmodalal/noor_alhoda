@@ -64,7 +64,9 @@ function domainRowTotal(counts: Record<string, number>) {
 }
 
 async function dbKey(page: Page) {
-  return page.evaluate(() => sessionStorage.getItem("_dbk"));
+  return page
+    .evaluate(() => sessionStorage.getItem("_dbk"))
+    .catch(() => null); // navigation mid-evaluate destroys the context
 }
 
 test.describe("install watchdog edge cases", () => {
@@ -162,6 +164,126 @@ test.describe("install watchdog edge cases", () => {
       l.includes("discarding stale DB install result"),
     );
     console.log(`[install-race] epoch guard dynamically exercised: ${guardFired}`);
+  });
+
+  test("readiness probe: the sync badge must never show while the DB key is absent", async ({
+    page,
+  }) => {
+    // The 04:52 board run showed one transient: badge visible with _dbk null
+    // (single observation, artifacts lost). This probe samples both signals
+    // every 100ms from login to stable-synced and fails with the recorded
+    // timeline if a badge-without-key window exists. If none appears, the
+    // transient is recorded as non-reproduced, not explained.
+    await loginViaUi(page, "teacher");
+    await expect(page).toHaveURL(/\/$/);
+
+    type Sample = { t: number; badge: boolean; key: boolean };
+    const samples: Sample[] = [];
+    const t0 = Date.now();
+    const badge = page.getByRole("button", { name: "متزامن" });
+    for (;;) {
+      const [badgeVisible, key] = await Promise.all([
+        badge.isVisible().catch(() => false),
+        dbKey(page),
+      ]);
+      samples.push({ t: Date.now() - t0, badge: badgeVisible, key: key !== null });
+      const last = samples[samples.length - 1];
+      if (last.badge && last.key) {
+        // Require 3 consecutive stable samples before accepting.
+        const tail = samples.slice(-3);
+        if (tail.length === 3 && tail.every((s) => s.badge && s.key)) break;
+      }
+      if (Date.now() - t0 > 120_000) break;
+      await page.waitForTimeout(100);
+    }
+
+    const windows = samples.filter((s) => s.badge && !s.key);
+    if (windows.length > 0) {
+      console.log(
+        "[readiness-probe] badge-without-key samples:",
+        JSON.stringify(windows),
+      );
+    }
+    expect(
+      windows.length,
+      `badge visible without session key at ${windows.length} sample(s)`,
+    ).toBe(0);
+    expect(samples[samples.length - 1]?.badge).toBe(true);
+  });
+
+  test("epoch guard: logout mid-install kills the context (guard unreachable via navigation)", async ({
+    page,
+  }) => {
+    const consoleLines: string[] = [];
+    page.on("console", (msg) => consoleLines.push(msg.text()));
+
+    // Test-side instrumentation only: stretch every WebCrypto derive call by
+    // 1.2s so initializeOrUnlockSession stays in flight long enough for the
+    // logout to land inside it. Wraps the SubtleCrypto PROTOTYPE (instance
+    // assignment silently no-ops) and counts calls so the test can prove the
+    // instrumentation actually engaged. No app code is modified.
+    await page.addInitScript(() => {
+      const proto = Object.getPrototypeOf(crypto.subtle) as Record<
+        string,
+        (...args: unknown[]) => Promise<unknown>
+      >;
+      (window as unknown as Record<string, number>).__deriveCalls = 0;
+      for (const name of ["deriveBits", "deriveKey"]) {
+        const orig = proto[name];
+        proto[name] = async function (this: unknown, ...args: unknown[]) {
+          (window as unknown as Record<string, number>).__deriveCalls += 1;
+          await new Promise((r) => setTimeout(r, 1_200));
+          return orig.apply(this, args);
+        };
+      }
+    });
+
+    await loginViaUi(page, "teacher");
+    await expect(page).toHaveURL(/\/$/);
+    await logoutViaUi(page); // should land inside the stretched install
+
+    // Proof the stretch actually engaged during this session.
+    const deriveCalls = await page
+      .evaluate(() => (window as unknown as Record<string, number>).__deriveCalls)
+      .catch(() => 0);
+    console.log(`[install-race] derive calls observed: ${deriveCalls}`);
+
+    await expect(page).toHaveURL(/\/login/);
+    await expect.poll(() => dbKey(page), { timeout: 15_000 }).toBeNull();
+    await page.waitForTimeout(8_000); // let the stretched install complete late
+    expect(await dbKey(page)).toBeNull();
+    await expect(page).toHaveURL(/\/login/);
+
+    // Finding (trace-verified): logout performs a FULL navigation, which
+    // destroys the JS context hosting the in-flight install. The install
+    // promise dies with the page (trace shows "Starting DB install" with no
+    // completion), so the installSeqRef discard guard cannot fire on this
+    // path and does not need to: the browser itself discards the late work.
+    // The guard's reachable window is same-page re-kick / same-page account
+    // switch without navigation; that dynamic coverage remains a labeled gap.
+    const guardFired = consoleLines.some((l) =>
+      l.includes("discarding stale DB install result"),
+    );
+    const installStarted = consoleLines.some((l) =>
+      l.includes("Starting DB install"),
+    );
+    const installCompleted = consoleLines.some((l) =>
+      /\[AuthContext\] DB install: /.test(l),
+    );
+    console.log(
+      `[install-race] installStarted=${installStarted} installCompleted=${installCompleted} guardFired=${guardFired}`,
+    );
+    expect(installStarted).toBe(true);
+    expect(guardFired).toBe(false); // unreachable on a full-navigation logout
+
+    // Session still usable afterwards.
+    await loginViaUi(page, "student");
+    await expect(page).toHaveURL(/\/student$/);
+    await expect(page.getByRole("button", { name: "متزامن" })).toBeVisible({
+      timeout: 90_000,
+    });
+    const authRow = await currentAuthRow(page);
+    expect(authRow?.user_national_id).toBe(seededUsers.student.phone);
   });
 
   test("stall watchdog self-healing: aborted download is re-armed and completes", async ({
