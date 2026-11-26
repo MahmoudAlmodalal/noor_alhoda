@@ -15,3 +15,11 @@ export function seedE2E(options?: { otpCode?: string }) {
     stdio: "ignore",
   });
 }
+
+/** Rotate the server sync generation: clients must wipe + refetch on next pull. */
+export function resetSyncGeneration() {
+  execFileSync("python3", ["manage.py", "reset_sync_generation"], {
+    cwd: backendDir,
+    stdio: "ignore",
+  });
+}
