@@ -55,6 +55,45 @@ test.describe("Parent multi-child access", () => {
     expect(patchOther.status()).toBe(403);
   });
 
+  test("parent initial download scopes local data to linked children only", async ({
+    page,
+  }) => {
+    await loginViaApi(page, "parent");
+
+    // Stored-state scoping: the local students table holds exactly the two
+    // linked children after the initial download, no more.
+    const localStudentIds = await page.evaluate(async () => {
+      const req = indexedDB.open("noor_alhuda_local");
+      const db = await new Promise<IDBDatabase>((resolve, reject) => {
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+      const rows = await new Promise<Array<{ id: string }>>((resolve, reject) => {
+        const tx = db.transaction("students", "readonly");
+        const q = tx.objectStore("students").getAll();
+        q.onsuccess = () => resolve(q.result as Array<{ id: string }>);
+        q.onerror = () => reject(q.error);
+      });
+      db.close();
+      return rows.map((r) => r.id).sort();
+    });
+    expect(localStudentIds).toEqual(
+      [seededIds.student, seededIds.studentTwo].sort(),
+    );
+
+    // App read path: a linked child's progress page resolves its header from
+    // the local DB (getStudent), proving local queries work for this parent.
+    await page.goto(`/progress/${seededIds.studentTwo}`);
+    await expect(page.getByText("Student Two")).toBeVisible({
+      timeout: 30_000,
+    });
+
+    // An unlinked child id must resolve to nothing locally: no name renders.
+    await page.goto(`/progress/${seededIds.unassignedStudent}`);
+    await page.waitForTimeout(3_000); // let any local read settle
+    await expect(page.getByText("Student Three")).toHaveCount(0);
+  });
+
   test("parent signs in and reaches the dashboard", async ({ page }) => {
     await loginViaApi(page, "parent");
     await expect(page).toHaveURL("/");
