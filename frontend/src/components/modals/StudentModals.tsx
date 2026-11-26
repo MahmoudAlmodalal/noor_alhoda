@@ -299,8 +299,8 @@ export function EditStudentModal({
         </div>
 
         <div className="space-y-2 pt-2">
-          <label className="block text-sm font-bold text-text-body">الحالة الصحية</label>
-          <div className="grid grid-cols-2 gap-3">
+          <span id="student-health-label" className="block text-sm font-bold text-text-body">الحالة الصحية</span>
+          <div role="group" aria-labelledby="student-health-label" className="grid grid-cols-2 gap-3">
             {([["martyr_son", "ابن شهيد"], ["sick", "مريض"], ["injured", "جريح"], ["other", "أخرى"]] as const).map(([key, label]) => (
               <label key={key} className="flex items-center gap-2 cursor-pointer">
                 <input type="checkbox" checked={health[key]} onChange={() => setHealth({ martyr_son: false, sick: false, injured: false, other: false, [key]: !health[key] })} className="w-4 h-4 rounded accent-secondary" />
@@ -311,6 +311,7 @@ export function EditStudentModal({
           {health.other && (
             <div className="mt-2 animate-in fade-in slide-in-from-top-1">
               <Input
+                aria-label="تفاصيل الحالة الصحية"
                 placeholder="يرجى توضيح الحالة الصحية..."
                 value={healthOtherText}
                 onChange={(e) => setHealthOtherText(e.target.value)}
@@ -321,8 +322,8 @@ export function EditStudentModal({
         </div>
 
         <div className="space-y-2 pt-2">
-          <label className="block text-sm font-bold text-text-body">المهارات والاهتمامات</label>
-          <div className="grid grid-cols-2 gap-3">
+          <span id="student-skills-label" className="block text-sm font-bold text-text-body">المهارات والاهتمامات</span>
+          <div role="group" aria-labelledby="student-skills-label" className="grid grid-cols-2 gap-3">
             {([["quran", "قراءات قرآن"], ["nasheed", "إنشاد"], ["poetry", "شعر"], ["other", "أخرى"]] as const).map(([key, label]) => (
               <label key={key} className="flex items-center gap-2 cursor-pointer">
                 <input type="checkbox" checked={skills[key]} onChange={() => setSkills({ ...skills, [key]: !skills[key] })} className="w-4 h-4 rounded accent-secondary" />
@@ -333,6 +334,7 @@ export function EditStudentModal({
           {skills.other && (
             <div className="mt-2 animate-in fade-in slide-in-from-top-1">
               <Input
+                aria-label="تفاصيل المهارات الأخرى"
                 placeholder="يرجى توضيح المهارات الأخرى..."
                 value={skillsOtherText}
                 onChange={(e) => setSkillsOtherText(e.target.value)}

@@ -362,8 +362,9 @@ function AttendanceContent() {
           </div>
           {isAdmin && (
             <div className="space-y-1.5">
-              <label className="block text-xs font-bold text-text-body">المحفظ</label>
+              <label htmlFor="attendance-teacher-filter" className="block text-xs font-bold text-text-body">المحفظ</label>
               <select
+                id="attendance-teacher-filter"
                 value={teacherFilter}
                 onChange={(e) => setTeacherFilter(e.target.value)}
                 className="h-11 w-full rounded-[14px] border border-border-subtle bg-white px-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"

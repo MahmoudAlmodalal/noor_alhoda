@@ -47,7 +47,7 @@ async function dumpNames(scope: import("@playwright/test").Locator, label: strin
       if (aria) return aria.trim();
       const labels = (el as HTMLInputElement).labels;
       if (labels && labels.length) return Array.from(labels).map((l) => l.textContent?.trim() ?? "").join(" ").trim();
-      return (el.textContent ?? "").trim().slice(0, 40);
+      return ""; // input/select/textarea have no valid content-derived name
     };
     return Array.from(root.querySelectorAll("input, select, textarea")).map((el) => ({
       tag: el.tagName.toLowerCase(), type: el.getAttribute("type") ?? "",
@@ -302,5 +302,52 @@ test("accessible names: remaining static candidates (batch 5)", async ({ page })
   // attendance page teacher filter (admin view)
   await page.goto("/attendance");
   await page.waitForTimeout(1200);
-  await dumpNames(page.locator("main"), "attendance page (admin)");
+  const attendanceUnnamed = await dumpNames(page.locator("main"), "attendance page (admin)");
+  expect(attendanceUnnamed).toBe(0);
+});
+
+test("accessible names: register page + student modal conditional fields (batch 6)", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await loginViaApi(page, "admin");
+  // Register page: full render, then optional sections expanded.
+  await page.goto("/students/register");
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: "/downloads/a11y-register-top.png" });
+  await dumpNames(page.locator("main"), "register page (initial)");
+  await expect(page.getByLabel("اسم الشيخ:")).toBeVisible();
+  await page.getByRole("button", { name: /إضافة بيانات تفصيلية/ }).click();
+  await page.waitForTimeout(600);
+  await dumpNames(page.locator("main"), "register page (optional expanded)");
+  await expect(page.getByLabel("الصف الدراسي:")).toBeVisible();
+  await expect(page.getByLabel("نوع الحساب:")).toBeVisible();
+  await expect(page.getByRole("group", { name: "الدورات السابقة:" })).toBeVisible();
+  await page.screenshot({ path: "/downloads/a11y-register-expanded.png" });
+
+  // Evaluation dialog + plans filter: post-fix visual evidence, normal viewport.
+  await page.goto(`/teachers/${seededIds.teacher}`);
+  await page.getByRole("button", { name: "جدولة اختبار" }).first().click();
+  const evalDialog = page.getByRole("dialog");
+  await expect(evalDialog).toBeVisible({ timeout: 8000 });
+  await expect(evalDialog.getByLabel("عنوان الاختبار")).toBeVisible();
+  await expect(evalDialog.getByLabel(/نطاق السور/)).toBeVisible();
+  await expect(evalDialog.getByLabel("شهر الاختبار")).toBeVisible();
+  await page.screenshot({ path: "/downloads/a11y-eval-dialog.png" });
+  await page.keyboard.press("Escape");
+  await page.goto("/plans");
+  await expect(page.getByLabel("فلترة بالشهر")).toBeVisible({ timeout: 8000 });
+  await page.screenshot({ path: "/downloads/a11y-plans-filter.png" });
+
+  // Edit-student dialog: expand the two checkbox groups' "other" fields.
+  await page.goto("/students");
+  await page.waitForTimeout(2000);
+  await page.getByRole("button", { name: "تعديل" }).first().click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible({ timeout: 8000 });
+  await expect(dialog.getByRole("group", { name: "الحالة الصحية" })).toBeVisible();
+  await expect(dialog.getByRole("group", { name: "المهارات والاهتمامات" })).toBeVisible();
+  await dialog.getByRole("group", { name: "الحالة الصحية" }).getByRole("checkbox", { name: "أخرى" }).check();
+  await expect(dialog.getByLabel("تفاصيل الحالة الصحية")).toBeVisible();
+  await dialog.getByRole("group", { name: "المهارات والاهتمامات" }).getByRole("checkbox", { name: "أخرى" }).check();
+  await expect(dialog.getByLabel("تفاصيل المهارات الأخرى")).toBeVisible();
+  await page.screenshot({ path: "/downloads/a11y-student-modal-conditional.png" });
 });

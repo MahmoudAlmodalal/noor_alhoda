@@ -64,8 +64,9 @@ const GRADES = [
 function GradeSelect({ value, onChange, error }: { value: string; onChange: (name: string, value: string) => void; error?: string }) {
   return (
     <div className="space-y-1.5 mb-4">
-      <label className="block text-base font-medium text-[#575757]">الصف الدراسي:</label>
+      <label htmlFor="register-grade" className="block text-base font-medium text-[#575757]">الصف الدراسي:</label>
       <select
+        id="register-grade"
         value={value}
         onChange={(e) => onChange("grade", e.target.value)}
         className="w-full border border-[#e6e6e6] rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary/20"
@@ -87,8 +88,9 @@ function TeacherSelect({ value, onChange, teachers }: {
 }) {
   return (
     <div className="space-y-1.5 mb-4">
-      <label className="block text-base font-medium text-[#575757]">اسم الشيخ:</label>
+      <label htmlFor="register-teacher" className="block text-base font-medium text-[#575757]">اسم الشيخ:</label>
       <select
+        id="register-teacher"
         value={value}
         onChange={(e) => onChange("teacher_id", e.target.value)}
         className="w-full border border-[#e6e6e6] rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary/20"
@@ -322,8 +324,8 @@ function StudentRegistrationInner() {
             <FormGroup label="عنوان السكن:" name="address" value={form.address} onChange={handleChange} error={getFieldError("address")} />
 
             <div className="space-y-1.5 mb-4">
-              <label className="block text-base font-medium text-[#575757]">الدورات السابقة:</label>
-              <div className="border border-[#e6e6e6] rounded-md p-3 max-h-48 overflow-y-auto bg-white space-y-2">
+              <span id="register-prev-courses-label" className="block text-base font-medium text-[#575757]">الدورات السابقة:</span>
+              <div role="group" aria-labelledby="register-prev-courses-label" className="border border-[#e6e6e6] rounded-md p-3 max-h-48 overflow-y-auto bg-white space-y-2">
                 {(courses ?? []).length === 0 && (
                   <p className="text-sm text-text-muted">لا توجد دورات متاحة</p>
                 )}
@@ -354,8 +356,9 @@ function StudentRegistrationInner() {
             <FormGroup label="رقم الحساب:" name="bank_account_number" value={form.bank_account_number} onChange={handleChange} error={getFieldError("bank_account_number")} />
             <FormGroup label="اسم الحساب:" name="bank_account_name" value={form.bank_account_name} onChange={handleChange} error={getFieldError("bank_account_name")} />
             <div className="space-y-1.5 mb-4">
-              <label className="block text-base font-medium text-[#575757]">نوع الحساب:</label>
+              <label htmlFor="register-account-type" className="block text-base font-medium text-[#575757]">نوع الحساب:</label>
               <select
+        id="register-account-type"
                 value={bankAccountType}
                 onChange={(e) => setBankAccountType(e.target.value)}
                 className="w-full border border-[#e6e6e6] rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary/20"
