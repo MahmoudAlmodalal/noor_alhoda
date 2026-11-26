@@ -24,7 +24,7 @@ import {
 import { resolveCachedProfile } from "@/lib/db/session-profile";
 import { wipeDb, type AuthRow } from "@/lib/db/schema";
 import { downloadFullDb, type DownloadProgress } from "@/lib/sync/download";
-import { startSyncRunner, stopSyncRunner } from "@/lib/sync/runner";
+import { startSyncRunner, stopSyncRunner, triggerPush } from "@/lib/sync/runner";
 import type { UserProfile } from "@/types/api";
 
 // Auto-retry for the initial background download. Manual retry resets
@@ -164,7 +164,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return false;
   }, []);
 
+  const downloadDoneRef = useRef(false);
+  // Credentials for the in-progress post-login install, kept so the
+  // watchdog below can re-kick an install that never completed (the crypto
+  // install needs the plaintext password, which only login() has).
+  const pendingInstallRef = useRef<{
+    u: UserProfile;
+    password: string;
+    startedAt: number;
+  } | null>(null);
+  const installInFlightRef = useRef(false);
+  // Bumped on every login/logout so a stale install that completes late
+  // (after logout or an account switch) cannot resurrect session state.
+  const installSeqRef = useRef(0);
+  // The raw initializeOrUnlockSession promise of the latest attempt. The
+  // 60s race-timeout abandons the await but does NOT cancel the underlying
+  // crypto/IDB work, so the next attempt must wait for this to settle
+  // before starting — otherwise two installs can interleave IDB writes
+  // (worst case across an account switch: wipe/write sequences racing).
+  const rawInstallRef = useRef<Promise<void> | null>(null);
+
   const markInitialDownloadComplete = useCallback(() => {
+    downloadDoneRef.current = true;
     setNeedsInitialDownload(false);
     startSyncRunner();
   }, []);
@@ -197,6 +218,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           setIsDownloading(false);
           setDownloadProgress(null);
           markInitialDownloadComplete();
+        } else if (result.error === "logout") {
+          // Logout raced the download; state is already cleared.
+          setIsDownloading(false);
         } else {
           setDownloadError(result.error ?? "فشل التنزيل.");
           setIsDownloading(false);
@@ -244,6 +268,34 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setDownloadError(null);
     setRunToken((t) => t + 1);
   }, []);
+
+
+
+  // Connectivity restored: upgrade an offline-verified session once the
+  // server confirms the token, resume a stalled initial download, and flush
+  // queued edits. This must NOT be gated on isOfflineSession: a hard reload
+  // while offline boots with isOfflineSession=true, and when the initial
+  // download never completed the sync runner was never started — so this
+  // listener is the only path that resumes anything after reconnection.
+  // Queued edits flush first: a pending outbox must not wait behind a full
+  // re-download.
+  useEffect(() => {
+    const onOnline = () => {
+      if (isOfflineSession) {
+        void fetchMe().then((ok) => {
+          if (ok) setIsOfflineSession(false);
+        });
+      }
+      if (needsInitialDownload) {
+        void triggerPush().catch(() => {
+          // The sync runner's own online/heartbeat path retries shortly.
+        });
+        retryInitialDownload();
+      }
+    };
+    window.addEventListener("online", onOnline);
+    return () => window.removeEventListener("online", onOnline);
+  }, [isOfflineSession, needsInitialDownload, fetchMe, retryInitialDownload]);
 
   // On boot: if tokens exist and network is available, refresh user from
   // /me. DB remains locked until the user logs in (enters password).
@@ -349,7 +401,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // back to /login with a reason code instead.
   const installDbInBackground = useCallback(
     async (u: UserProfile, password: string) => {
+      const seq = installSeqRef.current;
       try {
+        // Serialize installs: wait for the previous attempt's underlying op
+        // to fully settle (its race-timeout does not cancel it). Never
+        // rejects — the stored promise is pre-caught. If a previous op
+        // wedges forever its own timeout redirects to /login, ending this
+        // provider's lifetime, so waiting here cannot deadlock a session.
+        const prev = rawInstallRef.current;
+        if (prev) await prev;
+        if (seq !== installSeqRef.current) {
+          console.warn("[AuthContext] discarding queued stale DB install");
+          return;
+        }
+
         console.time("[AuthContext] DB install");
         console.log("[AuthContext] Starting DB install for user", u.national_id);
 
@@ -362,6 +427,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           userRole: u.role,
           profile: sessionProfileOf(u),
         });
+        rawInstallRef.current = installPromise.then(
+          () => undefined,
+          () => undefined
+        );
         let timeoutId: ReturnType<typeof setTimeout> | undefined;
         const timeoutPromise = new Promise<never>((_, reject) => {
           timeoutId = setTimeout(
@@ -372,6 +441,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         await Promise.race([installPromise, timeoutPromise]);
         if (timeoutId) clearTimeout(timeoutId);
 
+        if (seq !== installSeqRef.current) {
+          // A logout or account switch happened while installing; do not
+          // resurrect session state for the previous identity.
+          console.warn("[AuthContext] discarding stale DB install result");
+          return;
+        }
         console.timeEnd("[AuthContext] DB install");
         console.log("[AuthContext] DB install succeeded, unlocking…");
         setDbUnlocked(true);
@@ -379,10 +454,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
         void fetchMe();
 
-        const row = await readAuth();
-        if (row?.last_sync_at === null) {
+        // readAuth can wedge on a blocked IndexedDB transaction; never let
+        // it stall the post-install flow forever. Fall back to requiring
+        // the initial download — it is idempotent and self-heals.
+        let row: Awaited<ReturnType<typeof readAuth>> | undefined;
+        try {
+          row = await Promise.race([
+            readAuth(),
+            new Promise<never>((_, reject) =>
+              setTimeout(() => reject(new Error("READ_AUTH_TIMEOUT")), 10_000)
+            ),
+          ]);
+        } catch {
+          row = undefined;
+        }
+        if (!row || row.last_sync_at === null) {
           setNeedsInitialDownload(true);
         } else {
+          downloadDoneRef.current = true;
           startSyncRunner();
         }
       } catch (err) {
@@ -397,11 +486,75 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
       } finally {
         console.timeEnd("[AuthContext] DB install");
+        pendingInstallRef.current = null;
+        installInFlightRef.current = false;
         setIsInstallingDb(false);
       }
     },
     [fetchMe]
   );
+
+  // Self-healing watchdog: the initial download is kicked from several
+  // places (post-login install, session restore, the online listener, the
+  // retry button) and every kick depends on a specific state transition
+  // landing in the right order. A missed transition once left fresh logins
+  // with an unlocked but empty local DB: no banner, no error, no sync —
+  // login + /me succeeded but not a single /api/sync/pull went out
+  // (reproduced in e2e: workflows cross-role tests, 2026-11-26). While the
+  // DB is unlocked, re-check the auth row and re-arm the download whenever
+  // it is still required but nothing is in flight.
+  useEffect(() => {
+    if (!user || isOfflineSession) return;
+    const id = setInterval(() => {
+      if (!dbUnlocked) {
+        // The DB never unlocked: the post-login install never finished.
+        // Re-kick it, but only when no install attempt is in flight — the
+        // install's own 60s race-timeout clears the flag even on a hang,
+        // so this never overlaps two installs.
+        const pending = pendingInstallRef.current;
+        if (pending && !installInFlightRef.current) {
+          console.warn(
+            "[AuthContext] install watchdog: DB never unlocked, re-kicking install"
+          );
+          installSeqRef.current += 1;
+          pendingInstallRef.current = { ...pending, startedAt: Date.now() };
+          installInFlightRef.current = true;
+          void installDbInBackground(pending.u, pending.password);
+        }
+        return;
+      }
+      if (inFlightRef.current || downloadDoneRef.current) return;
+      // The DB is unlocked but the initial download may never have started
+      // (observed stuck state: login + /me succeed, zero /api/sync/pull, no
+      // banner). readAuth itself can wedge, so bound it and treat a timeout
+      // like a missing row: both safely re-arm the idempotent download.
+      void Promise.race([
+        readAuth(),
+        new Promise<undefined>((resolve) =>
+          setTimeout(() => resolve(undefined), 8_000)
+        ),
+      ])
+        .then((row) => {
+          if (
+            (!row || row.last_sync_at === null) &&
+            !inFlightRef.current &&
+            !downloadDoneRef.current
+          ) {
+            console.warn(
+              "[AuthContext] initial download watchdog: re-arming a download that never started"
+            );
+            autoAttemptRef.current = 0;
+            setDownloadError(null);
+            setNeedsInitialDownload(true);
+            setRunToken((t) => t + 1);
+          }
+        })
+        .catch(() => {
+          // Best-effort; the next tick re-checks.
+        });
+    }, 5_000);
+    return () => clearInterval(id);
+  }, [user, dbUnlocked, isOfflineSession, installDbInBackground]);
 
   const login = useCallback(
     async (
@@ -419,6 +572,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         // background so the LoginForm's spinner clears in ~1 RTT.
         setUser(u);
         setIsInstallingDb(true);
+        installSeqRef.current += 1;
+        pendingInstallRef.current = { u, password, startedAt: Date.now() };
+        installInFlightRef.current = true;
         void installDbInBackground(u, password);
         return { error: null, role: u.role, offline: false };
       }
@@ -477,6 +633,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // Offline logout — just proceed to clear local state.
     }
     clearSessionKey();
+    installSeqRef.current += 1;
+    pendingInstallRef.current = null;
+    installInFlightRef.current = false;
+    downloadDoneRef.current = false;
     setDbUnlocked(false);
     setIsOfflineSession(false);
     setNeedsInitialDownload(false);
