@@ -73,3 +73,7 @@ node_modules/
 
 # Graphify
 graphify-out/
+
+# Playwright artifacts
+frontend/test-results/
+frontend/playwright-report/
