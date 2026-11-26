@@ -71,6 +71,12 @@ export async function downloadFullDb(
     }
   };
 
+  // Abort promptly when the browser goes offline instead of waiting out
+  // the 30s stall watchdog; AuthContext re-arms the download on `online`.
+  const abortOnOffline = () => controller.abort();
+  window.addEventListener("offline", abortOnOffline);
+
+  try {
   let res: Response;
   try {
     armWatchdog(HEADERS_TIMEOUT_MS, "awaiting response headers");
@@ -82,12 +88,15 @@ export async function downloadFullDb(
   } catch (err) {
     disarmWatchdog();
     const aborted = (err as { name?: string })?.name === "AbortError";
-    console.error("[download] fetch failed:", err);
+    const wentOffline = typeof navigator !== "undefined" && !navigator.onLine;
+    if (!wentOffline) console.error("[download] fetch failed:", err);
     return {
       ok: false,
-      error: aborted
-        ? "انتهت مهلة الاتصال بالخادم. حاول مرة أخرى."
-        : `فشل الاتصال بالخادم: ${err instanceof Error ? err.message : String(err)}`,
+      error: wentOffline
+        ? "انقطع الاتصال بالإنترنت. سيُستأنف التنزيل تلقائياً عند عودته."
+        : aborted
+          ? "انتهت مهلة الاتصال بالخادم. حاول مرة أخرى."
+          : `فشل الاتصال بالخادم: ${err instanceof Error ? err.message : String(err)}`,
     };
   }
 
@@ -140,12 +149,15 @@ export async function downloadFullDb(
     } catch (err) {
       disarmWatchdog();
       const aborted = (err as { name?: string })?.name === "AbortError";
-      console.error("[download] stream read failed:", err);
+      const wentOffline = typeof navigator !== "undefined" && !navigator.onLine;
+      if (!wentOffline) console.error("[download] stream read failed:", err);
       return {
         ok: false,
-        error: aborted
-          ? "انقطع تنزيل البيانات. حاول مرة أخرى."
-          : `تعذّرت قراءة البيانات: ${err instanceof Error ? err.message : String(err)}`,
+        error: wentOffline
+          ? "انقطع الاتصال بالإنترنت. سيُستأنف التنزيل تلقائياً عند عودته."
+          : aborted
+            ? "انقطع تنزيل البيانات. حاول مرة أخرى."
+            : `تعذّرت قراءة البيانات: ${err instanceof Error ? err.message : String(err)}`,
       };
     }
     disarmWatchdog();
@@ -183,8 +195,21 @@ export async function downloadFullDb(
     onProgress({ phase: "done", percent: 1 });
     return { ok: true };
   } catch (err) {
+    if (!hasSessionKey()) {
+      // The user logged out (or the session re-locked) while the save was
+      // in flight. That is a normal race, not a corruption: the encrypted
+      // tables were only partially upserted and the next login re-runs the
+      // full download from scratch. Stay quiet so a routine logout does
+      // not surface a scary console error or a fake failure banner.
+      console.info("[download] save stopped: session locked (logout during download)");
+      return { ok: false, error: "logout" };
+    }
     console.error("[download] applyPullResponse failed:", err);
     const message = err instanceof Error ? err.message : String(err);
     return { ok: false, error: `فشل حفظ البيانات محلياً: ${message}` };
+  }
+  } finally {
+    disarmWatchdog();
+    window.removeEventListener("offline", abortOnOffline);
   }
 }
