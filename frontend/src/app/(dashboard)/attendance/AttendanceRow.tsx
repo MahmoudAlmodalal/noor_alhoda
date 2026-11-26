@@ -127,21 +127,23 @@ export function AttendanceRow({ draft, onChange }: Props) {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <div className="space-y-1">
-                <label className="block text-[11px] font-bold text-text-label">السورة</label>
+                <label htmlFor={`att-${draft.student_id}-surah`} className="block text-[11px] font-bold text-text-label">السورة</label>
                 <input
                   type="text"
                   placeholder="اسم السورة"
+                  id={`att-${draft.student_id}-surah`}
                   value={draft.surah_name}
                   onChange={(e) => onChange({ surah_name: e.target.value })}
                   className={inputCls}
                 />
               </div>
               <div className="space-y-1">
-                <label className="block text-[11px] font-bold text-text-label">من آية</label>
+                <label htmlFor={`att-${draft.student_id}-from-ayah`} className="block text-[11px] font-bold text-text-label">من آية</label>
                 <input
                   type="number"
                   min={0}
                   placeholder="من آية"
+                  id={`att-${draft.student_id}-from-ayah`}
                   value={draft.from_ayah}
                   onChange={(e) => onChange({ from_ayah: e.target.value === "" ? "" : Number(e.target.value) })}
                   className={inputCls}
@@ -149,11 +151,12 @@ export function AttendanceRow({ draft, onChange }: Props) {
                 />
               </div>
               <div className="space-y-1">
-                <label className="block text-[11px] font-bold text-text-label">إلى آية</label>
+                <label htmlFor={`att-${draft.student_id}-to-ayah`} className="block text-[11px] font-bold text-text-label">إلى آية</label>
                 <input
                   type="number"
                   min={0}
                   placeholder="إلى آية"
+                  id={`att-${draft.student_id}-to-ayah`}
                   value={draft.to_ayah}
                   onChange={(e) => onChange({ to_ayah: e.target.value === "" ? "" : Number(e.target.value) })}
                   className={inputCls}
@@ -163,11 +166,12 @@ export function AttendanceRow({ draft, onChange }: Props) {
             </div>
 
             <div className="space-y-1">
-              <label className="block text-[11px] font-bold text-text-label">عدد الأسطر المحفوظة اليوم</label>
+              <label htmlFor={`att-${draft.student_id}-mem-lines`} className="block text-[11px] font-bold text-text-label">عدد الأسطر المحفوظة اليوم</label>
               <input
                 type="number"
                 min={0}
-                value={draft.memorized_lines}
+                id={`att-${draft.student_id}-mem-lines`}
+                  value={draft.memorized_lines}
                 aria-label="عدد الأسطر المحفوظة اليوم"
                 onChange={(e) => onChange({ memorized_lines: Number(e.target.value) })}
                 className={inputCls}
@@ -185,8 +189,9 @@ export function AttendanceRow({ draft, onChange }: Props) {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <div className="space-y-1">
-                <label className="block text-[11px] font-bold text-text-label">تقدير الحفظ</label>
+                <label htmlFor={`att-${draft.student_id}-mem-quality`} className="block text-[11px] font-bold text-text-label">تقدير الحفظ</label>
                 <select
+                  id={`att-${draft.student_id}-mem-quality`}
                   value={draft.quality}
                   onChange={(e) => onChange({ quality: e.target.value })}
                   className={inputCls}
@@ -199,8 +204,9 @@ export function AttendanceRow({ draft, onChange }: Props) {
                 </select>
               </div>
               <div className="space-y-1">
-                <label className="block text-[11px] font-bold text-text-label">تقييم الأخلاق والسلوك</label>
+                <label htmlFor={`att-${draft.student_id}-morals`} className="block text-[11px] font-bold text-text-label">تقييم الأخلاق والسلوك</label>
                 <select
+                  id={`att-${draft.student_id}-morals`}
                   value={draft.morals_rating}
                   onChange={(e) => onChange({ morals_rating: e.target.value })}
                   className={inputCls}
@@ -211,10 +217,11 @@ export function AttendanceRow({ draft, onChange }: Props) {
                 </select>
               </div>
               <div className="space-y-1">
-                <label className="block text-[11px] font-bold text-text-label">ملاحظات الحفظ</label>
+                <label htmlFor={`att-${draft.student_id}-mem-note`} className="block text-[11px] font-bold text-text-label">ملاحظات الحفظ</label>
                 <input
                   type="text"
                   placeholder="ملاحظات"
+                  id={`att-${draft.student_id}-mem-note`}
                   value={draft.note}
                   onChange={(e) => onChange({ note: e.target.value })}
                   className={inputCls}
@@ -228,21 +235,23 @@ export function AttendanceRow({ draft, onChange }: Props) {
             <div className="text-xs font-bold text-primary pb-0.5 border-b border-border-card/50">المراجعة</div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <div className="space-y-1">
-                <label className="block text-[11px] font-bold text-text-label">سورة المراجعة</label>
+                <label htmlFor={`att-${draft.student_id}-rev-surah`} className="block text-[11px] font-bold text-text-label">سورة المراجعة</label>
                 <input
                   type="text"
                   placeholder="اسم سورة المراجعة"
+                  id={`att-${draft.student_id}-rev-surah`}
                   value={draft.review_surah_name}
                   onChange={(e) => onChange({ review_surah_name: e.target.value })}
                   className={inputCls}
                 />
               </div>
               <div className="space-y-1">
-                <label className="block text-[11px] font-bold text-text-label">من آية</label>
+                <label htmlFor={`att-${draft.student_id}-rev-from-ayah`} className="block text-[11px] font-bold text-text-label">من آية</label>
                 <input
                   type="number"
                   min={0}
                   placeholder="من آية"
+                  id={`att-${draft.student_id}-rev-from-ayah`}
                   value={draft.review_from_ayah}
                   onChange={(e) => onChange({ review_from_ayah: e.target.value === "" ? "" : Number(e.target.value) })}
                   className={inputCls}
@@ -250,11 +259,12 @@ export function AttendanceRow({ draft, onChange }: Props) {
                 />
               </div>
               <div className="space-y-1">
-                <label className="block text-[11px] font-bold text-text-label">إلى آية</label>
+                <label htmlFor={`att-${draft.student_id}-rev-to-ayah`} className="block text-[11px] font-bold text-text-label">إلى آية</label>
                 <input
                   type="number"
                   min={0}
                   placeholder="إلى آية"
+                  id={`att-${draft.student_id}-rev-to-ayah`}
                   value={draft.review_to_ayah}
                   onChange={(e) => onChange({ review_to_ayah: e.target.value === "" ? "" : Number(e.target.value) })}
                   className={inputCls}
@@ -264,10 +274,11 @@ export function AttendanceRow({ draft, onChange }: Props) {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <div className="space-y-1">
-                <label className="block text-[11px] font-bold text-text-label">عدد أسطر المراجعة</label>
+                <label htmlFor={`att-${draft.student_id}-rev-lines`} className="block text-[11px] font-bold text-text-label">عدد أسطر المراجعة</label>
                 <input
                   type="number"
                   min={0}
+                  id={`att-${draft.student_id}-rev-lines`}
                   value={draft.review_lines}
                   aria-label="عدد أسطر المراجعة"
                   onChange={(e) => onChange({ review_lines: Number(e.target.value) })}
@@ -276,8 +287,9 @@ export function AttendanceRow({ draft, onChange }: Props) {
                 />
               </div>
               <div className="space-y-1">
-                <label className="block text-[11px] font-bold text-text-label">تقدير المراجعة</label>
+                <label htmlFor={`att-${draft.student_id}-rev-quality`} className="block text-[11px] font-bold text-text-label">تقدير المراجعة</label>
                 <select
+                  id={`att-${draft.student_id}-rev-quality`}
                   value={draft.review_quality}
                   onChange={(e) => onChange({ review_quality: e.target.value })}
                   className={inputCls}
@@ -296,21 +308,23 @@ export function AttendanceRow({ draft, onChange }: Props) {
             <div className="text-xs font-bold text-amber-600 pb-0.5 border-b border-border-card/50">المطلوب تسميعه غداً (حفظ)</div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <div className="space-y-1">
-                <label className="block text-[11px] font-bold text-text-label">السورة</label>
+                <label htmlFor={`att-${draft.student_id}-next-surah`} className="block text-[11px] font-bold text-text-label">السورة</label>
                 <input
                   type="text"
                   placeholder="اسم السورة"
+                  id={`att-${draft.student_id}-next-surah`}
                   value={draft.next_memorization_target}
                   onChange={(e) => onChange({ next_memorization_target: e.target.value })}
                   className={inputCls}
                 />
               </div>
               <div className="space-y-1">
-                <label className="block text-[11px] font-bold text-text-label">من آية</label>
+                <label htmlFor={`att-${draft.student_id}-next-from-ayah`} className="block text-[11px] font-bold text-text-label">من آية</label>
                 <input
                   type="number"
                   min={0}
                   placeholder="من آية"
+                  id={`att-${draft.student_id}-next-from-ayah`}
                   value={draft.next_memorization_from_ayah}
                   onChange={(e) => onChange({ next_memorization_from_ayah: e.target.value === "" ? "" : Number(e.target.value) })}
                   className={inputCls}
@@ -318,11 +332,12 @@ export function AttendanceRow({ draft, onChange }: Props) {
                 />
               </div>
               <div className="space-y-1">
-                <label className="block text-[11px] font-bold text-text-label">إلى آية</label>
+                <label htmlFor={`att-${draft.student_id}-next-to-ayah`} className="block text-[11px] font-bold text-text-label">إلى آية</label>
                 <input
                   type="number"
                   min={0}
                   placeholder="إلى آية"
+                  id={`att-${draft.student_id}-next-to-ayah`}
                   value={draft.next_memorization_to_ayah}
                   onChange={(e) => onChange({ next_memorization_to_ayah: e.target.value === "" ? "" : Number(e.target.value) })}
                   className={inputCls}

@@ -344,8 +344,14 @@ function AttendanceContent() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">
           <div className="space-y-1.5">
-            <label className="block text-xs font-bold text-text-body">التاريخ</label>
+            <label
+              htmlFor="attendance-date"
+              className="block text-xs font-bold text-text-body"
+            >
+              التاريخ
+            </label>
             <input
+              id="attendance-date"
               type="date"
               value={date}
               max={todayISO()}

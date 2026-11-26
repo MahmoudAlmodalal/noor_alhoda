@@ -95,10 +95,17 @@ test("accessible names: progress form + attendance row", async ({ page }) => {
   await expect(page.getByRole("button", { name: "حفظ الكل" })).toBeVisible({
     timeout: 30_000,
   });
+  // Date input now associated (was the one runtime-confirmed unnamed control).
+  await expect(page.getByLabel("التاريخ")).toBeVisible();
+  // Expand the first student row to expose the recitation fields.
+  await page.getByRole("button", { name: "تفاصيل الحفظ" }).first().click();
+  await expect(page.getByText("تسجيل التسميع والحفظ الجديد").first()).toBeVisible();
   const attNames = await dumpNames("main");
   const unnamed = attNames.filter(
     (c) => !c.name && (c.tag === "input" || c.tag === "select" || c.tag === "textarea")
   );
   console.log(`[a11y] attendance row controls: ${attNames.length}, unnamed: ${unnamed.length}`);
   for (const c of unnamed.slice(0, 10)) console.log("UNNAMED", JSON.stringify(c));
+  expect(unnamed).toHaveLength(0);
+  await page.screenshot({ path: "/downloads/a11y-attendance-row.png", fullPage: true });
 });
