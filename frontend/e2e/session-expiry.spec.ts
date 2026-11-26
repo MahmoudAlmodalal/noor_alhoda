@@ -32,4 +32,27 @@ test.describe("Session expiry mid-use", () => {
       page.getByText("انتهت صلاحية الجلسة. يرجى تسجيل الدخول مجدداً.")
     ).toBeVisible();
   });
+
+
+  test("an expired access token with a live refresh token heals silently", async ({
+    page,
+  }) => {
+    await loginViaApi(page, "teacher");
+
+    // Expired access, intact refresh: the next API call 401s once, the
+    // refresh succeeds, the retry succeeds, and the user never sees a
+    // login bounce.
+    await page.evaluate(() => {
+      localStorage.setItem("access_token", "expired-access-token");
+    });
+
+    await page.goto("/students");
+    await expect(page).toHaveURL(/\/students/, { timeout: 30_000 });
+    await expect(page.getByText("Student One").first()).toBeVisible({
+      timeout: 60_000,
+    });
+    const healed = await page.evaluate(() => localStorage.getItem("access_token"));
+    expect(healed).toBeTruthy();
+    expect(healed).not.toBe("expired-access-token");
+  });
 });
