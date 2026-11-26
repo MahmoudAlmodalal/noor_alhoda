@@ -5,7 +5,7 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils import timezone
 
-from accounts.models import OTPCode, User
+from accounts.models import OTPCode, Parent, ParentStudentLink, User
 from teacher.models import Teacher
 from courses.models import Course, StudentCourse
 from notifications.models import Notification
@@ -19,6 +19,7 @@ E2E_PHONES = {
     "student": "0599100020",
     "student_two": "0599100021",
     "student_unassigned": "0599100022",
+    "parent": "0599100030",
 }
 
 E2E_IDS = {
@@ -80,6 +81,7 @@ class Command(BaseCommand):
                     f"Student One:  {E2E_PHONES['student']} / {E2E_PASSWORDS['student']}",
                     f"Student Two:  {E2E_PHONES['student_two']} / {E2E_PASSWORDS['student_two']}",
                     f"Student Three:{E2E_PHONES['student_unassigned']} / {E2E_PASSWORDS['student_unassigned']}",
+                    f"Parent One:   {E2E_PHONES['parent']} / {E2E_PASSWORDS['parent']}",
                 ]
             )
         )
@@ -92,6 +94,12 @@ class Command(BaseCommand):
         cache.clear()
         User.objects.filter(phone_number__in=E2E_PHONES.values()).delete()
         Course.objects.filter(name__in=E2E_COURSE_NAMES).delete()
+        # Leftovers from earlier Excel-import runs: they accumulate in the
+        # shared test database and eventually push fixture students off the
+        # roster's first page, breaking unrelated tests.
+        User.objects.filter(
+            national_id__startswith="999", student_profile__full_name="Imported E2E Student"
+        ).delete()
 
     def _seed_fixture_data(self):
         today = timezone.localdate()
@@ -171,7 +179,7 @@ class Command(BaseCommand):
         student_two_user = User.objects.create_user(
             national_id=E2E_PHONES["student_two"],
             phone_number=E2E_PHONES["student_two"],
-            password=E2E_PASSWORDS["student"],
+            password=E2E_PASSWORDS["student_two"],
             first_name="Student",
             last_name="Two",
             role="student",
@@ -193,12 +201,27 @@ class Command(BaseCommand):
         student_unassigned_user = User.objects.create_user(
             national_id=E2E_PHONES["student_unassigned"],
             phone_number=E2E_PHONES["student_unassigned"],
-            password=E2E_PASSWORDS["student"],
+            password=E2E_PASSWORDS["student_unassigned"],
             first_name="Student",
             last_name="Three",
             role="student",
             is_active=True,
         )
+        parent_user = User.objects.create_user(
+            national_id=E2E_PHONES["parent"],
+            phone_number=E2E_PHONES["parent"],
+            password=E2E_PASSWORDS["parent"],
+            first_name="Parent",
+            last_name="One",
+            role="parent",
+            is_active=True,
+        )
+        parent = Parent.objects.create(
+            user=parent_user,
+            full_name="Parent One",
+            phone_number=E2E_PHONES["parent"],
+        )
+
         student_unassigned = Student.objects.create(
             id=E2E_IDS["student_unassigned"],
             user=student_unassigned_user,
@@ -211,6 +234,11 @@ class Command(BaseCommand):
             teacher=None,
             skills={"quran": False, "nasheed": True, "poetry": False, "other": False},
         )
+
+        # Parent One is linked to Student One and Student Two, but NOT to
+        # Student Three — e2e row-level-security tests rely on that gap.
+        ParentStudentLink.objects.create(parent=parent, student=student)
+        ParentStudentLink.objects.create(parent=parent, student=student_two)
 
         tajweed = Course.objects.create(
             id=E2E_IDS["course"],
@@ -308,6 +336,8 @@ class Command(BaseCommand):
             "student_user": student_user,
             "student_two": student_two,
             "student_unassigned": student_unassigned,
+            "parent": parent,
+            "parent_user": parent_user,
         }
 
     def _create_week_records(self, *, plan, recorder, start_date, entries):
