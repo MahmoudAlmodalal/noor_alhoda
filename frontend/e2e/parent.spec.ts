@@ -59,27 +59,41 @@ test.describe("Parent multi-child access", () => {
     page,
   }) => {
     await loginViaApi(page, "parent");
+    // loginViaApi's متزامن wait proves dbUnlocked, not initial-download
+    // completion (the badge intentionally does not track the download). The
+    // InitialDownloadBanner unmounts only when the download AND save phases
+    // are done, so its absence is the real completion signal.
+    await expect(page.getByText("جاري تجهيز الوضع المحلي")).toHaveCount(0, {
+      timeout: 90_000,
+    });
 
     // Stored-state scoping: the local students table holds exactly the two
     // linked children after the initial download, no more.
-    const localStudentIds = await page.evaluate(async () => {
-      const req = indexedDB.open("noor_alhuda_local");
-      const db = await new Promise<IDBDatabase>((resolve, reject) => {
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
-      const rows = await new Promise<Array<{ id: string }>>((resolve, reject) => {
-        const tx = db.transaction("students", "readonly");
-        const q = tx.objectStore("students").getAll();
-        q.onsuccess = () => resolve(q.result as Array<{ id: string }>);
-        q.onerror = () => reject(q.error);
-      });
-      db.close();
-      return rows.map((r) => r.id).sort();
-    });
-    expect(localStudentIds).toEqual(
-      [seededIds.student, seededIds.studentTwo].sort(),
-    );
+    await expect
+      .poll(
+        async () => {
+          const ids = await page.evaluate(async () => {
+            const req = indexedDB.open("noor_alhuda_local");
+            const db = await new Promise<IDBDatabase>((resolve, reject) => {
+              req.onsuccess = () => resolve(req.result);
+              req.onerror = () => reject(req.error);
+            });
+            const rows = await new Promise<Array<{ id: string }>>(
+              (resolve, reject) => {
+                const tx = db.transaction("students", "readonly");
+                const q = tx.objectStore("students").getAll();
+                q.onsuccess = () => resolve(q.result as Array<{ id: string }>);
+                q.onerror = () => reject(q.error);
+              },
+            );
+            db.close();
+            return rows.map((r) => r.id).sort();
+          });
+          return ids;
+        },
+        { timeout: 30_000 },
+      )
+      .toEqual([seededIds.student, seededIds.studentTwo].sort());
 
     // App read path: a linked child's progress page resolves its header from
     // the local DB (getStudent), proving local queries work for this parent.
