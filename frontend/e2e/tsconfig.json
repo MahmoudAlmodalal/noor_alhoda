@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "incremental": false,
+    "tsBuildInfoFile": null
+  },
+  "include": ["**/*.ts"],
+  "exclude": []
+}
