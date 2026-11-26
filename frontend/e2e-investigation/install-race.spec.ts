@@ -79,6 +79,11 @@ test.describe("install watchdog edge cases", () => {
     await expect(page.getByRole("button", { name: "متزامن" })).toBeVisible({
       timeout: 90_000,
     });
+    // Poll for the key: a watchdog re-kick briefly clears _dbk while the
+    // session is re-initialized, so a one-shot read can land in that window.
+    await expect
+      .poll(() => dbKey(page), { timeout: 30_000 })
+      .not.toBeNull();
     const teacherKey = await dbKey(page);
     expect(teacherKey).toBeTruthy();
     const teacherCounts = await localStoreCounts(page);
@@ -97,6 +102,9 @@ test.describe("install watchdog edge cases", () => {
     await expect(page.getByRole("button", { name: "متزامن" })).toBeVisible({
       timeout: 90_000,
     });
+    await expect
+      .poll(() => dbKey(page), { timeout: 30_000 })
+      .not.toBeNull();
     const studentKey = await dbKey(page);
     expect(studentKey).toBeTruthy();
     expect(studentKey).not.toBe(teacherKey);
