@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -86,6 +87,18 @@ interface SidebarProps {
 
 export function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
     const pathname = usePathname();
+    const navRef = useRef<HTMLDivElement>(null);
+
+    // Keep the active item inside the scrollable list (short viewports otherwise clip it).
+    useEffect(() => {
+        const nav = navRef.current;
+        const active = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+        if (!nav || !active) return;
+        const navBox = nav.getBoundingClientRect();
+        const box = active.getBoundingClientRect();
+        if (box.bottom > navBox.bottom) nav.scrollTop += box.bottom - navBox.bottom + 8;
+        else if (box.top < navBox.top) nav.scrollTop -= navBox.top - box.top + 8;
+    }, [pathname]);
     const { logout, user } = useAuth();
     const { unreadCount } = useNotifications();
 
@@ -115,7 +128,7 @@ export function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
                     <div className="px-6 pb-6 hidden lg:flex items-center justify-center">
                         <Image src="/logo.png" alt="نور الهدى" width={210} height={150} className="object-contain" />
                     </div>
-                    <div className="px-4 space-y-1 flex-1 overflow-y-auto">
+                    <div ref={navRef} className="px-4 space-y-1 flex-1 overflow-y-auto">
                         {visibleItems.map((item) => {
                             const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
                             const showBadge = item.href === "/notifications" && unreadCount > 0;
