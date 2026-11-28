@@ -58,7 +58,7 @@ export default function ForgotPasswordPage() {
                         dir="ltr"
                         disabled={isSubmitting}
                     />
-                    {error && <p className="text-sm text-red-500 mt-1">{error}</p>}
+                    {error && <p className="text-sm text-danger-text mt-1">{error}</p>}
                 </div>
 
                 <Button

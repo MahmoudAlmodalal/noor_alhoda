@@ -106,7 +106,7 @@ export default function VerifyOTPPage() {
                         type="button"
                         onClick={handleResend}
                         disabled={isResending}
-                        className="text-sm font-bold text-secondary hover:underline disabled:opacity-50"
+                        className="text-sm font-bold text-primary hover:underline disabled:opacity-50"
                     >
                         {isResending ? "جارٍ الإرسال..." : "إعادة إرسال الرمز"}
                     </button>

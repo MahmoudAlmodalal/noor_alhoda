@@ -208,7 +208,7 @@ function LoginForm() {
         </div>
 
         {error && (
-          <p className="text-sm text-red-500 font-medium text-center">
+          <p className="text-sm text-danger-text font-medium text-center">
             {error}
           </p>
         )}
@@ -216,7 +216,7 @@ function LoginForm() {
         <div className="flex items-center justify-center">
           <Link
             href="/login/forgot-password"
-            className="text-sm font-bold text-secondary hover:text-secondary/80 hover:underline"
+            className="text-sm font-bold text-primary hover:text-primary/80 hover:underline"
           >
             نسيت كلمة المرور؟
           </Link>

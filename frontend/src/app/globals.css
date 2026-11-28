@@ -14,16 +14,16 @@
   --color-primary: #0b5394; /* Figma primary/500 */
   --color-secondary: #eabd5b; /* Figma secondary/500 */
   --color-success: #eefbee;
-  --color-success-text: #2f944d;
+  --color-success-text: #247a3d;
   --color-danger: #fee2e2;
-  --color-danger-text: #dc2626;
+  --color-danger-text: #c81e1e;
 
   /* Figma neutral ramp */
   --color-text-title: #111527;   /* Title 900 */
   --color-text-body: #1e2939;    /* heading body */
   --color-text-label: #364153;   /* form labels */
   --color-text-muted: #6a7282;   /* helper/paragraph */
-  --color-text-placeholder: #818181;
+  --color-text-placeholder: #6b7280;
   --color-surface-subtle: #f9fafb; /* input bg */
   --color-border-subtle: #e5e7eb;  /* input border */
   --color-border-card: #f3f4f6;    /* card border */
@@ -57,7 +57,7 @@
   --color-attend-excused-bg:  #e0e7ff;
   --color-attend-excused-text:  #4338ca;
   --color-attend-upcoming-bg: #f3f4f6;
-  --color-attend-upcoming-text: #6a7282;
+  --color-attend-upcoming-text: #5f6776;
 
   /* Result pill palette */
   --color-result-pass-bg:    #dcfce7;
@@ -82,7 +82,7 @@
   --color-quality-good-bg:       #fef9c3; --color-quality-good-text:       #854d0e;
   --color-quality-acceptable-bg: #fed7aa; --color-quality-acceptable-text: #9a3412;
   --color-quality-weak-bg:       #ffe2e2; --color-quality-weak-text:       #c10007;
-  --color-quality-none-bg:       #f3f4f6; --color-quality-none-text:       #6a7282;
+  --color-quality-none-bg:       #f3f4f6; --color-quality-none-text:       #5f6776;
 
   /* Typography scale — from Foundations · Typography (PDF page 5) */
   --text-display: 32px;  --text-display--line-height: 38px;  --text-display--font-weight: 800;
