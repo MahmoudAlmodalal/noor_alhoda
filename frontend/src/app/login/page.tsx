@@ -191,17 +191,19 @@ function LoginForm() {
             onChange={(e) => setPassword(e.target.value)}
             aria-label="كلمة المرور"
             endIcon={
-              showPassword ? (
-                <EyeOff
-                  onClick={() => setShowPassword(false)}
-                  className="w-5 h-5 cursor-pointer hover:text-text-label"
-                />
-              ) : (
-                <Eye
-                  onClick={() => setShowPassword(true)}
-                  className="w-5 h-5 cursor-pointer hover:text-text-label"
-                />
-              )
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? "إخفاء الحروف المكتوبة" : "إظهار الحروف المكتوبة"}
+                aria-pressed={showPassword}
+                className="flex h-8 w-8 items-center justify-center rounded-lg hover:text-text-label focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+              >
+                {showPassword ? (
+                  <EyeOff className="w-5 h-5" aria-hidden="true" />
+                ) : (
+                  <Eye className="w-5 h-5" aria-hidden="true" />
+                )}
+              </button>
             }
             dir="ltr"
           />
