@@ -1,7 +1,7 @@
 "use client";
 
 import { PageProgressTable } from "@/components/student/PageProgressTable";
-import { todayISOInTimeZone } from "@/lib/dates/local";
+import { schoolWeekStart, todayISOInTimeZone, weekdayForCalendarDate } from "@/lib/dates/local";
 import Link from "next/link";
 import { useAuth } from "@/contexts/AuthContext";
 import { useQuery } from "@/hooks/useApi";
@@ -63,14 +63,6 @@ function formatTestMonth(value: string): string {
     return new Intl.DateTimeFormat("ar", { month: "long", year: "numeric" }).format(
         new Date(year, month - 1, 1),
     );
-}
-
-function getSaturday(date: Date): string {
-    const day = date.getDay();
-    const diff = (day + 1) % 7;
-    const saturday = new Date(date);
-    saturday.setDate(date.getDate() - diff);
-    return saturday.toISOString().split("T")[0];
 }
 
 const QUALITY_LABELS: Record<string, string> = {
@@ -155,7 +147,7 @@ export default function StudentDashboard() {
     const { data: weeklyPlan } = useQuery<WeeklySummary>(
         studentProfileId ? "weekly_summary" : null,
         studentProfileId
-            ? { student_id: studentProfileId, week_start: getSaturday(new Date()) }
+            ? { student_id: studentProfileId, week_start: schoolWeekStart(todayISOInTimeZone()) }
             : undefined
     );
 
@@ -453,8 +445,7 @@ export default function StudentDashboard() {
                                 { key: "wed", label: "خ" },
                                 { key: "thu", label: "ج" },
                             ];
-                            const todayMap = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
-                            const todayKey = todayMap[new Date().getDay()];
+                            const todayKey = weekdayForCalendarDate(todayISOInTimeZone());
                             const recordByDay = new Map(
                                 (weeklyPlan?.records ?? []).map((r) => [r.day, r])
                             );

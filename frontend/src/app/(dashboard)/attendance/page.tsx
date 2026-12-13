@@ -18,7 +18,7 @@ import type {
 } from "@/lib/db/repos/records";
 import { confirmOperation, OperationRejectedError } from "@/lib/sync/push";
 import { pullSync } from "@/lib/sync/pull";
-import { todayISOInTimeZone } from "@/lib/dates/local";
+import { isCalendarDate, schoolWeekStart, todayISOInTimeZone, weekdayForCalendarDate } from "@/lib/dates/local";
 import type {
   DailyRecordRecord as DailyRec,
   StudentWithTeacher,
@@ -29,19 +29,6 @@ import { AttendanceRow, type DraftRecord } from "./AttendanceRow";
 function todayISO(): string {
   return todayISOInTimeZone();
 }
-
-/** Saturday on or before `d`, as ISO date. */
-function weekStartFor(d: Date): string {
-  const copy = new Date(d.getTime());
-  const diff = (copy.getDay() - 6 + 7) % 7;
-  copy.setDate(copy.getDate() - diff);
-  return copy.toISOString().slice(0, 10);
-}
-
-function weekdayKey(d: Date): "sat" | "sun" | "mon" | "tue" | "wed" | "thu" | "fri" {
-  return (["sun", "mon", "tue", "wed", "thu", "fri", "sat"] as const)[d.getDay()];
-}
-
 
 /** Find the plan for a record date; monthly plans take precedence over legacy weekly rows. */
 async function findPlanForDate(
@@ -63,7 +50,7 @@ async function findPlanForDate(
   const monthlyPlan = plans.find(({ plan }) => plan.month_start === monthStart);
   if (monthlyPlan) return monthlyPlan.id;
 
-  const weekStart = weekStartFor(new Date(`${date}T00:00:00`));
+  const weekStart = schoolWeekStart(date);
   const weeklyPlan = plans.find(
     ({ plan }) => !plan.month_start && plan.week_start === weekStart
   );
@@ -95,10 +82,8 @@ function AttendanceContent() {
   const { user } = useAuth();
   const { showToast } = useToast();
   const searchParams = useSearchParams();
-  const initialDate =
-    searchParams.get("date") === "today"
-      ? todayISO()
-      : searchParams.get("date") || todayISO();
+  const requestedDate = searchParams.get("date") ?? "";
+  const initialDate = isCalendarDate(requestedDate) ? requestedDate : todayISO();
 
   const [date, setDate] = useState<string>(initialDate);
   const [teacherFilter, setTeacherFilter] = useState<string>("");
@@ -216,8 +201,12 @@ function AttendanceContent() {
       return;
     }
 
-    const selectedDay = new Date(date + "T00:00:00").getDay();
-    if (selectedDay === 5) {
+    if (!isCalendarDate(date)) {
+      showToast("اختر تاريخًا صالحًا لتسجيل الحضور", "error");
+      return;
+    }
+    const day = weekdayForCalendarDate(date);
+    if (day === "fri") {
       showToast("لا يمكن تسجيل الحضور ليوم الجمعة", "error");
       return;
     }
@@ -225,8 +214,6 @@ function AttendanceContent() {
     saving.current = true;
     setIsSaving(true);
     try {
-
-    const day = weekdayKey(new Date(`${date}T00:00:00`));
 
     const dirtyDrafts = Array.from(drafts.values()).filter((d) => d.dirty);
     let queued = false;

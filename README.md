@@ -1,8 +1,8 @@
 # Noor Al-Huda
 
-**Noor Al-Huda** (نور الهدى) is an offline-first, Arabic-first PWA that replaces the paper workflow at a Quran-memorization center serving ~300 students. It tracks daily attendance, weekly memorization plans, evaluations, and reports across three role-specific environments — director, teacher, and student / parent.
+**Noor Al-Huda** (نور الهدى) is an offline-first, Arabic-first PWA for day-to-day operations at Quran memorization centers. It tracks daily attendance, weekly memorization plans, evaluations, and reports across three role-specific environments — director, teacher, and student / parent.
 
-> **Status:** Active development. School week is Saturday–Thursday (six days). Timezone: `Asia/Gaza`.
+> **Status:** Active development. Attendance dates and weekly plans follow the center’s Saturday–Thursday `Asia/Gaza` calendar even when a device uses a different time zone.
 
 ---
 
@@ -249,3 +249,7 @@ For step-by-step infra notes see [`DEPLOYMENT_GUIDE.md`](DEPLOYMENT_GUIDE.md).
 - **Roles**: `admin`, `teacher`, `student`, `parent`. Row-level access enforced inside selectors, not only on permission classes.
 - **Offline-first frontend** — pages go through `useQuery` / `useMutation`, never `fetch()` or `api.ts` directly.
 - **No secrets in git** — `.env*`, `.mcp.json`, and `.claude/settings.local.json` are gitignored.
+
+## Calendar checks
+
+From the repository root, run `node --experimental-strip-types --test frontend/tests/unit/school-calendar.test.mjs` with a Node version that supports TypeScript stripping. The tests use sample dates only.

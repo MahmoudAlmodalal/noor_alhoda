@@ -12,7 +12,7 @@
  * pull updates the underlying primitives and these functions recompute.
  */
 import { computePageProgress, revisionPages } from "@/lib/progress/pages";
-import { todayISOInTimeZone } from "@/lib/dates/local";
+import { addCalendarDays, schoolWeekStart, todayISOInTimeZone, weekdayForCalendarDate } from "@/lib/dates/local";
 
 import type {
   AttendanceReport,
@@ -51,7 +51,7 @@ import type { StudentCourseRecord } from "./misc";
 // ---------------------------------------------------------------------------
 
 function todayIso(): string {
-  return new Date().toISOString().slice(0, 10);
+  return todayISOInTimeZone();
 }
 
 function achievedPages(record: DailyRecordRecord): number {
@@ -69,19 +69,6 @@ const reviewPages = revisionPages;
 
 function qualityScore(value: string | null | undefined): number {
   return ({ excellent: 100, good: 75, acceptable: 50, weak: 25 } as Record<string, number>)[value ?? ""] ?? 0;
-}
-
-function weekdayKey(d: Date): string {
-  return ["sun", "mon", "tue", "wed", "thu", "fri", "sat"][d.getDay()];
-}
-
-/** Saturday on or before the given date (Sat–Thu Quranic week). */
-function weekStartFor(d: Date): string {
-  const copy = new Date(d.getTime());
-  // JS day: Sun=0..Sat=6. Saturday is 6. Step back to it.
-  const diff = (copy.getDay() - 6 + 7) % 7;
-  copy.setDate(copy.getDate() - diff);
-  return copy.toISOString().slice(0, 10);
 }
 
 function completionRate(achieved: number, required: number): number {
@@ -105,7 +92,7 @@ export async function dashboardStats(): Promise<DashboardStats> {
   const absent = todayRecords.filter((r) => r.attendance === "absent").length;
   const late = todayRecords.filter((r) => r.attendance === "late").length;
 
-  const ws = weekStartFor(new Date());
+  const ws = schoolWeekStart(todayIso());
   const thisWeek = plans.filter((p) => p.week_start === ws);
   const avg =
     thisWeek.length === 0
@@ -316,7 +303,7 @@ const DAY_LABEL: Record<string, string> = {
 export async function tasksToday(student_id: string): Promise<TodayTasks> {
   const today = todayIso();
   const todayDate = new Date();
-  const dayKey = weekdayKey(todayDate);
+  const dayKey = weekdayForCalendarDate(today);
   const isRest = dayKey === "fri";
 
   const [student, todayRecords, reviews, evals, plans] = await Promise.all([
@@ -399,7 +386,7 @@ export async function tasksToday(student_id: string): Promise<TodayTasks> {
       status: e.status as "scheduled" | "passed" | "failed" | "missed",
     }));
 
-  const ws = weekStartFor(todayDate);
+  const ws = schoolWeekStart(today);
   const thisWeekPlan = plans.find((p) => p.week_start === ws);
   const weekly = thisWeekPlan
     ? {
@@ -527,11 +514,8 @@ export async function weeklySummary(
   student_id: string,
   week_start_iso: string
 ): Promise<WeeklySummary> {
-  const ws = weekStartFor(new Date(week_start_iso));
-  const saturdayDate = new Date(ws + "T00:00:00");
-  const thursdayDate = new Date(saturdayDate);
-  thursdayDate.setDate(saturdayDate.getDate() + 5);
-  const thursdayIso = thursdayDate.toISOString().slice(0, 10);
+  const ws = schoolWeekStart(week_start_iso);
+  const thursdayIso = addCalendarDays(ws, 5);
 
   const plans = await listWeeklyPlans({ student_id });
   const plan = plans.find((p) => p.week_start === ws);
@@ -566,15 +550,12 @@ export async function weeklySummary(
   const totalReq = plan?.total_required ?? 0;
   const base = Math.floor(totalReq / WEEK_DAY_CODES.length);
   const remainder = totalReq % WEEK_DAY_CODES.length;
-  const weekStartDate = new Date(ws);
   WEEK_DAY_CODES.forEach((day, i) => {
     if (recordedDays.has(day)) return;
-    const date = new Date(weekStartDate.getTime());
-    date.setDate(date.getDate() + i);
     const share = base + (i < remainder ? 1 : 0);
     records.push({
       id: "",
-      date: date.toISOString().slice(0, 10),
+      date: addCalendarDays(ws, i),
       day,
       required_verses: share,
       achieved_verses: 0,
@@ -845,15 +826,8 @@ export async function leaderboard(): Promise<LeaderboardEntry[]> {
   const teacherById = new Map(teachers.map((t) => [t.id, t]));
 
   // الأسبوع الحالي: من السبت إلى الخميس
-  const today = new Date();
-  const dayOfWeek = today.getDay();
-  const daysSinceSat = (dayOfWeek + 1) % 7;
-  const weekStart = new Date(today);
-  weekStart.setDate(today.getDate() - daysSinceSat);
-  const weekEnd = new Date(weekStart);
-  weekEnd.setDate(weekStart.getDate() + 5);
-  const weekFrom = weekStart.toISOString().slice(0, 10);
-  const weekTo = weekEnd.toISOString().slice(0, 10);
+  const weekFrom = schoolWeekStart(todayIso());
+  const weekTo = addCalendarDays(weekFrom, 5);
 
   const daily = await listDailyRecordsInRange(weekFrom, weekTo);
   const planToStudent = new Map<string, string>();
@@ -1043,7 +1017,7 @@ export async function listPlansForUI(filters?: {
     const owner = linked?.student_id === record.student_id ? linked : plans.find(
       (p) => p.student_id === record.student_id && p.month_start?.slice(0, 7) === record.date.slice(0, 7)
     ) ?? plans.find(
-      (p) => p.student_id === record.student_id && !p.month_start && p.week_start === weekStartFor(new Date(`${record.date}T12:00:00`))
+      (p) => p.student_id === record.student_id && !p.month_start && p.week_start === schoolWeekStart(record.date)
     );
     if (!owner) continue;
     const records = recordsByPlan.get(owner.id) ?? [];
@@ -1112,15 +1086,10 @@ export async function teacherAggregateStats(
   }
 
   const studentIds = new Set(students.map((s) => s.id));
-  const todayDate = new Date();
-  const ws = weekStartFor(todayDate);
-  const weekEnd = new Date(ws);
-  weekEnd.setDate(weekEnd.getDate() + 6);
-  const weekEndIso = weekEnd.toISOString().slice(0, 10);
   const todayStr = todayIso();
-  const in14 = new Date(todayDate);
-  in14.setDate(in14.getDate() + 14);
-  const in14Iso = in14.toISOString().slice(0, 10);
+  const ws = schoolWeekStart(todayStr);
+  const weekEndIso = addCalendarDays(ws, 6);
+  const in14Iso = addCalendarDays(todayStr, 14);
 
   const allPlans = await listWeeklyPlans();
   const teacherPlans = allPlans.filter((p) => studentIds.has(p.student_id));
